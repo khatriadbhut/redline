@@ -16,7 +16,8 @@
     "docs": "tsx scripts/build-docs.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "eval": "tsx evals/run.ts",
-    "alerts": "tsx --conditions=react-server scripts/price-alerts.ts"
+    "alerts": "tsx --conditions=react-server scripts/price-alerts.ts",
+    "check:env": "node scripts/check-env-files.mjs"
   },
   "dependencies": {
     "@netlify/database": "^2.0.6",

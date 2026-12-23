@@ -68,3 +68,6 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 62 | 2026-12-24 | An empty cap setting means the default, not $0; body size is checked before reading; off Netlify the last forwarded address is used | agy, accepted | Small, real, cheap to fix |
 | 63 | 2026-12-24 | Routing stays one tier below what was asked for, not below the current model | agy, rejected | A "good enough" line kept on a frontier model already allows Strong for everything, so Basic is the right step down. I fixed the comment that said otherwise |
 | 64 | 2026-12-24 | GitHub repo is private until Adbhut makes it public | Claude | It isn't ready to submit without the three real conversations |
+| 65 | 2026-12-24 | Local settings live in `.env.development.local`, and the deploy build refuses to run beside a `.env.local` | Claude | The first live deploy shipped my local database address inside the bundle and couldn't save anything. A real key in that file would have shipped too |
+| 66 | 2026-12-24 | "Remove" sits beside the Job label | Claude | Elsewhere it could collide with an "our guess" tag |
+| 67 | 2026-12-24 | PROMPTS.md is generated from the running prompt | Claude | A copied prompt is out of date after the first edit |

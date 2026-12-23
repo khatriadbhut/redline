@@ -1,0 +1,7 @@
+[build]
+  # Stops a build that would pack a developer's own settings into the deployed site.
+  command = "npm run check:env && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

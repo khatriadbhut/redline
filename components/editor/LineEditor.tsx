@@ -23,14 +23,17 @@ export function LineEditor({ line, position, guesses, errors, onChange, onRemove
 
   return (
     <section className="line" aria-label={line.label || `Job ${position}`}>
-      {onRemove && (
-        <button type="button" className="linkish remove" onClick={onRemove}>
-          Remove<span className="sr-only"> {line.label || `job ${position}`}</span>
-        </button>
-      )}
       <div className="fields thirds">
         <div className="field">
-          <label htmlFor={nameId}>Job</label>
+          <div className="label-row">
+            <label htmlFor={nameId}>Job</label>
+            {/* Beside the one label that never carries an "our guess" tag. */}
+            {onRemove && (
+              <button type="button" className="linkish" onClick={onRemove}>
+                Remove<span className="sr-only"> {line.label || `job ${position}`}</span>
+              </button>
+            )}
+          </div>
           <input id={nameId} value={line.label} maxLength={60} placeholder={`Job ${position}`} onChange={(e) => onChange({ label: e.target.value })} />
         </div>
         <ModelField label="Model today" value={line.modelId} onChange={(modelId) => onChange({ modelId })} {...state("modelId")} />
