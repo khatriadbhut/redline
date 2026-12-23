@@ -71,3 +71,6 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 65 | 2026-12-24 | Local settings live in `.env.development.local`, and the deploy build refuses to run beside a `.env.local` | Claude | The first live deploy shipped my local database address inside the bundle and couldn't save anything. A real key in that file would have shipped too |
 | 66 | 2026-12-24 | "Remove" sits beside the Job label | Claude | Elsewhere it could collide with an "our guess" tag |
 | 67 | 2026-12-24 | PROMPTS.md is generated from the running prompt | Claude | A copied prompt is out of date after the first edit |
+| 68 | 2026-12-24 | The live site reads descriptions through Netlify's AI gateway | Claude | It supplies a Gemini key by itself, so no key of Adbhut's is needed or at risk |
+| 69 | 2026-12-24 | Live daily cap set to $0.03, not $2 | Claude | The free plan has 300 credits a month for all of Adbhut's sites, and all of them pause at zero. AI costs 180 credits a dollar. Three cents a day is at most 5.4 credits |
+| 70 | 2026-12-24 | Test on preview deploys; production deploys only when something is ready | Claude | A production deploy costs 15 credits, a preview none |

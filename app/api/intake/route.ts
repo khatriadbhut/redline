@@ -19,7 +19,9 @@ export async function POST(request: Request) {
 
   try {
     if (!(await withinLimit("intake", request))) return fail("rate-limited");
-  } catch {
+  } catch (error) {
+    // Without the database there is no rate limit and no budget, so there is no call either.
+    console.error("intake limit check failed", error instanceof Error ? error.message : error);
     return fail("failed");
   }
   const outcome = await runIntake(text);

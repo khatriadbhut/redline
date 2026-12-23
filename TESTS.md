@@ -5,7 +5,7 @@ npm ci
 npm test                 # everything that needs no database
 ```
 
-Six tests need a real Postgres, because they check that the SQL holds up when requests arrive together. They are skipped
+Seven tests need a real Postgres, because they check that the SQL holds up when requests arrive together. They are skipped
 without one. CI runs them.
 
 ```bash
