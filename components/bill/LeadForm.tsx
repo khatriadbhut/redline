@@ -75,7 +75,7 @@ export function LeadForm({ lines, kind, offerCall, button }: LeadFormProps) {
             <input id={`${id}-role`} name="role" autoComplete="organization-title" maxLength={100} />
           </div>
           <div className="field">
-            <label htmlFor={`${id}-band`}>LLM spend a month</label>
+            <label htmlFor={`${id}-band`}>AI spend a month</label>
             <select id={`${id}-band`} name="spendBand" defaultValue="">
               <option value="">Rather not say</option>
               {SPEND_BANDS.map((band) => <option key={band}>{band}</option>)}

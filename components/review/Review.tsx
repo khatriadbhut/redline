@@ -31,7 +31,7 @@ export function Review() {
   return (
     <div className="step" ref={area}>
       <h1>Is this right?</h1>
-      <p className="lede">Tap any underlined word to change it.{guessing && <> A <span className="guess-key">dashed line</span> means we guessed.</>}</p>
+      <p className="lede">Tap any underlined word to change it.{guessing && <> <span className="guess-key">Orange</span> means we guessed.</>}</p>
       {draft.lines.map((line, i) => (
         <JobSentence
           key={line.id}
@@ -43,6 +43,7 @@ export function Review() {
           onRemove={draft.lines.length > 1 ? () => updateDraft((d) => removeLine(d, line.id)) : undefined}
         />
       ))}
+      <p className="small">A token is about three quarters of a word, and AI companies charge by the token. Caching is a discount for text you send again and again. Batch is a discount for work that can wait.</p>
       <div className="go stay">
         <button type="button" className="button" disabled={!ready} onClick={run}>Show my bill</button>
         {draft.lines.length < MAX_LINES && <button type="button" className="quiet" disabled={!ready} onClick={() => updateDraft(addLine)}>Add another job</button>}

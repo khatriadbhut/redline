@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Footer, Page } from "@/components/Chrome";
 import { DENSE_TOKENIZER_FACTOR, THINKING_ALLOWANCE } from "@/lib/engine/cost";
 import { METERLINE_DISCOUNT, MIN_SWITCH_DOLLARS, MIN_SWITCH_SHARE } from "@/lib/engine/optimise";
@@ -12,7 +11,7 @@ import { TASK_LABELS, TASKS } from "@/lib/workload";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "Every price, quality tier and assumption behind a Redline bill, with links to the sources.",
+  description: "Every price, quality tier and assumption behind an Overkill bill, with links to the sources.",
 };
 
 const current = MODELS.filter((m) => m.status === "current");
@@ -20,7 +19,7 @@ const TIERS: Tier[] = [3, 2, 1];
 
 export default function MethodPage() {
   return (
-    <Page action={<Link href="/start">Check my bill</Link>}>
+    <Page>
       <div className="method">
       <section>
         <h1>How the sums are done</h1>

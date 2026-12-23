@@ -2,33 +2,33 @@ import type { LineResult } from "@/lib/engine/types";
 import { count, money, tokenPrice } from "@/lib/format";
 import { getModel } from "@/lib/pricing/models";
 import { TIER_LABELS } from "@/lib/tiers";
-import { Struck } from "../Line";
+import { shortAdvice } from "@/lib/words";
+import { Compare } from "../Compare";
+import { Split } from "../Split";
 
-/** One row per job. The reasoning and the other models wait behind a tap. */
+/** One row and one bar per job. The comparison, the reasoning and the other models wait behind a tap. */
 export function BillJobs({ rows }: { rows: LineResult[] }) {
+  const most = Math.max(...rows.map((r) => r.currentCost), 0.01);
   return (
-    <section className="band bill" aria-labelledby="jobs-title">
-      <h2 id="jobs-title">What to change</h2>
-      <div className="rows">
-        {rows.map((row) => <Job key={row.line.id} row={row} open={rows.length === 1} />)}
-      </div>
-    </section>
+    <div className="rows">
+      {rows.map((row) => <Job key={row.line.id} row={row} most={most} open={rows.length === 1} />)}
+    </div>
   );
 }
 
-function Job({ row, open }: { row: LineResult; open: boolean }) {
+function Job({ row, most, open }: { row: LineResult; most: number; open: boolean }) {
   const { line } = row;
-  const saves = row.savings > 0;
   return (
     <details className="row" open={open}>
       <summary>
-        <span className="row-name">{line.label}</span>
-        <span className="row-price">
-          {saves ? <><Struck>{money(row.currentCost)}</Struck> <ins>{money(row.optimisedCost)}</ins></> : money(row.currentCost)}
-        </span>
-        <span className="row-why">{row.reason}</span>
+        <span className="job-name">{line.label}</span>
+        <span className="job-price">{money(row.optimisedCost)}{row.savings > 0 && <small> was {money(row.currentCost)}</small>}</span>
+        <span className="job-how">{shortAdvice(row)}</span>
+        {row.currentCost > 0 && <Split was={row.currentCost} now={row.optimisedCost} most={most} />}
       </summary>
       <div className="row-more">
+        <Compare row={row} job={line.label} />
+        <p>{row.reason} Test a new model on your own work before you switch.</p>
         {row.options.length > 0 ? (
           <table className="options">
             <caption>Models that would do this job</caption>

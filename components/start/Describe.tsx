@@ -30,13 +30,14 @@ const toDraft = (lines: IntakeLine[]): Pick<Draft, "lines" | "guesses"> => ({
   guesses: Object.fromEntries(lines.map((l) => [l.line.id, l.inferred])),
 });
 
-/** One question and one box. Everything else waits for the next screen. */
-export function Describe() {
+/** One box. It is on the landing page, and on its own page for people who arrive from a shared bill. */
+export function Describe({ focus = false }: { focus?: boolean }) {
   const { description } = useDraft();
   const ready = useReady();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const [example, setExample] = useState(0);
   const setDescription = (text: string) => updateDraft((d) => ({ ...d, description: text }));
 
   // If someone leaves for the next screen while we're reading, their own numbers win.
@@ -69,31 +70,33 @@ export function Describe() {
     router.push("/review");
   }
 
+  function tryExample() {
+    setDescription(EXAMPLES[example % EXAMPLES.length].text);
+    setExample(example + 1);
+    setProblem(null);
+  }
+
   return (
-    <form className="step ask" onSubmit={submit}>
-      <h1><label htmlFor="description">What do you use LLMs for?</label></h1>
+    <form className="ask" onSubmit={submit}>
       <div className={`ask-box${busy ? " busy" : ""}`}>
+        <label className="sr-only" htmlFor="description">What do you use AI for?</label>
         <textarea
           id="description"
           value={description}
           readOnly={busy}
           maxLength={MAX_DESCRIPTION_LENGTH}
-          autoFocus
-          placeholder="About 40,000 support chats a month on GPT-4o, with a long system prompt"
+          autoFocus={focus}
+          rows={2}
+          placeholder="A support bot on GPT-4o, about 40,000 chats a month"
           onChange={(e) => setDescription(e.target.value)}
         />
-      </div>
-      {!description && (
-        <div className="examples">
-          <span>Try one:</span>
-          {EXAMPLES.map((e) => <button key={e.label} type="button" className="quiet" onClick={() => setDescription(e.text)}>{e.label}</button>)}
+        <div className="ask-row">
+          <button type="button" className="quiet" disabled={!ready || busy} onClick={tryExample}>{example ? "Another example" : "Try an example"}</button>
+          <button className="button orange" disabled={!ready || busy}>{busy ? "Reading it" : "Check my bill"}</button>
         </div>
-      )}
-      <div aria-live="polite">{problem && <p className="problem">{problem}</p>}</div>
-      <div className="go">
-        <button className="button" disabled={!ready || busy}>{busy ? "Reading it" : "Continue"}</button>
-        <button type="button" className="quiet" disabled={!ready} onClick={startEmpty}>Fill it in myself</button>
       </div>
+      <div aria-live="polite">{problem && <p className="problem">{problem}</p>}</div>
+      <button type="button" className="quiet ask-self" disabled={!ready} onClick={startEmpty}>Or fill in the numbers yourself</button>
     </form>
   );
 }

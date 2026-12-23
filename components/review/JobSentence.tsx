@@ -10,17 +10,17 @@ import { ChoiceGap, NumberGap, TextGap } from "./Inline";
 
 const TASK_WORDS: Record<Task, string> = {
   chat: "a chat job",
-  classification: "a tagging or extraction job",
+  classification: "a sorting or tagging job",
   summarisation: "a summarising job",
   code: "a coding job",
-  rag: "Q&A over documents",
+  rag: "answering from documents",
   agentic: "an agent with several steps",
 };
 
 const QUALITY_WORDS: Record<Quality, string> = {
-  frontier: "must stay frontier",
-  good: "only has to be good enough",
-  cheapest: "can be the cheapest that works",
+  frontier: "needs the strongest AI there is",
+  good: "just needs to be good",
+  cheapest: "can use the cheapest that works",
 };
 
 const MODEL_GROUPS = Object.values(PROVIDERS).map((p) => ({
@@ -54,13 +54,13 @@ export function JobSentence({ line, position, guesses, errors, onChange, onRemov
         <NumberGap label="Requests a month" value={line.requestsPerMonth} placeholder="how many" onChange={(requestsPerMonth) => onChange({ requestsPerMonth })} {...state("requestsPerMonth")} /> times a month.
       </p>
       <p className="sentence-more">
-        Each time it sends <NumberGap label="Input tokens per request" value={line.inputTokens} placeholder="how many" onChange={(inputTokens) => onChange({ inputTokens })} {...state("inputTokens")} /> tokens and gets{" "}
-        <NumberGap label="Output tokens per request, thinking included" value={line.outputTokens} placeholder="how many" onChange={(outputTokens) => onChange({ outputTokens })} {...state("outputTokens")} /> back.{" "}
-        <span className="keep"><NumberGap label="Percent of input that is the same every time" value={line.prefixPercent} placeholder="0" onChange={(prefixPercent) => onChange({ prefixPercent })} {...state("prefixPercent")} />%</span> of what it sends never changes, and{" "}
-        <span className="keep"><NumberGap label="Percent of requests that can wait 24 hours" value={line.deferrablePercent} placeholder="0" onChange={(deferrablePercent) => onChange({ deferrablePercent })} {...state("deferrablePercent")} />%</span> of it can wait a day.
+        Each time it reads <NumberGap label="Input tokens per request" value={line.inputTokens} placeholder="how many" onChange={(inputTokens) => onChange({ inputTokens })} {...state("inputTokens")} /> tokens and writes{" "}
+        <NumberGap label="Output tokens per request, thinking included" value={line.outputTokens} placeholder="how many" onChange={(outputTokens) => onChange({ outputTokens })} {...state("outputTokens")} />.{" "}
+        <span className="keep"><NumberGap label="Percent of input that is the same every time" value={line.prefixPercent} placeholder="0" onChange={(prefixPercent) => onChange({ prefixPercent })} {...state("prefixPercent")} />%</span> of what it reads is the same every time, and{" "}
+        <span className="keep"><NumberGap label="Percent of requests that can wait 24 hours" value={line.deferrablePercent} placeholder="0" onChange={(deferrablePercent) => onChange({ deferrablePercent })} {...state("deferrablePercent")} />%</span> of the work can wait a day.
       </p>
       <p className="sentence-more">
-        The model{" "}
+        It{" "}
         <ChoiceGap label="Quality needed" value={line.quality} shown={QUALITY_WORDS[line.quality]} groups={[{ options: (Object.entries(QUALITY_WORDS) as [Quality, string][]) }]} onChange={(quality) => onChange({ quality })} {...state("quality")} />
         . We <ChoiceGap label="Prompt caching" value={line.alreadyCaching ? "yes" : "no"} shown={line.alreadyCaching ? "already use" : "don't use"} groups={yesNo} onChange={(v) => onChange({ alreadyCaching: v === "yes" })} /> prompt caching, and{" "}
         <ChoiceGap label="Batch API" value={line.alreadyBatching ? "yes" : "no"} shown={line.alreadyBatching ? "already use" : "don't use"} groups={yesNo} onChange={(v) => onChange({ alreadyBatching: v === "yes" })} /> a batch API.

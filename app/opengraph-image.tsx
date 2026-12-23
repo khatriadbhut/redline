@@ -3,11 +3,11 @@ import { dollars } from "@/lib/format";
 import { SAMPLE_LINES } from "@/lib/sample";
 import { poster, POSTER_SIZE } from "@/lib/server/poster";
 
-export const alt = "$3,575 with a red line through it, and $288 below. See what your LLM bill should be.";
+export const alt = "A dial for one month. A small black part is marked $288 is enough, and the rest is orange.";
 export const size = POSTER_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
-  const sample = optimiseBill(SAMPLE_LINES);
-  return poster({ was: dollars(sample.currentMonthly), now: dollars(sample.optimisedMonthly), words: "See what your LLM bill should be" });
+  const { currentMonthly, optimisedMonthly } = optimiseBill(SAMPLE_LINES);
+  return poster({ share: optimisedMonthly / currentMonthly, big: dollars(optimisedMonthly), words: `is enough, not ${dollars(currentMonthly)}` });
 }

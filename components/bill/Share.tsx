@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { BillResult } from "@/lib/engine/types";
 import { dollars } from "@/lib/format";
+import { overkillPercent } from "@/lib/words";
 import { publishBill } from "./actions";
 
 const reportUrl = (slug: string) => `${window.location.origin}/r/${slug}`;
@@ -12,8 +13,8 @@ export function ShareLink({ url, result }: { url: string; result: BillResult }) 
   const [copied, setCopied] = useState(false);
   const post =
     result.verdict === "efficient"
-      ? `Redline checked our LLM bill and found nothing worth changing.`
-      : `Our LLM bill is ${dollars(result.currentMonthly)} a month. Redline says it could be ${dollars(result.optimisedMonthly)}. The sums:`;
+      ? "Overkill checked our AI bill and found nothing worth changing."
+      : `${overkillPercent(result.currentMonthly, result.optimisedMonthly)}% of our AI bill is overkill. We pay ${dollars(result.currentMonthly)} a month and ${dollars(result.optimisedMonthly)} is enough.`;
 
   async function copy() {
     try {

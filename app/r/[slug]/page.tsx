@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { Page } from "@/components/Chrome";
 import { BillView } from "@/components/bill/BillView";
 import { ShareLink } from "@/components/bill/Share";
-import { dollars, yearlySaving } from "@/lib/format";
+import { dollars } from "@/lib/format";
 import { siteUrl } from "@/lib/server/http";
 import { getReport } from "@/lib/server/reports";
+import { overkillPercent } from "@/lib/words";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,9 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!report) return { title: "Report not found" };
   const title =
     report.verdict === "efficient"
-      ? `A ${dollars(report.currentMonthly)} LLM bill with nothing to cut`
-      : `${yearlySaving(report)} a year off an LLM bill`;
-  const description = `${dollars(report.currentMonthly)} a month today, ${dollars(report.optimisedMonthly)} after the changes. See the sums, then check your own.`;
+      ? `A ${dollars(report.currentMonthly)} AI bill with nothing to cut`
+      : `${overkillPercent(report.currentMonthly, report.optimisedMonthly)}% of this AI bill is overkill`;
+  const description = `${dollars(report.currentMonthly)} a month now, and ${dollars(report.optimisedMonthly)} is enough. See why, then check your own.`;
   // Unlisted: anyone with the link can read it, but search engines are asked not to collect them.
   return { title, description, robots: { index: false }, openGraph: { title, description }, twitter: { card: "summary_large_image", title, description } };
 }
@@ -42,7 +43,7 @@ export default async function ReportPage({ params }: Props) {
           <section className="band offer loud">
             <div>
               <h2>What should yours be?</h2>
-              <p>Describe the models you run. It&rsquo;s free, and there&rsquo;s no login.</p>
+              <p>Say what you use AI for. It&rsquo;s free, and there&rsquo;s no login.</p>
               <div className="go"><Link className="button" href="/start">Check my own bill</Link></div>
             </div>
             <div className="share">

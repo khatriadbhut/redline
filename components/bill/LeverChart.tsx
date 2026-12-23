@@ -5,9 +5,9 @@ import { exact } from "@/lib/format";
 
 const LEVER_NAMES: Record<Lever, string> = {
   downgrade: "Cheaper models",
-  routing: "Routing easy requests",
-  batch: "Batch pricing",
-  caching: "Prompt caching",
+  routing: "Small model for easy requests",
+  batch: "Discount for work that can wait",
+  caching: "Discount for repeated text",
 };
 
 interface Bar {
@@ -19,7 +19,7 @@ interface Bar {
   kind: "total" | "cut" | "maybe";
 }
 
-/** The red line again, once per saving. Each starts where the last one stopped, so nothing can be counted twice. */
+/** One orange bar per saving. Each starts where the last one stopped, so nothing can be counted twice. */
 export function LeverChart({ result }: { result: BillResult }) {
   const whole = result.currentMonthly;
   const share = (n: number) => (whole > 0 ? (n / whole) * 100 : 0);
@@ -32,14 +32,14 @@ export function LeverChart({ result }: { result: BillResult }) {
     return { name: LEVER_NAMES[lever], amount: amount > 0 ? `\u2212${exact(amount)}` : exact(0), left: share(left), width: share(amount), kind: "cut" };
   });
   const bars: Bar[] = [
-    { name: "Today", amount: exact(whole), left: 0, width: 100, kind: "total" },
+    { name: "You pay now", amount: exact(whole), left: 0, width: 100, kind: "total" },
     ...cuts,
-    { name: "After", amount: exact(result.optimisedMonthly), left: 0, width: share(result.optimisedMonthly), kind: "total" },
+    { name: "Enough", amount: exact(result.optimisedMonthly), left: 0, width: share(result.optimisedMonthly), kind: "total" },
   ];
 
   return (
     <section className="band" aria-labelledby="chart-title">
-      <h2 id="chart-title">Where it comes off</h2>
+      <h2 id="chart-title">What brings it down</h2>
       <div>
         <table className="chart">
           <caption className="sr-only">Monthly cost today, what each change takes off, and the cost after</caption>
@@ -54,8 +54,8 @@ export function LeverChart({ result }: { result: BillResult }) {
           </tbody>
         </table>
         <p className="chart-note">
-          {optional > 0 && <>Routing easy requests to a smaller model would save another {exact(optional)}, but you asked for frontier, so it isn&rsquo;t counted. </>}
-          Meterline&rsquo;s {METERLINE_DISCOUNT * 100}% off list price would bring this to {exact(withMeterline)}. <Link href="/method">How it&rsquo;s worked out</Link>
+          {optional > 0 && <>Routing easy requests to a smaller model would save another {exact(optional)}, but you asked for the strongest, so it isn&rsquo;t counted. </>}
+          Meterline&rsquo;s {METERLINE_DISCOUNT * 100}% off list price would bring this to {exact(withMeterline)}. <Link href="/method">See the sums</Link>
         </p>
       </div>
     </section>

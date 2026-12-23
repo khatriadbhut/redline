@@ -1,8 +1,8 @@
 {
-  "name": "redline",
+  "name": "overkill",
   "version": "0.1.0",
   "private": true,
-  "description": "Your LLM API bill, marked up: which model, caching and batch changes would cut it, with the maths shown.",
+  "description": "Shows what your AI bill should be, and which cheaper model would do the same work.",
   "engines": {
     "node": ">=22"
   },

@@ -27,8 +27,8 @@ export function NextSteps({ result }: { result: BillResult }) {
     return offer(
       <>Meterline can make it {dollars(result.optimisedMonthly - result.committedExtra)}</>,
       <>
-        Commit to a volume and Meterline sells the same models at 20% below list price. That&rsquo;s another {dollars(result.committedExtra)} a
-        month off what&rsquo;s left, and it isn&rsquo;t in the savings above.
+        Meterline sells the same AI models at 20% below list price if you commit to an amount. That&rsquo;s another {dollars(result.committedExtra)} a
+        month off, and it isn&rsquo;t in the savings above.
       </>,
       <LeadForm lines={lines} kind="report" offerCall button="Email me this bill" />,
       true,

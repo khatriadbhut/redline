@@ -1,51 +1,74 @@
 import Link from "next/link";
 import { Footer, Page } from "@/components/Chrome";
-import { Jobs } from "@/components/landing/Jobs";
-import { Poster } from "@/components/Line";
+import { Compare } from "@/components/Compare";
+import { Dial, DialLabels } from "@/components/Dial";
+import { Split } from "@/components/Split";
+import { Describe } from "@/components/start/Describe";
 import { optimiseBill } from "@/lib/engine/optimise";
 import { FAQ } from "@/lib/faq";
-import { dollars } from "@/lib/format";
-import { MODELS } from "@/lib/pricing/models";
+import { count, dollars, money } from "@/lib/format";
+import { getModel } from "@/lib/pricing/models";
 import { demoJobs, SAMPLE_LINES } from "@/lib/sample";
+import { cheaperBy } from "@/lib/words";
+
+const BAND = 108;
 
 export default function Home() {
   const sample = optimiseBill(SAMPLE_LINES);
-  const models = MODELS.filter((m) => m.status === "current").length;
+  const was = dollars(sample.currentMonthly);
+  const needed = dollars(sample.optimisedMonthly);
+  const extra = dollars(sample.monthlySavings);
+  const share = sample.optimisedMonthly / sample.currentMonthly;
+  const [bot] = sample.lines;
+  const jobs = demoJobs();
+  const most = Math.max(...jobs.map((j) => j.currentCost));
 
   return (
     <Page>
       <section className="hero">
-        <Poster was={dollars(sample.currentMonthly)} now={dollars(sample.optimisedMonthly)} caption="An example bill, per month" />
-        <h1>See what your LLM bill should be</h1>
-        <div className="hero-go">
-          <p>Tell us which models you run. We find the cheaper setup that still does the job.</p>
-          <Link className="button" href="/start">Check my bill</Link>
+        <Dial share={share} band={BAND}>
+          <DialLabels needed={needed} extra={`${extra} of overkill`} share={share} band={BAND} />
+        </Dial>
+        <div className="hero-words">
+          <h1>Your AI bill should stop on the 3rd</h1>
+          <p>Is your AI stronger than the job needs? Tell us what you use it for, and see what it should cost.</p>
+          <Describe />
+        </div>
+        <p className="hero-note">
+          Example: three AI features for {was} a month.<span className="hero-sum"> {needed} is enough.</span>
+        </p>
+      </section>
+
+      <section className="band">
+        <h2>Same work, {cheaperBy(bot.currentCost, bot.optimisedCost)}</h2>
+        <div>
+          <p className="lede">A support bot answering {count(bot.line.requestsPerMonth)} chats a month.</p>
+          <Compare row={bot} job="Support bot" />
         </div>
       </section>
 
       <section className="band">
-        <h2>Same work, lower price</h2>
-        <Jobs jobs={demoJobs()} />
+        <h2>Small jobs don’t need a genius</h2>
+        <div>
+          <p className="lede">AI charges for every word it reads and writes, and strong AI charges the most. <b className="key">Black</b> is what each job needs. <b className="key extra">Orange</b> is extra.</p>
+          <ul className="jobs">
+            {jobs.map((j) => (
+              <li key={j.tab}>
+                <span className="job-name">{j.sentence}</span>
+                <span className="job-price">{money(j.optimisedCost)}{j.optimisedCost < j.currentCost && <small> was {money(j.currentCost)}</small>}</span>
+                <span className="job-how">
+                  {j.modelId === j.recommendedModelId ? `Already right on ${getModel(j.modelId).name}` : `${getModel(j.recommendedModelId).name} instead of ${getModel(j.modelId).name}`}
+                </span>
+                <Split was={j.currentCost} now={j.optimisedCost} most={most} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className="band claims">
-        <div>
-          <h2>Only models that pass</h2>
-          <p>A cheaper model has to clear a public benchmark for your kind of work. <Link href="/method">See the scores</Link></p>
-        </div>
-        <div>
-          <h2>Every price has a link</h2>
-          <p>{models} models from seven providers, read off their own pages on 23 December 2026.</p>
-        </div>
-        <div>
-          <h2>No email to see it</h2>
-          <p>Your bill stays in your browser until you choose to share it.</p>
-        </div>
-      </section>
-
-      <section className="band faq" aria-labelledby="faq-title">
+      <section className="band" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions</h2>
-        <div>
+        <div className="faq">
           {FAQ.map(({ question, answer }) => (
             <details key={question}>
               <summary>{question}</summary>
@@ -56,11 +79,8 @@ export default function Home() {
       </section>
 
       <section className="finale">
-        <div className="finale-line" aria-hidden="true" />
-        <div className="finale-text">
-          <h2>What should yours be?</h2>
-          <Link className="button" href="/start">Check my bill</Link>
-        </div>
+        <h2>What should yours be?</h2>
+        <Link className="button" href="/start">Check my bill</Link>
       </section>
       <Footer />
     </Page>

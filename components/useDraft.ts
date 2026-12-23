@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { type Draft, EMPTY_DRAFT, readDraft } from "@/lib/draft";
 
-const KEY = "redline:draft:1";
+const KEY = "overkill:draft:1";
 
 let current: Draft | null = null;
 const listeners = new Set<() => void>();
