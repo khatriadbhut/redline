@@ -40,7 +40,6 @@ export async function readDescription(description: string, apiKey: string): Prom
         systemInstruction: { parts: [{ text: INTAKE_SYSTEM_PROMPT }] },
         contents: [{ role: "user", parts: [{ text: intakeUserPrompt(description) }] }],
         generationConfig: {
-          temperature: 0,
           maxOutputTokens: MAX_OUTPUT_TOKENS,
           responseMimeType: "application/json",
           responseJsonSchema: intakeJsonSchema,

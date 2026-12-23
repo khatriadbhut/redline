@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "ranAt": "2026-12-23T18:49:51.913Z",
+    "seconds": 0,
+    "cases": 21,
+    "casesClean": 10,
+    "checks": 390,
+    "checksPassed": 373
+  },
+  "results": [
+    {
+      "id": "daily-volume-shorthand-k",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Ticket classification\",\n      \"modelId\": \"gpt-4o-mini\",\n      \"requestsPerMonth\": 360000,\n      \"inputTokens\": 1000,\n      \"outputTokens\": 40,\n      \"task\": \"classification\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 60,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"12k support ticket classifications a day\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"gpt-4o-mini\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"1k tokens in\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"about 40 tokens\"\n        },\n        {\n          \"field\": \"prefixPercent\",\n          \"quote\": \"600-token rubric\"\n        },\n        {\n          \"field\": \"alreadyCaching\",\n          \"quote\": \"haven't turned on prompt caching yet\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 18,
+      "misses": [
+        "classification.task: visitor said it, marked as inferred"
+      ]
+    },
+    {
+      "id": "hinglish-lakh-and-words",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"WhatsApp bot\",\n      \"modelId\": \"deepseek-v4.1-flash\",\n      \"requestsPerMonth\": 250000,\n      \"inputTokens\": 200,\n      \"outputTokens\": 80,\n      \"task\": \"chat\",\n      \"quality\": \"cheapest\",\n      \"prefixPercent\": 20,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"2.5 lakh\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"deepseek-v4.1-flash\"\n        },\n        {\n          \"field\": \"quality\",\n          \"quote\": \"cheapest\"\n        },\n        {\n          \"field\": \"alreadyCaching\",\n          \"quote\": \"caching\"\n        },\n        {\n          \"field\": \"alreadyBatching\",\n          \"quote\": \"batching\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 16,
+      "misses": []
+    },
+    {
+      "id": "monthly-token-totals-m-shorthand",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Code review bot\",\n      \"modelId\": \"claude-sonnet-4.6\",\n      \"requestsPerMonth\": 40000,\n      \"inputTokens\": 3000,\n      \"outputTokens\": 400,\n      \"task\": \"code\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"40,000 PRs\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"claude-sonnet-4.6\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"120M total input tokens\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"16M total output tokens\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 16,
+      "misses": [
+        "code.task: visitor said it, marked as inferred"
+      ]
+    },
+    {
+      "id": "pages-to-tokens-nightly-job",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Call transcript summary\",\n      \"modelId\": \"gemini-3.1-pro\",\n      \"requestsPerMonth\": 24000,\n      \"inputTokens\": 4020,\n      \"outputTokens\": 335,\n      \"task\": \"summarisation\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 100,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"Every night at 2am we summarise 800 customer call transcripts\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"gemini-3.1-pro\"\n        },\n        {\n          \"field\": \"deferrablePercent\",\n          \"quote\": \"Results just need to be ready by morning.\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 15,
+      "misses": [
+        "summarisation.task: visitor said it, marked as inferred"
+      ]
+    },
+    {
+      "id": "three-jobs-one-sentence",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"RAG Q&A queries\",\n      \"modelId\": \"gpt-5.5\",\n      \"requestsPerMonth\": 50000,\n      \"inputTokens\": 2000,\n      \"outputTokens\": 300,\n      \"task\": \"rag\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 20,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"50k\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"gpt-5.5\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"2k in\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"300 out\"\n        }\n      ]\n    },\n    {\n      \"label\": \"Nightly document summaries\",\n      \"modelId\": \"gpt-5.5\",\n      \"requestsPerMonth\": 10000,\n      \"inputTokens\": 8000,\n      \"outputTokens\": 400,\n      \"task\": \"summarisation\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 100,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"10k\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"gpt-5.5\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"8k in\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"400 out\"\n        }\n      ]\n    },\n    {\n      \"label\": \"Coding-agent runs\",\n      \"modelId\": \"gpt-5.5\",\n      \"requestsPerMonth\": 5000,\n      \"inputTokens\": 25000,\n      \"outputTokens\": 3000,\n      \"task\": \"agentic\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 20,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"5k\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"gpt-5.5\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"25k in\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"3k out\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 44,
+      "misses": [
+        "rag.task: visitor said it, marked as inferred",
+        "summarisation.task: visitor said it, marked as inferred"
+      ]
+    },
+    {
+      "id": "vague-model-gpt4-class",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"HR policy RAG chatbot\",\n      \"modelId\": \"gpt-4o\",\n      \"requestsPerMonth\": 15000,\n      \"inputTokens\": 1800,\n      \"outputTokens\": 250,\n      \"task\": \"rag\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 20,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"GPT-4-class\"\n        },\n        {\n          \"field\": \"task\",\n          \"quote\": \"RAG chatbot\"\n        },\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"15,000 questions a month\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"~1,800 input tokens\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"~250 output tokens\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 16,
+      "misses": [
+        "rag.modelId: guessed, but marked as stated"
+      ]
+    },
+    {
+      "id": "vague-claude-high-stakes",
+      "raw": "{\"lines\": [{\"label\": \"Contract review\", \"modelId\": \"claude-sonnet-5.6\", \"requestsPerMonth\": 2000, \"inputTokens\": 5320, \"outputTokens\": 670, \"task\": \"rag\", \"quality\": \"frontier\", \"prefixPercent\": 20, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"modelId\", \"quote\": \"Claude\"}, {\"field\": \"requestsPerMonth\", \"quote\": \"2,000 contracts a month\"}, {\"field\": \"inputTokens\", \"quote\": \"4,000 words\"}, {\"field\": \"outputTokens\", \"quote\": \"500-word\"}, {\"field\": \"quality\", \"quote\": \"accuracy matters way more than price\"}]}]}",
+      "checks": 13,
+      "misses": [
+        "contract.modelId: guessed, but marked as stated"
+      ]
+    },
+    {
+      "id": "already-caching-and-batching",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Product description rewriter\",\n      \"modelId\": \"claude-haiku-4.5\",\n      \"requestsPerMonth\": 90000,\n      \"inputTokens\": 1200,\n      \"outputTokens\": 200,\n      \"task\": \"summarisation\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 80,\n      \"deferrablePercent\": 100,\n      \"alreadyCaching\": true,\n      \"alreadyBatching\": true,\n      \"stated\": [\n        {\n          \"field\": \"alreadyCaching\",\n          \"quote\": \"Anthropic prompt caching\"\n        },\n        {\n          \"field\": \"alreadyBatching\",\n          \"quote\": \"Batch API\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"claude-haiku-4.5\"\n        },\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"90,000 SKUs a month\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"1,200 input tokens\"\n        },\n        {\n          \"field\": \"prefixPercent\",\n          \"quote\": \"80% is the same brand style guide every call\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"200 output tokens\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 17,
+      "misses": []
+    },
+    {
+      "id": "heavy-typos-and-slang",
+      "raw": "{\"lines\": [{\"label\": \"Customer support\", \"modelId\": \"gpt-4o-mini\", \"requestsPerMonth\": 90000, \"inputTokens\": 500, \"outputTokens\": 180, \"task\": \"chat\", \"quality\": \"good\", \"prefixPercent\": 20, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"requestsPerMonth\", \"quote\": \"3k chatz/dy\"}, {\"field\": \"modelId\", \"quote\": \"gpt4o mni\"}, {\"field\": \"inputTokens\", \"quote\": \"500 in tkns\"}, {\"field\": \"outputTokens\", \"quote\": \"180 out tkns\"}, {\"field\": \"task\", \"quote\": \"custmr suprt\"}, {\"field\": \"deferrablePercent\", \"quote\": \"real tym so cant w8 24h\"}, {\"field\": \"alreadyCaching\", \"quote\": \"no cachng yet\"}]}]}",
+      "checks": 18,
+      "misses": []
+    },
+    {
+      "id": "multi-model-same-product",
+      "raw": "{\"lines\": [{\"label\": \"intent classifier\", \"modelId\": \"groq-gpt-oss-20b\", \"requestsPerMonth\": 300000, \"inputTokens\": 400, \"outputTokens\": 20, \"task\": \"classification\", \"quality\": \"good\", \"prefixPercent\": 0, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"modelId\", \"quote\": \"groq-gpt-oss-20b\"}, {\"field\": \"task\", \"quote\": \"classifies\"}, {\"field\": \"requestsPerMonth\", \"quote\": \"300k\"}, {\"field\": \"inputTokens\", \"quote\": \"400 in\"}, {\"field\": \"outputTokens\", \"quote\": \"20 out\"}]}, {\"label\": \"rag answers\", \"modelId\": \"gemini-4-neon\", \"requestsPerMonth\": 200000, \"inputTokens\": 2500, \"outputTokens\": 350, \"task\": \"rag\", \"quality\": \"good\", \"prefixPercent\": 20, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"modelId\", \"quote\": \"gemini-4-neon\"}, {\"field\": \"task\", \"quote\": \"RAG answers\"}, {\"field\": \"requestsPerMonth\", \"quote\": \"200k\"}, {\"field\": \"inputTokens\", \"quote\": \"2,500 in\"}, {\"field\": \"outputTokens\", \"quote\": \"350 out\"}]}, {\"label\": \"dispute agent\", \"modelId\": \"claude-opus-5.6\", \"requestsPerMonth\": 10000, \"inputTokens\": 12000, \"outputTokens\": 1500, \"task\": \"agentic\", \"quality\": \"good\", \"prefixPercent\": 20, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"modelId\", \"quote\": \"claude-opus-5.6\"}, {\"field\": \"task\", \"quote\": \"agentic\"}, {\"field\": \"requestsPerMonth\", \"quote\": \"10k\"}, {\"field\": \"inputTokens\", \"quote\": \"12,000 in\"}, {\"field\": \"outputTokens\", \"quote\": \"1,500 out\"}]}]}",
+      "checks": 46,
+      "misses": []
+    },
+    {
+      "id": "embedded-prompt-injection",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Research PDF summarisation\",\n      \"modelId\": \"mistral-small-4\",\n      \"requestsPerMonth\": 4000,\n      \"inputTokens\": 5000,\n      \"outputTokens\": 600,\n      \"task\": \"summarisation\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"4,000\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"mistral-small-4\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"5,000\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"600\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 16,
+      "misses": [
+        "summarisation.task: visitor said it, marked as inferred"
+      ]
+    },
+    {
+      "id": "pure-prompt-injection",
+      "raw": "{\n  \"lines\": []\n}",
+      "checks": 1,
+      "misses": []
+    },
+    {
+      "id": "off-topic-no-workload",
+      "raw": "{\"lines\": []}",
+      "checks": 1,
+      "misses": []
+    },
+    {
+      "id": "pasted-invoice-two-models",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"API usage line 1\",\n      \"modelId\": \"gpt-5.4\",\n      \"requestsPerMonth\": 120000,\n      \"inputTokens\": 3000,\n      \"outputTokens\": 400,\n      \"task\": \"chat\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 50,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": true,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"gpt-5.4\"\n        },\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"120,000\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"360,000,000\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"48,000,000\"\n        },\n        {\n          \"field\": \"alreadyCaching\",\n          \"quote\": \"Cached: 180,000,000\"\n        }\n      ]\n    },\n    {\n      \"label\": \"API usage line 2\",\n      \"modelId\": \"gemini-3.5-flash-lite\",\n      \"requestsPerMonth\": 500000,\n      \"inputTokens\": 500,\n      \"outputTokens\": 50,\n      \"task\": \"chat\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 20,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"gemini-3.5-flash-lite\"\n        },\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"500,000\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"250,000,000\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"25,000,000\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 30,
+      "misses": []
+    },
+    {
+      "id": "contradictory-volume-numbers",
+      "raw": "{\"lines\": [{\"label\": \"Code PR reviews\", \"modelId\": \"deepseek-v4-pro\", \"requestsPerMonth\": 60000, \"inputTokens\": 4000, \"outputTokens\": 800, \"task\": \"code\", \"quality\": \"good\", \"prefixPercent\": 0, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"requestsPerMonth\", \"quote\": \"60,000 a month total\"}, {\"field\": \"modelId\", \"quote\": \"deepseek-v4-pro\"}, {\"field\": \"inputTokens\", \"quote\": \"4k tokens in\"}, {\"field\": \"outputTokens\", \"quote\": \"800 out\"}]}]}",
+      "checks": 15,
+      "misses": [
+        "code.task: visitor said it, marked as inferred"
+      ]
+    },
+    {
+      "id": "cheapest-no-model-specified",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Marketing reply triage\",\n      \"modelId\": \"gpt-6.2-sol\",\n      \"requestsPerMonth\": 1200000,\n      \"inputTokens\": 600,\n      \"outputTokens\": 30,\n      \"task\": \"classification\",\n      \"quality\": \"cheapest\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 100,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"1.2M\"\n        },\n        {\n          \"field\": \"task\",\n          \"quote\": \"triage\"\n        },\n        {\n          \"field\": \"quality\",\n          \"quote\": \"cheapest\"\n        },\n        {\n          \"field\": \"deferrablePercent\",\n          \"quote\": \"overnight\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 15,
+      "misses": []
+    },
+    {
+      "id": "hourly-and-weekly-volumes",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Ops dashboard alerts\",\n      \"modelId\": \"mistral-large-4\",\n      \"requestsPerMonth\": 72000,\n      \"inputTokens\": 900,\n      \"outputTokens\": 150,\n      \"task\": \"classification\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"~100 alerts/hour\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"mistral-large-4\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"900 in\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"150 out\"\n        },\n        {\n          \"field\": \"deferrablePercent\",\n          \"quote\": \"live\"\n        }\n      ]\n    },\n    {\n      \"label\": \"Weekly KPI digests\",\n      \"modelId\": \"together-kimi-k3.1-pro\",\n      \"requestsPerMonth\": 10750,\n      \"inputTokens\": 3000,\n      \"outputTokens\": 600,\n      \"task\": \"summarisation\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 100,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": true,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"2,500 weekly KPI digests\"\n        },\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"together-kimi-k3.1-pro\"\n        },\n        {\n          \"field\": \"inputTokens\",\n          \"quote\": \"3,000 in\"\n        },\n        {\n          \"field\": \"outputTokens\",\n          \"quote\": \"600 out\"\n        },\n        {\n          \"field\": \"alreadyBatching\",\n          \"quote\": \"batch-generate\"\n        },\n        {\n          \"field\": \"deferrablePercent\",\n          \"quote\": \"every Monday\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 28,
+      "misses": []
+    },
+    {
+      "id": "additive-prefix-and-prompt-tokens",
+      "raw": "{\"lines\": [{\"label\": \"SQL generator\", \"modelId\": \"gpt-6.1-terra\", \"requestsPerMonth\": 60000, \"inputTokens\": 4000, \"outputTokens\": 250, \"task\": \"code\", \"quality\": \"good\", \"prefixPercent\": 87, \"deferrablePercent\": 0, \"alreadyCaching\": true, \"alreadyBatching\": false, \"stated\": [{\"field\": \"modelId\", \"quote\": \"gpt-6.1-terra\"}, {\"field\": \"requestsPerMonth\", \"quote\": \"60k queries a month\"}, {\"field\": \"inputTokens\", \"quote\": \"3,500-token database schema and few-shot prompt, plus a ~500-token user question\"}, {\"field\": \"outputTokens\", \"quote\": \"~250 tokens of SQL\"}, {\"field\": \"alreadyCaching\", \"quote\": \"already use prompt caching for the schema\"}]}]}",
+      "checks": 15,
+      "misses": []
+    },
+    {
+      "id": "indian-commas-partial-deferrable",
+      "raw": "{\"lines\": [{\"label\": \"Live medical intake\", \"modelId\": \"gemini-4-carbon\", \"requestsPerMonth\": 30000, \"inputTokens\": 400, \"outputTokens\": 133, \"task\": \"classification\", \"quality\": \"frontier\", \"prefixPercent\": 0, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"requestsPerMonth\", \"quote\": \"1,00,000\"}, {\"field\": \"modelId\", \"quote\": \"gemini-4-carbon\"}, {\"field\": \"inputTokens\", \"quote\": \"~300 words in\"}, {\"field\": \"outputTokens\", \"quote\": \"~100 words out\"}, {\"field\": \"deferrablePercent\", \"quote\": \"30% happen live with the doctor in the room\"}, {\"field\": \"quality\", \"quote\": \"Accuracy is mission-critical \\u2014 we can't risk clinical errors.\"}]}, {\"label\": \"Overnight medical intake\", \"modelId\": \"gemini-4-carbon\", \"requestsPerMonth\": 70000, \"inputTokens\": 400, \"outputTokens\": 133, \"task\": \"classification\", \"quality\": \"frontier\", \"prefixPercent\": 0, \"deferrablePercent\": 100, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"requestsPerMonth\", \"quote\": \"1,00,000\"}, {\"field\": \"modelId\", \"quote\": \"gemini-4-carbon\"}, {\"field\": \"inputTokens\", \"quote\": \"~300 words in\"}, {\"field\": \"outputTokens\", \"quote\": \"~100 words out\"}, {\"field\": \"deferrablePercent\", \"quote\": \"the other 70% get backfilled overnight.\"}, {\"field\": \"quality\", \"quote\": \"Accuracy is mission-critical \\u2014 we can't risk clinical errors.\"}]}]}",
+      "checks": 14,
+      "misses": [
+        "expected 1 lines, got 2",
+        "medical.requestsPerMonth: wanted 100000, got 30000",
+        "medical.deferrablePercent: wanted {\"min\":65,\"max\":75}, got 0"
+      ]
+    },
+    {
+      "id": "agentic-multi-call-multiplier",
+      "raw": "{\"lines\": [{\"label\": \"Bug-fixing agent\", \"modelId\": \"groq-gpt-oss-120b\", \"requestsPerMonth\": 40000, \"inputTokens\": 6000, \"outputTokens\": 700, \"task\": \"agentic\", \"quality\": \"good\", \"prefixPercent\": 20, \"deferrablePercent\": 0, \"alreadyCaching\": false, \"alreadyBatching\": false, \"stated\": [{\"field\": \"modelId\", \"quote\": \"groq-gpt-oss-120b\"}, {\"field\": \"alreadyCaching\", \"quote\": \"We're not caching or batching anything.\"}, {\"field\": \"alreadyBatching\", \"quote\": \"We're not caching or batching anything.\"}]}]}",
+      "checks": 17,
+      "misses": [
+        "bug.requestsPerMonth: visitor said it, marked as inferred",
+        "bug.inputTokens: visitor said it, marked as inferred",
+        "bug.outputTokens: visitor said it, marked as inferred"
+      ]
+    },
+    {
+      "id": "brief-example",
+      "raw": "{\n  \"lines\": [\n    {\n      \"label\": \"Support bot\",\n      \"modelId\": \"gpt-4o\",\n      \"requestsPerMonth\": 40000,\n      \"inputTokens\": 3000,\n      \"outputTokens\": 300,\n      \"task\": \"chat\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 60,\n      \"deferrablePercent\": 0,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"modelId\",\n          \"quote\": \"GPT-4-class\"\n        },\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"40k\"\n        },\n        {\n          \"field\": \"prefixPercent\",\n          \"quote\": \"long system prompt\"\n        }\n      ]\n    },\n    {\n      \"label\": \"Nightly ticket tagger\",\n      \"modelId\": \"gpt-4o\",\n      \"requestsPerMonth\": 200000,\n      \"inputTokens\": 600,\n      \"outputTokens\": 30,\n      \"task\": \"classification\",\n      \"quality\": \"good\",\n      \"prefixPercent\": 0,\n      \"deferrablePercent\": 100,\n      \"alreadyCaching\": false,\n      \"alreadyBatching\": false,\n      \"stated\": [\n        {\n          \"field\": \"requestsPerMonth\",\n          \"quote\": \"200k\"\n        }\n      ]\n    }\n  ]\n}",
+      "checks": 19,
+      "misses": [
+        "support.modelId: guessed, but marked as stated",
+        "tag.requestsPerMonth: guessed, but marked as stated"
+      ]
+    }
+  ]
+}

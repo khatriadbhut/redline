@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { intakeUserPrompt } from "@/lib/intake/prompt";
-import { parseIntake } from "@/lib/intake/schema";
+import { intakeJsonSchema, parseIntake } from "@/lib/intake/schema";
 
 const TEXT = "We run a support bot on GPT-4o, about 40k chats a month.";
 
@@ -37,6 +37,29 @@ describe("checking what the model sends back", () => {
     const result = parse(reply({ stated: [{ field: "inputTokens", quote: "1,500 tokens each" }] }));
     if (!result.ok) throw new Error(result.reason);
     expect(result.lines[0].inferred).toContain("inputTokens");
+  });
+
+  it("doesn't accept words without a number as proof of a count", () => {
+    const text = "A bot with a long system prompt";
+    const result = parseIntake(JSON.stringify({ lines: [reply({ stated: [{ field: "inputTokens", quote: "long system prompt" }] })] }), text);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.lines[0].inferred).toContain("inputTokens");
+  });
+
+  it.each([
+    ["gpt-4o", "GPT-4o", true],
+    ["claude-sonnet-4.6", "on Sonnet 4.6", true],
+    ["claude-sonnet-5.6", "Claude", false],
+    ["gpt-4o", "GPT-4-class models", false],
+    ["gpt-4o-mini", "gpt-4o", false],
+  ])("takes %s as named by '%s': %s", (modelId, quote, named) => {
+    const result = parseIntake(JSON.stringify({ lines: [reply({ modelId, stated: [{ field: "modelId", quote }] })] }), `We run a bot ${quote}`);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.lines[0].inferred.includes("modelId")).toBe(!named);
+  });
+
+  it("sends Gemini no number limits it would refuse", () => {
+    expect(JSON.stringify(intakeJsonSchema)).not.toContain("9007199254740991");
   });
 
   it.each([

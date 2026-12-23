@@ -3,6 +3,7 @@
  *
  *   npm run eval                 calls the production model, needs GEMINI_API_KEY
  *   npm run eval -- --via agy    same prompt and schema through the agy CLI, no key needed, different model
+ *   npm run eval -- --replies f  scores replies collected elsewhere: a JSON object of case id to raw text
  *   npm run eval -- --only id    one case
  */
 import { execFile } from "node:child_process";
@@ -26,6 +27,8 @@ const AGY_MODEL = "gemini-helium-low";
 const PARALLEL = 11;
 const args = process.argv.slice(2);
 const option = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+const savedReplies = option("--replies");
+const replies = savedReplies ? (JSON.parse(readFileSync(savedReplies, "utf8")) as Record<string, string>) : null;
 const via = option("--via") ?? "gemini";
 
 /** agy can read files, so it runs in an empty folder where it can't find the expected answers. */
@@ -111,7 +114,7 @@ async function main() {
   await Promise.all(
     Array.from({ length: PARALLEL }, async () => {
       for (let c = queue.shift(); c; c = queue.shift()) {
-        const raw = await ask(c.input).catch((e: unknown) => `call failed: ${e instanceof Error ? e.message.slice(0, 120) : e}`);
+        const raw = replies ? (replies[c.id] ?? "no reply") : await ask(c.input).catch((e: unknown) => `call failed: ${e instanceof Error ? e.message.slice(0, 120) : e}`);
         results.push({ id: c.id, raw, ...score(c, raw) });
       }
     }),

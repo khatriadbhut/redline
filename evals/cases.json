@@ -200,7 +200,6 @@
         },
         "stated": [
           "modelId",
-          "requestsPerMonth",
           "inputTokens",
           "outputTokens",
           "task"
@@ -379,7 +378,6 @@
           "alreadyCaching": false
         },
         "stated": [
-          "modelId",
           "requestsPerMonth",
           "inputTokens",
           "outputTokens",
@@ -851,23 +849,17 @@
       {
         "match": "tag",
         "expect": {
-          "requestsPerMonth": {
-            "oneOf": [
-              200000,
-              6000000
-            ]
-          },
+          "requestsPerMonth": 200000,
           "task": "classification",
           "deferrablePercent": 100,
           "modelId": "gpt-4o"
         },
-        "stated": [
-          "requestsPerMonth"
-        ],
+        "stated": [],
         "inferred": [
           "inputTokens",
           "outputTokens",
-          "modelId"
+          "modelId",
+          "requestsPerMonth"
         ]
       }
     ]

@@ -74,3 +74,7 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 68 | 2026-12-24 | The live site reads descriptions through Netlify's AI gateway | Claude | It supplies a Gemini key by itself, so no key of Adbhut's is needed or at risk |
 | 69 | 2026-12-24 | Live daily cap set to $0.03, not $2 | Claude | The free plan has 300 credits a month for all of Adbhut's sites, and all of them pause at zero. AI costs 180 credits a dollar. Three cents a day is at most 5.4 credits |
 | 70 | 2026-12-24 | Test on preview deploys; production deploys only when something is ready | Claude | A production deploy costs 15 credits, a preview none |
+| 71 | 2026-12-24 | Safe-integer limits are removed from the schema sent to Gemini | Claude | It refused every request because of them. Found on the live site, not by the evals |
+| 72 | 2026-12-24 | A quote for a count needs a digit, and a quote for a model needs that model's name | Claude | The production model backed guesses with real but vague words |
+| 73 | 2026-12-24 | A nightly volume with no "per night" or "per month" is read as the monthly total | Claude | It has two fair readings, and this one claims the smaller saving |
+| 74 | 2026-12-24 | Stopped tuning at 383 of 389 on the production model | Claude | All values were right; further changes would fit the test, not visitors |

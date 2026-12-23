@@ -42,7 +42,7 @@ There were two fixes. The prompt now says that a job with no model of its own us
 
 The suspicion was right about something else too. The evals run through agy, an agent that can open files, and the first run happened inside the repo, next to the expected answers. It now runs from an empty folder. The score stayed the same, but only the second run counts as evidence.
 
-One gap remains. These runs used Gemini Helium, because agy doesn't offer Flash-Lite, the smaller model the site calls.
+The bigger surprise came on the live site: the first real call failed outright. The schema library writes the limits of a safe integer on every whole number, and Gemini refuses a request that contains them. The evals had gone through agy on a stronger model, so 391 of 391 said nothing about that. Run against the real model, the same cases passed 373 of 390. After one worked example and two stricter checks in code, that became 383 of 389, with every number right.
 
 ## 4. How AI coding tools were used
 
@@ -61,7 +61,7 @@ The rule that came out of it: a reviewer's finding is a claim to check, not an i
 > Adbhut: these are yours to score. The notes are evidence from the record, to argue with.
 
 - **Discipline: _/10.** The work happened in one stretch across 23 and 24 December, not spread over the week.
-- **Code quality: _/10.** Typed throughout, 84 tests, one engine shared by the browser and the server. The event tracking described in METRICS.md isn't built.
+- **Code quality: _/10.** Typed throughout, 91 tests, one engine shared by the browser and the server. The event tracking described in METRICS.md isn't built.
 - **Design sense: _/10.** One idea, the marked-up printout, carried through the page, the chart and the share image.
 - **Problem-solving: _/10.** The thinking-token fix and the leaked settings file are the two best examples.
 - **Product thinking: _/10.** Noticing that the tool shrinks Meterline's own revenue. No real user has tried it yet.
