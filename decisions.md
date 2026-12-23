@@ -90,3 +90,4 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 84 | 2026-12-24 | The name Redline goes. The replacement isn't chosen yet; "Overkill" is proposed | Adbhut | The name doesn't tell anyone what the tool does, and the brief says naming is part of the test |
 | 85 | 2026-12-24 | Meterline's logo is an M cut from a round dial, with one needle leaning to low | Adbhut, from Claude's drawings | The M and the needle in the dial were his idea. Six rounds, judged beside famous logos. A low needle is what Meterline sells |
 | 86 | 2026-12-24 | The logo has three drawings: the mark, a lighter one for the name, and a wider-gapped one for 32px and below | Claude | At 16px the normal gap is under one pixel and fills in |
+| 87 | 2026-12-24 | Orange #ff4d12 is the brand colour | Adbhut, from Claude's proposal | It works on black and white, and the two real companies called Meterline use purple and blue |
