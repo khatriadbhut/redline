@@ -52,3 +52,10 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 46 | 2026-12-24 | Shared reports ask search engines not to index them | Claude | People share a link with someone, not with Google |
 | 47 | 2026-12-24 | No testimonials on the site | Claude | Adbhut's rule against fake social proof. The brief's mocked block is in LANDING_COPY.md, labelled as mocked |
 | 48 | 2026-12-24 | Netlify confirmed over Vercel | Adbhut | Database included, account already signed in |
+| 49 | 2026-12-24 | Yearly saving is 12 times the monthly figures as shown | agy, accepted | It checked our sum: ($3,575 - $288) x 12 is $39,444 and we printed $39,449 from unrounded values |
+| 50 | 2026-12-24 | Lower scores are printed next to our bar for the tier | agy, accepted | "0.35, down from 0.71" beside "meets our strong bar" looked like a contradiction |
+| 51 | 2026-12-24 | Optional routing moved below "After" in the chart | agy, accepted | An uncounted bar in the middle broke the staircase |
+| 52 | 2026-12-24 | The call checkbox starts unticked | agy, accepted | Pre-ticked consent costs trust |
+| 53 | 2026-12-24 | "Make a public link" stays the main button on a result | agy, rejected | Sharing is the growth loop the brief asks for, and the text under it says exactly what becomes public |
+| 54 | 2026-12-24 | Price-alert signups are real: `npm run alerts` marks saved bills again and emails people whose saving grew | Claude | The page promises that email |
+| 55 | 2026-12-24 | PRICING_SOURCES.md and MODEL_TIERS.md are generated, with a test that fails on drift | Claude | Hand-kept price lists go stale |

@@ -29,7 +29,7 @@ export function NextSteps({ result }: { result: BillResult }) {
           </p>
           <p className="soft">The 20% isn&rsquo;t in any of the savings above.</p>
         </div>
-        <LeadForm lines={lines} kind="report" offerCall button="Send my report and set up a call" />
+        <LeadForm lines={lines} kind="report" offerCall button="Email me this bill" />
       </section>
     );
   }

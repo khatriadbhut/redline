@@ -1,5 +1,5 @@
 import type { BillResult } from "@/lib/engine/types";
-import { dollars } from "@/lib/format";
+import { dollars, yearlySaving } from "@/lib/format";
 
 /** The numbers people screenshot. When there is little to save, it says that instead. */
 export function Headline({ result }: { result: BillResult }) {
@@ -10,7 +10,7 @@ export function Headline({ result }: { result: BillResult }) {
         <p className="year-line">
           You pay {dollars(result.currentMonthly)} a month.{" "}
           {result.monthlySavings >= 1
-            ? `We could only find ${dollars(result.monthlySavings)} a month to take off (${dollars(result.annualSavings)} a year), which may not be worth your time.`
+            ? `We could only find ${dollars(result.monthlySavings)} a month to take off (${yearlySaving(result)} a year), which may not be worth your time.`
             : "We looked at every model we price and found nothing worth changing."}
         </p>
       </>
@@ -26,7 +26,7 @@ export function Headline({ result }: { result: BillResult }) {
         <span className="unit">a month</span>
       </h1>
       <p className="year-line">
-        That&rsquo;s <strong>{dollars(result.annualSavings)} less over a year</strong>, at list prices. Test a new model on your own prompts
+        That&rsquo;s <strong>{yearlySaving(result)} less over a year</strong>, at list prices. Test a new model on your own prompts
         before you switch.
       </p>
     </>

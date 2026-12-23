@@ -2,7 +2,7 @@ import { PROVIDERS } from "../pricing/providers";
 import { getModel, PRICES_CHECKED_ON } from "../pricing/models";
 import type { Model } from "../pricing/types";
 import { modelsAtLeast, REQUIRED_TIER, TASK_RULES, taskScore, TIER_LABELS, tierFor, type Tier } from "../tiers";
-import { type Task, TASK_PHRASES, type WorkloadLine } from "../workload";
+import { type Task, type WorkloadLine } from "../workload";
 import { canCache, fitsContext, type Levers, monthlyCost, trafficFor, type Traffic } from "./cost";
 import { explainLine, lineNotes } from "./explain";
 import { EASY_SHARE, MISROUTED } from "./routing";
@@ -163,27 +163,30 @@ function topOptions(candidates: Candidate[], current: Model, line: WorkloadLine)
     monthlyCost: c.best,
     inputPrice: c.model.prices.input,
     outputPrice: c.model.prices.output,
-    tradeOff: tradeOff(c, first, current, line.task),
+    tradeOff: tradeOff(c, current, line.task),
   }));
 }
 
-function tradeOff(c: Candidate, cheapest: Candidate, current: Model, task: Task): string {
+function tradeOff(c: Candidate, current: Model, task: Task): string {
   if (c.model.id === current.id) return "What you run today, with batch and caching where they help.";
 
   const move =
     c.model.provider === current.provider
-      ? `Same vendor, so it's a one-line change.`
+      ? "Same vendor, so it's a one-line change."
       : `New vendor, so you need an account with ${PROVIDERS[c.model.provider].name} and a data review.`;
+
+  const extra = c.model.denseTokenizer && !current.denseTokenizer ? " Counts about 30% more tokens for the same text." : "";
 
   const before = taskScore(current, task);
   const after = taskScore(c.model, task);
-  const metric = TASK_RULES[task].metricName;
-  if (before !== null && after !== null && before !== after) {
-    const direction = after > before ? "up" : "down";
-    return `${move} Scores ${formatScore(after)} on ${metric}, ${direction} from ${formatScore(before)}.`;
+  const { metricName, ...bars } = TASK_RULES[task];
+  if (after === null) return move + extra;
+  if (before !== null && after < before) {
+    const bar = { 3: bars.frontier, 2: bars.strong, 1: bars.basic }[c.tier];
+    return `${move} Scores ${formatScore(after)} on ${metricName}, down from ${formatScore(before)}. Our ${TIER_LABELS[c.tier].toLowerCase()} bar is ${formatScore(bar)}.${extra}`;
   }
-  if (c.tier > cheapest.tier) return `${move} ${TIER_LABELS[c.tier]} tier for ${TASK_PHRASES[task]}, so a safer first step.`;
-  return after === null ? move : `${move} Scores ${formatScore(after)} on ${metric}.`;
+  const rise = before !== null && after > before ? `, up from ${formatScore(before)}` : "";
+  return `${move} Scores ${formatScore(after)} on ${metricName}${rise}.${extra}`;
 }
 
 const formatScore = (n: number) => (n > 1 ? Math.round(n).toLocaleString("en-US") : n.toFixed(2));

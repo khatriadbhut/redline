@@ -28,3 +28,8 @@ export function count(n: number): string {
 export function percent(fraction: number): string {
   return `${Math.round(fraction * 100)}%`;
 }
+
+/** Twelve times the monthly saving as it is shown, in whole dollars, so a reader who checks the sum gets the same answer. */
+export function yearlySaving(bill: { currentMonthly: number; optimisedMonthly: number }): string {
+  return dollars(12 * (Math.round(bill.currentMonthly) - Math.round(bill.optimisedMonthly)));
+}

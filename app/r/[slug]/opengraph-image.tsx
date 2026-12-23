@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { dollars } from "@/lib/format";
+import { dollars, yearlySaving } from "@/lib/format";
 import { getModel } from "@/lib/pricing/models";
 import { getReport } from "@/lib/server/reports";
 
@@ -36,7 +36,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             Redline
             <div style={{ position: "absolute", left: -6, right: -6, top: 31, height: 5, background: PEN }} />
           </div>
-          <div style={{ display: "flex", fontFamily: "Azeret", fontSize: 24, letterSpacing: -1, color: SOFT }}>LLM API usage, 30 days</div>
+          <div style={{ display: "flex", fontFamily: "Azeret", fontSize: 24, letterSpacing: -1, color: SOFT }}>Your LLM bill, marked up. Free, no login.</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", flex: 1, padding: "0 56px", background: "#e3f0e3" }}>
           {cuts ? (
@@ -51,7 +51,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             <div style={{ display: "flex", fontSize: 104, lineHeight: 1 }}>{report ? "Already in good shape" : "Your LLM bill, marked up in red"}</div>
           )}
           <div style={{ display: "flex", marginTop: 18, fontSize: 46 }}>
-            {cuts ? `a month. ${dollars(cuts.annualSavings)} less over a year.` : report ? `${was} a month, and nothing worth cutting.` : ""}
+            {cuts ? `a month. ${yearlySaving(cuts)} less over a year.` : report ? `${was} a month, and nothing worth cutting.` : ""}
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontFamily: "Azeret", fontSize: 25, letterSpacing: -1 }}>

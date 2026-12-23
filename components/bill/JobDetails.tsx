@@ -33,8 +33,12 @@ export function JobDetails({ rows }: { rows: LineResult[] }) {
                           <a href={model.priceUrl} rel="noreferrer">{model.name}</a>
                         </th>
                         <td>{TIER_LABELS[o.tier]}, {PROVIDERS[model.provider].name}</td>
-                        <td className="num">{tokenPrice(o.inputPrice)} / {tokenPrice(o.outputPrice)}</td>
-                        <td className="num">{money(o.monthlyCost)}</td>
+                        <td className="num">
+                          {tokenPrice(o.inputPrice)} / {tokenPrice(o.outputPrice)}<span className="phone-only"> per 1M</span>
+                        </td>
+                        <td className="num month">
+                          {money(o.monthlyCost)}<span className="phone-only"> a month</span>
+                        </td>
                         <td className="trade">{o.tradeOff}</td>
                       </tr>
                     );

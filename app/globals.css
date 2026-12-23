@@ -147,7 +147,7 @@ textarea::placeholder { color: #5c6e63; }
 .bill .why { font-size: 0.98rem; line-height: 1.42; }
 .bill tfoot th, .bill tfoot td { border-top: 2px solid var(--ink); font-size: 1.12rem; font-weight: 700; }
 .bill tfoot .cost { font-size: 1.3rem; }
-.bill tfoot .year { font-size: 1rem; font-weight: 500; }
+.bill tfoot .year { letter-spacing: -0.05em; font-size: 1rem; font-weight: 500; }
 .bill .cost ins { font-weight: 700; }
 .bill tbody .reason td { padding-top: 0; font-size: 0.98rem; line-height: 1.42; max-width: 60ch; }
 @media (max-width: 47.99rem) {
@@ -232,7 +232,10 @@ textarea::placeholder { color: #5c6e63; }
 .grid-table tbody tr:nth-child(odd) { background: var(--bar); }
 .grid-table tbody th { font-weight: 640; white-space: nowrap; }
 .grid-table .num { font-family: var(--mono); letter-spacing: -0.04em; text-align: right; white-space: nowrap; }
+.options .month { font-weight: 700; }
+.phone-only { display: none; }
 @media (max-width: 47.99rem) {
+  .phone-only { display: inline; }
   .options { min-width: 0; }
   .options thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .options tr { display: grid; grid-template-columns: 1fr auto; padding: 0.4rem 0; }

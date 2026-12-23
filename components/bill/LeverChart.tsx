@@ -19,7 +19,7 @@ export function LeverChart({ result }: { result: BillResult }) {
   const steps = LEVERS.map((lever, i) => {
     const saved = LEVERS.slice(0, i).reduce((total, l) => total + result.levers[l], 0);
     return { lever, amount: result.levers[lever], left: whole - saved - result.levers[lever] };
-  });
+  }).filter((step) => step.lever !== "routing" || step.amount > 0 || optional === 0);
 
   return (
     <section className="block levers" aria-labelledby="levers-title">
@@ -49,21 +49,15 @@ export function LeverChart({ result }: { result: BillResult }) {
             </td>
             <td className="amount">{money(whole)}</td>
           </tr>
-          {steps.map(({ lever, amount, left }) => {
-            const maybe = lever === "routing" && amount <= 0 && optional > 0;
-            return (
-              <tr key={lever} className={amount > 0 || maybe ? undefined : "none"}>
-                <th scope="row">{LEVER_NAMES[lever]}{maybe && <span className="sr-only"> (optional, not counted)</span>}</th>
-                <td className="plot" aria-hidden="true">
-                  <span className="track">
-                    {amount > 0 && <i style={{ left: width(left, whole), width: width(amount, whole) }} />}
-                    {maybe && <i className="maybe" style={{ left: width(Math.max(0, left - optional), whole), width: width(optional, whole) }} />}
-                  </span>
-                </td>
-                <td className="amount">{maybe ? `(${money(optional)})` : amount > 0 ? `-${money(amount)}` : "$0"}</td>
-              </tr>
-            );
-          })}
+          {steps.map(({ lever, amount, left }) => (
+            <tr key={lever} className={amount > 0 ? undefined : "none"}>
+              <th scope="row">{LEVER_NAMES[lever]}</th>
+              <td className="plot" aria-hidden="true">
+                <span className="track">{amount > 0 && <i style={{ left: width(left, whole), width: width(amount, whole) }} />}</span>
+              </td>
+              <td className="amount">{amount > 0 ? `-${money(amount)}` : "$0"}</td>
+            </tr>
+          ))}
           <tr className="end">
             <th scope="row">After</th>
             <td className="plot" aria-hidden="true">
@@ -71,6 +65,17 @@ export function LeverChart({ result }: { result: BillResult }) {
             </td>
             <td className="amount">{money(result.optimisedMonthly)}</td>
           </tr>
+          {optional > 0 && (
+            <tr>
+              <th scope="row">Optional: route easy requests</th>
+              <td className="plot" aria-hidden="true">
+                <span className="track">
+                  <i className="maybe" style={{ left: width(result.optimisedMonthly - optional, whole), width: width(optional, whole) }} />
+                </span>
+              </td>
+              <td className="amount">(-{money(optional)})</td>
+            </tr>
+          )}
           <tr>
             <th scope="row">With Meterline&rsquo;s {METERLINE_DISCOUNT * 100}% off</th>
             <td className="plot" aria-hidden="true">

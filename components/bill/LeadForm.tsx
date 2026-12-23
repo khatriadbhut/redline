@@ -85,7 +85,7 @@ export function LeadForm({ lines, kind, offerCall, button }: LeadFormProps) {
       </details>
       {offerCall && (
         <label className="check">
-          <input type="checkbox" name="wantsCall" defaultChecked />
+          <input type="checkbox" name="wantsCall" />
           <span>Set up a 20-minute call with Meterline</span>
         </label>
       )}

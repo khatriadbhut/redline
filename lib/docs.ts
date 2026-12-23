@@ -1,0 +1,113 @@
+import { DEEPSEEK_PEAK_SHARE, MODELS, PRICES_CHECKED_ON } from "./pricing/models";
+import { PROVIDERS } from "./pricing/providers";
+import type { Model } from "./pricing/types";
+import { FRONTIER_INDEX, MAX_SUMMARY_HALLUCINATION, TASK_RULES, taskScore, TIER_LABELS, tierFor, type Tier } from "./tiers";
+import { TASK_LABELS, TASKS } from "./workload";
+
+const usd = (n: number) => `$${Number(n.toFixed(4))}`;
+const providers = Object.values(PROVIDERS);
+
+function priceLines(m: Model): string[] {
+  const end = `${m.priceUrl} — checked ${m.checkedOn}`;
+  const caching = `${PROVIDERS[m.provider].cachingUrl} — checked ${m.checkedOn}`;
+  if (m.provider === "deepseek" && m.deferredPrices) {
+    const { input, output } = m.deferredPrices;
+    const read = m.prices.cachedInput / (1 + DEEPSEEK_PEAK_SHARE);
+    return [
+      `- ${m.name}, off-peak: input ${usd(input)} / output ${usd(output)} per 1M tokens — ${end}`,
+      `- ${m.name}, peak: input ${usd(input * 2)} / output ${usd(output * 2)} per 1M tokens — ${end}`,
+      `  - Prompt caching: write free (billed as input) / read ${usd(read)} off-peak, ${usd(read * 2)} peak per 1M tokens — ${end}`,
+      `  - The engine charges live traffic ${usd(m.prices.input)} / ${usd(m.prices.output)}: 35 of 168 hours a week are peak.`,
+    ];
+  }
+  const lines = [`- ${m.name}: input ${usd(m.prices.input)} / output ${usd(m.prices.output)} per 1M tokens — ${end}`];
+  const write = m.prices.cacheWrite > m.prices.input ? `write ${usd(m.prices.cacheWrite)}` : `write ${usd(m.prices.input)} (no extra charge)`;
+  lines.push(`  - Prompt caching: ${write} / read ${usd(m.prices.cachedInput)} per 1M tokens, from ${m.minCacheTokens.toLocaleString("en-US")} tokens — ${caching}`);
+  if (m.deferredPrices) lines.push(`  - Batch: input ${usd(m.deferredPrices.input)} / output ${usd(m.deferredPrices.output)} per 1M tokens — ${PROVIDERS[m.provider].deferred?.url} — checked ${m.checkedOn}`);
+  if (m.longContext) {
+    const p = m.longContext.prices;
+    lines.push(`  - Over ${m.longContext.above.toLocaleString("en-US")} input tokens: input ${usd(p.input)} / output ${usd(p.output)}, cache write ${usd(p.cacheWrite)} / read ${usd(p.cachedInput)} — ${end}`);
+  }
+  if (m.priceNote) lines.push(`  - ${m.priceNote}`);
+  if (m.retiresOn) lines.push(`  - Shuts down ${m.retiresOn}: https://developers.openai.com/api/docs/deprecations`);
+  return lines;
+}
+
+export function pricingSourcesDoc(): string {
+  const sections = providers.map((p) => {
+    const models = MODELS.filter((m) => m.provider === p.id);
+    const older = models.filter((m) => m.status === "legacy");
+    return [
+      `## ${p.name}`,
+      ...models.filter((m) => m.status === "current").flatMap(priceLines),
+      `- Cache lifetime used: ${p.cacheTtlMinutes} minutes. ${p.cacheTtlNote}. — ${p.cachingUrl} — checked ${PRICES_CHECKED_ON}`,
+      ...(p.deferredNote ? [`- ${p.deferredNote} — ${p.id === "together" ? "https://docs.together.ai/docs/inference/batch/overview" : p.pricingUrl} — checked ${PRICES_CHECKED_ON}`] : []),
+      ...(older.length ? ["", "Older models people can have today. The engine never recommends these.", "", ...older.flatMap(priceLines)] : []),
+    ].join("\n");
+  });
+  return `# Pricing sources
+
+Every price the engine uses, in US dollars per million tokens at standard, global rates. This file is generated from
+\`lib/pricing/models.ts\` by \`npm run docs\`, and a test fails if the two disagree.
+
+${sections.join("\n\n")}
+
+## Meterline
+- Committed capacity: a flat 20% off list price. This is the assumption the assignment sets, not a published price.
+`;
+}
+
+const TIERS: Tier[] = [3, 2, 1];
+const show = (n: number) => (n > 1 ? n.toLocaleString("en-US") : n.toFixed(3));
+
+export function modelTiersDoc(): string {
+  const current = MODELS.filter((m) => m.status === "current");
+  const tasks = TASKS.map((task) => {
+    const rule = TASK_RULES[task];
+    const rows = TIERS.flatMap((tier) =>
+      current
+        .filter((m) => tierFor(m, task) === tier)
+        .sort((a, b) => (taskScore(b, task) ?? 0) - (taskScore(a, task) ?? 0))
+        .map((m) => {
+          const hand = rule.placedByHand?.[m.id];
+          const evidence = hand ? `By hand: ${hand.reason}` : show(taskScore(m, task) as number);
+          const index = m.benchmarks?.intelligenceIndex;
+          return `| ${TIER_LABELS[tier]} | ${m.name} (${PROVIDERS[m.provider].name}) | ${evidence} | ${index ?? "not published"} | ${m.benchmarks?.effort} | [scores](${m.benchmarks?.url})${hand ? `, [IFBench](${hand.url})` : ""} |`;
+        }),
+    );
+    const out = current.filter((m) => tierFor(m, task) === null).map((m) => m.name);
+    return `## ${TASK_LABELS[task]}
+
+${rule.why}
+
+Measured by [${rule.metricName}](${rule.metricUrl}). Frontier ${show(rule.frontier)} or more, with an Intelligence Index of ${FRONTIER_INDEX} or more. Strong ${show(rule.strong)}. Basic ${show(rule.basic)}.
+
+| Tier | Model | Score | Intelligence Index | Effort | Source |
+|---|---|---|---|---|---|
+${rows.join("\n")}
+
+${out.length ? `Not suggested for this task: ${out.join(", ")}.` : "Every current model has a tier for this task."}`;
+  });
+
+  return `# Model tiers
+
+A model's tier is worked out by \`lib/tiers.ts\` from one published score per task. Nobody types a tier in, apart from two
+placements marked "By hand". This file is generated by \`npm run docs\`, and a test fails if it is out of date.
+
+"Must stay frontier" allows Frontier only. "Good enough is fine" allows Strong and up. "Cheapest that works" allows Basic and up.
+Scores were read on ${PRICES_CHECKED_ON} from [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models), which runs every model itself.
+
+${tasks.join("\n\n")}
+
+## Where I used judgement
+
+- **Which test stands for which task.** No public test measures "support chat" or "ticket tagging". I picked the closest one and said why above.
+- **The cut-offs.** They sit in gaps between groups of scores, not at a natural law. Moving one changes a tier, and they are all in one table in \`lib/tiers.ts\`.
+- **Frontier needs a second score.** DeepSeek V4.1 Flash beats GPT-6.3 Astra on AA-Briefcase but scores 35.6 on the Intelligence Index. Calling it frontier on one test would be wrong, so frontier also needs an index of ${FRONTIER_INDEX}, a level that starts at GPT-6.2 Sol (47.9).
+- **Effort.** Scores are for medium effort. Where only higher effort is published (DeepSeek, Kimi, GLM, Muse Spark, gpt-oss) I had to use that, which flatters those models.
+- **gpt-oss on classification.** Both score 0 or nothing on AutomationBench, but 0.69 and 0.65 on [IFBench](https://artificialanalysis.ai/evaluations/ifbench), which tests following exact instructions. I put them in Basic by hand.
+- **Ministral 3 8B is kept out of reading tasks.** It made up facts in 21.7% of summaries on [Vectara's leaderboard](https://github.com/vectara/hallucination-leaderboard) (30 Nov 2026). The limit is ${MAX_SUMMARY_HALLUCINATION * 100}%.
+- **LMArena is not used.** Its site refused my requests, and I don't cite pages I couldn't open.
+- **Older models have no tier.** They can be what you run today, never what we suggest.
+`;
+}

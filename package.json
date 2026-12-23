@@ -15,7 +15,8 @@
     "test": "vitest run",
     "docs": "tsx scripts/build-docs.ts",
     "db:migrate": "tsx scripts/migrate.ts",
-    "eval": "tsx evals/run.ts"
+    "eval": "tsx evals/run.ts",
+    "alerts": "tsx --conditions=react-server scripts/price-alerts.ts"
   },
   "dependencies": {
     "@netlify/database": "^2.0.6",

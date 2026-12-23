@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BillView } from "@/components/bill/BillView";
 import { ShareLink } from "@/components/bill/Share";
-import { dollars } from "@/lib/format";
+import { dollars, yearlySaving } from "@/lib/format";
 import { siteUrl } from "@/lib/server/http";
 import { getReport } from "@/lib/server/reports";
 
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title =
     report.verdict === "efficient"
       ? `A ${dollars(report.currentMonthly)} LLM bill with nothing to cut`
-      : `${dollars(report.annualSavings)} a year off an LLM bill`;
+      : `${yearlySaving(report)} a year off an LLM bill`;
   const description = `${dollars(report.currentMonthly)} a month today, ${dollars(report.optimisedMonthly)} after the changes. See each line, then mark up your own bill.`;
   // Unlisted: anyone with the link can read it, but search engines are asked not to collect them.
   return { title, description, robots: { index: false }, openGraph: { title, description }, twitter: { card: "summary_large_image", title, description } };

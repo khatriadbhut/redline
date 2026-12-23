@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { BillResult, LineResult } from "@/lib/engine/types";
-import { count, dollars, money } from "@/lib/format";
+import { count, money, yearlySaving } from "@/lib/format";
 import { getModel } from "@/lib/pricing/models";
 
 /** An old value crossed out in red with the new one under it, or just the value when nothing changed. */
@@ -83,7 +83,7 @@ export function Bill({ result, compact, marking }: BillProps) {
           <tr>
             <th scope="row" colSpan={compact ? 2 : 3}>
               Total
-              {saves && <span className="spec year">{dollars(result.annualSavings)} less over a year</span>}
+              {saves && <span className="spec year">{yearlySaving(result)} less over a year</span>}
             </th>
             <td className="cost">
               <Marked was={money(result.currentMonthly)} now={money(result.optimisedMonthly)} />
