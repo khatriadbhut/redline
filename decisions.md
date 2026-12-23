@@ -86,3 +86,7 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 80 | 2026-12-24 | Options, notes and assumptions wait behind each job | Claude | Needed for trust, not for the first look. A single job opens by itself |
 | 81 | 2026-12-24 | "Per month" beside the numbers, exact cents in the chart, a button that stays in view, focus in the question box | agy, accepted | The chart's rounded figures didn't add up |
 | 82 | 2026-12-24 | Kept the red ending | agy, rejected | It judged a still. On the page it is the line itself, thickening as you scroll |
+| 83 | 2026-12-24 | The second design (big type on flat colour) is rejected. The next one is modern 2D, close to Apple's interface style, with no 3D objects | Adbhut | It looked generic and showed no trace of the research |
+| 84 | 2026-12-24 | The name Redline goes. The replacement isn't chosen yet; "Overkill" is proposed | Adbhut | The name doesn't tell anyone what the tool does, and the brief says naming is part of the test |
+| 85 | 2026-12-24 | Meterline's logo is an M cut from a round dial, with one needle leaning to low | Adbhut, from Claude's drawings | The M and the needle in the dial were his idea. Six rounds, judged beside famous logos. A low needle is what Meterline sells |
+| 86 | 2026-12-24 | The logo has three drawings: the mark, a lighter one for the name, and a wider-gapped one for 32px and below | Claude | At 16px the normal gap is under one pixel and fills in |
