@@ -91,3 +91,6 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 85 | 2026-12-24 | Meterline's logo is an M cut from a round dial, with one needle leaning to low | Adbhut, from Claude's drawings | The M and the needle in the dial were his idea. Six rounds, judged beside famous logos. A low needle is what Meterline sells |
 | 86 | 2026-12-24 | The logo has three drawings: the mark, a lighter one for the name, and a wider-gapped one for 32px and below | Claude | At 16px the normal gap is under one pixel and fills in |
 | 87 | 2026-12-24 | Orange #ff4d12 is the brand colour | Adbhut, from Claude's proposal | It works on black and white, and the two real companies called Meterline use purple and blue |
+| 88 | 2026-12-24 | The name is Overkill | Adbhut, from Claude's proposal | It says the problem in one word: paying for a stronger AI than the job needs |
+| 89 | 2026-12-24 | The comparison is a dial of one month. Black is needed, orange is extra, everywhere on the site | Adbhut approved the pictures | It comes from the logo, and it explains the product without a paragraph |
+| 90 | 2026-12-24 | Little text, in words someone outside software understands | Adbhut | "AI" instead of "LLM" on the pages, and a one-line explanation of tokens, caching and batch where they appear |

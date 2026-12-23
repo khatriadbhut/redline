@@ -80,7 +80,7 @@ a.quiet { text-decoration: underline; }
 @keyframes appear { from { opacity: 0; } }
 
 /* ---- landing: the dial is the page ---- */
-.hero { --r: min(47.5vw, 100svh - 9.75rem); position: relative; display: grid; justify-items: center; padding: 0 var(--edge) 1.5rem; text-align: center; }
+.hero { --r: min(47.5vw, 100svh - 9.75rem); position: relative; display: grid; justify-items: center; padding: 0 0 1.5rem; text-align: center; }
 .hero > .dial { grid-area: 1 / 1; width: calc(var(--r) * 2); }
 .hero-words { grid-area: 1 / 1; align-self: end; display: grid; justify-items: center; gap: calc(var(--r) * 0.03); width: calc(var(--r) * 0.98); }
 .hero h1 { font-size: calc(var(--r) * 0.108); max-width: 8.4em; }
@@ -90,7 +90,7 @@ a.quiet { text-decoration: underline; }
 .hero-sum { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 62rem), (max-height: 42rem) {
-  .hero { gap: 1.75rem; padding-bottom: 3rem; }
+  .hero { gap: 1.75rem; padding: 0 var(--edge) 3rem; }
   .hero-words { display: contents; }
   .hero h1 { order: 1; font-size: clamp(2.75rem, 12.4vw, 4.75rem); }
   .hero > .dial { order: 2; grid-area: auto; width: min(100%, 38rem); }
