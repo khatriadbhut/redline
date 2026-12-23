@@ -8,7 +8,8 @@ const DEFAULT_CAP_USD = 2;
 const micros = (usd: number) => Math.ceil(usd * 1_000_000);
 
 export function dailyCapUsd(): number {
-  const configured = Number(process.env.LLM_DAILY_CAP_USD ?? DEFAULT_CAP_USD);
+  const setting = process.env.LLM_DAILY_CAP_USD?.trim();
+  const configured = setting ? Number(setting) : DEFAULT_CAP_USD;
   return Number.isFinite(configured) && configured >= 0 ? Math.min(configured, HARD_CEILING_USD) : DEFAULT_CAP_USD;
 }
 

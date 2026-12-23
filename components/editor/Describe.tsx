@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { Draft } from "@/lib/draft";
 import { FAILURE_MESSAGES } from "@/lib/intake/messages";
 import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/limits";
@@ -36,7 +36,11 @@ function goToLines() {
 }
 
 export function Describe() {
-  const { description } = useDraft();
+  const { description, lines } = useDraft();
+  const latestLines = useRef(lines);
+  useEffect(() => {
+    latestLines.current = lines;
+  }, [lines]);
   const ready = useReady();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ good: boolean; text: string } | null>(null);
@@ -48,10 +52,14 @@ export function Describe() {
     if (!text) return setNote({ good: false, text: FAILURE_MESSAGES.empty });
     setBusy(true);
     setNote(null);
+    const before = latestLines.current;
     const reply = await readIt(text);
     setBusy(false);
     if (!reply.ok) return setNote({ good: false, text: reply.message });
 
+    if (latestLines.current !== before) {
+      return setNote({ good: false, text: "You changed the lines while we were reading, so we kept yours. Press the button again to replace them." });
+    }
     updateDraft((d) => ({ ...d, ...toDraft(reply.lines) }));
     setNote({ good: true, text: `We read ${reply.lines.length === 1 ? "1 job" : `${reply.lines.length} jobs`}. Check the numbers below, then mark up the bill.` });
     requestAnimationFrame(goToLines);

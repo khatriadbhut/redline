@@ -99,6 +99,13 @@ describe("recommendations", () => {
     expect(r.optionalRouting!.savings).toBeCloseTo(perfect - r.optimisedCost * share * 0.1, 6);
   });
 
+  it("shows the long-prompt price when the prompt is long enough to pay it", () => {
+    const { options } = optimiseLine(line({ modelId: "claude-opus-5.6", task: "rag", quality: "good", inputTokens: 150_000 }));
+    const haiku = options.find((o) => o.modelId === "claude-haiku-5.5");
+    if (haiku) expect(haiku.inputPrice).toBe(0.5);
+    for (const o of options) expect(o.monthlyCost).toBeCloseTo((150_000 * o.inputPrice + 500 * o.outputPrice) / 10, 6);
+  });
+
   it("does not send a prompt to a model whose context window it overflows", () => {
     const r = optimiseLine(line({ modelId: "gemini-4-neon", task: "classification", quality: "cheapest", inputTokens: 200_000 }));
     for (const o of r.options) expect(getModel(o.modelId).contextWindow).toBeGreaterThanOrEqual(200_500);

@@ -1,4 +1,5 @@
-import type { IntakeField } from "./intake/fields";
+import { z } from "zod";
+import { INTAKE_FIELDS, type IntakeField } from "./intake/fields";
 import { MODEL_IDS } from "./pricing/models";
 import { QUALITIES, type Task, TASKS, type WorkloadLine, workloadSchema } from "./workload";
 
@@ -83,19 +84,36 @@ export function checkDraft(draft: Draft): DraftCheck {
   return { ok: false, errors };
 }
 
+const savedNumber = z.number().nullable();
+
+const savedDraftSchema = z.object({
+  description: z.string(),
+  lines: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        label: z.string(),
+        modelId: z.enum(MODEL_IDS),
+        task: z.enum(TASKS),
+        quality: z.enum(QUALITIES),
+        requestsPerMonth: savedNumber,
+        inputTokens: savedNumber,
+        outputTokens: savedNumber,
+        prefixPercent: savedNumber,
+        deferrablePercent: savedNumber,
+        alreadyCaching: z.boolean(),
+        alreadyBatching: z.boolean(),
+      }),
+    )
+    .min(1),
+  guesses: z.record(z.string(), z.array(z.enum(INTAKE_FIELDS))),
+});
+
 /** Reads a saved draft, or returns null if it was written by an older version or damaged. */
 export function readDraft(raw: string | null): Draft | null {
   if (!raw) return null;
   try {
-    const value = JSON.parse(raw) as Draft;
-    const usable =
-      typeof value.description === "string" &&
-      Array.isArray(value.lines) &&
-      value.lines.length > 0 &&
-      value.lines.every((l) => typeof l.id === "string" && MODEL_IDS.includes(l.modelId) && TASKS.includes(l.task) && QUALITIES.includes(l.quality)) &&
-      typeof value.guesses === "object" &&
-      value.guesses !== null;
-    return usable ? value : null;
+    return savedDraftSchema.safeParse(JSON.parse(raw)).data ?? null;
   } catch {
     return null;
   }

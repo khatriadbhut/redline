@@ -53,7 +53,8 @@ export function fitsContext(model: Model, traffic: Traffic): boolean {
   return traffic.inputTokens + traffic.outputTokens <= model.contextWindow;
 }
 
-function priceBand(model: Model, inputTokens: number) {
+/** The prices a request of this size pays: some providers charge more for long prompts. */
+export function priceBand(model: Model, inputTokens: number) {
   const long = model.longContext;
   if (long && inputTokens > long.above) return { prices: long.prices, deferred: long.deferredPrices };
   return { prices: model.prices, deferred: model.deferredPrices };

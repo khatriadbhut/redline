@@ -7,9 +7,13 @@ const MAX_BODY_BYTES = 20_000;
 export const problem = (status: number, message: string, fields?: Record<string, string>) =>
   Response.json({ ok: false, message, ...(fields ? { fields } : {}) }, { status });
 
+export const TOO_LARGE = Symbol("body too large");
+
+/** The parsed body, undefined when it isn't JSON, or TOO_LARGE. */
 export async function readJson(request: Request): Promise<unknown> {
+  if (Number(request.headers.get("content-length")) > MAX_BODY_BYTES) return TOO_LARGE;
   const text = await request.text();
-  if (Buffer.byteLength(text) > MAX_BODY_BYTES) return undefined;
+  if (Buffer.byteLength(text) > MAX_BODY_BYTES) return TOO_LARGE;
   try {
     return JSON.parse(text);
   } catch {

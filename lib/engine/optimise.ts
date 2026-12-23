@@ -3,7 +3,7 @@ import { getModel, PRICES_CHECKED_ON } from "../pricing/models";
 import type { Model } from "../pricing/types";
 import { modelsAtLeast, REQUIRED_TIER, TASK_RULES, taskScore, TIER_LABELS, tierFor, type Tier } from "../tiers";
 import { type Task, type WorkloadLine } from "../workload";
-import { canCache, fitsContext, type Levers, monthlyCost, trafficFor, type Traffic } from "./cost";
+import { canCache, fitsContext, type Levers, monthlyCost, priceBand, trafficFor, type Traffic } from "./cost";
 import { explainLine, lineNotes } from "./explain";
 import { EASY_SHARE, MISROUTED } from "./routing";
 import { LEVERS, type BillResult, type LeverSavings, type LineResult, type ModelOption, type Verdict } from "./types";
@@ -65,11 +65,12 @@ interface Route {
   share: number;
 }
 
-/** The cheapest model exactly one tier below the main one, taking the share of requests assumed to be easy. */
-function cheapestRoute(line: WorkloadLine, current: Model, requirement: Tier, habits: Levers): Route | null {
-  if (requirement === 1) return null;
-  const small = candidatesFor(line, current, (requirement - 1) as Tier, habits).find((c) => c.tier < requirement);
-  return small ? { small, share: EASY_SHARE[line.task] } : null;
+/** Models exactly one tier below what the line asked for, each taking the share of requests assumed to be easy. */
+function routesBelow(line: WorkloadLine, current: Model, requirement: Tier, habits: Levers): Route[] {
+  if (requirement === 1) return [];
+  return candidatesFor(line, current, (requirement - 1) as Tier, habits)
+    .filter((c) => c.tier < requirement)
+    .map((small) => ({ small, share: EASY_SHARE[line.task] }));
 }
 
 export function optimiseLine(line: WorkloadLine): LineResult {
@@ -88,8 +89,6 @@ export function optimiseLine(line: WorkloadLine): LineResult {
   const traffic = switchTo?.traffic ?? ownTraffic;
 
   // 2. Routing. It also decides which model answers, so it comes before any discount.
-  const mainTier = tierFor(model, line.task) ?? 0;
-  const route = mainTier >= requirement ? cheapestRoute(line, current, requirement, habits) : null;
   const costWith = (levers: Levers, active: Route | null) =>
     active
       ? monthlyCost(model, split(traffic, 1 - active.share * (1 - MISROUTED)), levers) +
@@ -97,10 +96,14 @@ export function optimiseLine(line: WorkloadLine): LineResult {
       : monthlyCost(model, traffic, levers);
 
   const unrouted = costWith(ALL_ON, null);
+  const meetsRequirement = (tierFor(model, line.task) ?? 0) >= requirement;
+  // A route has to pay off on its own, not only once batch and caching are on, or its bar in the chart would go backwards.
+  const route = (meetsRequirement ? routesBelow(line, current, requirement, habits) : [])
+    .filter((r) => costWith(habits, r) <= costWith(habits, null))
+    .reduce<Route | null>((best, r) => (!best || costWith(ALL_ON, r) < costWith(ALL_ON, best) ? r : best), null);
   const routeSaving = route ? unrouted - costWith(ALL_ON, route) : 0;
-  const routePays = worthwhile(routeSaving, unrouted) && costWith(habits, route) <= costWith(habits, null);
-  const countsRouting = routePays && line.quality !== "frontier";
-  const active = countsRouting ? route : null;
+  const routePays = worthwhile(routeSaving, unrouted);
+  const active = routePays && line.quality !== "frontier" ? route : null;
 
   // 3. Batch, a published discount. 4. Caching, an estimate, so it only gets what batch left behind.
   const afterModel = monthlyCost(model, traffic, habits);
@@ -130,7 +133,7 @@ export function optimiseLine(line: WorkloadLine): LineResult {
     usesCaching: levers.caching > 0,
     routing: active ? { modelId: active.small.model.id, share: active.share } : null,
     optionalRouting:
-      routePays && !countsRouting && route
+      routePays && !active && route
         ? { modelId: route.small.model.id, share: route.share, savings: routeSaving }
         : null,
     reason: "",
@@ -157,14 +160,17 @@ function topOptions(candidates: Candidate[], current: Model, line: WorkloadLine)
   add(candidates.find((c) => c.tier > first.tier && !picked.includes(c)));
   for (const c of candidates) add(c);
 
-  return picked.map((c) => ({
-    modelId: c.model.id,
-    tier: c.tier,
-    monthlyCost: c.best,
-    inputPrice: c.model.prices.input,
-    outputPrice: c.model.prices.output,
-    tradeOff: tradeOff(c, current, line.task),
-  }));
+  return picked.map((c) => {
+    const { prices } = priceBand(c.model, c.traffic.inputTokens);
+    return {
+      modelId: c.model.id,
+      tier: c.tier,
+      monthlyCost: c.best,
+      inputPrice: prices.input,
+      outputPrice: prices.output,
+      tradeOff: tradeOff(c, current, line.task),
+    };
+  });
 }
 
 function tradeOff(c: Candidate, current: Model, task: Task): string {

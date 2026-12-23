@@ -39,7 +39,7 @@ export function LeadForm({ lines, kind, offerCall, button }: LeadFormProps) {
       website: text(data, "website"),
     });
     if (reply.ok) setState({ step: "done", email: reply.email, slug: report.slug });
-    else setState({ step: "asking", message: reply.fields ? undefined : reply.message, fields: reply.fields });
+    else setState({ step: "asking", message: reply.fields?.email ? undefined : reply.message, fields: reply.fields });
   }
 
   if (state.step === "done") {

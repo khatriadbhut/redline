@@ -18,15 +18,20 @@ async function post<T>(url: string, body: unknown): Promise<({ ok: true } & T) |
   }
 }
 
-const saved = new Map<string, string>();
+type Published = { ok: true; slug: string } | Failure;
 
-/** Saves the bill once. Asking again with the same lines returns the same address. */
-export async function publishBill(lines: WorkloadLine[]): Promise<{ ok: true; slug: string } | Failure> {
+const published = new Map<string, Promise<Published>>();
+
+/** Saves the bill once. Asking again with the same lines, even at the same moment, gives the same address. */
+export function publishBill(lines: WorkloadLine[]): Promise<Published> {
   const key = JSON.stringify(lines);
-  const known = saved.get(key);
-  if (known) return { ok: true, slug: known };
-  const reply = await post<{ slug: string }>("/api/reports", { lines });
-  if (reply.ok) saved.set(key, reply.slug);
+  const known = published.get(key);
+  if (known) return known;
+  const reply = post<{ slug: string }>("/api/reports", { lines });
+  published.set(key, reply);
+  void reply.then((r) => {
+    if (!r.ok) published.delete(key);
+  });
   return reply;
 }
 

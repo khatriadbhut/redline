@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { workloadSchema } from "@/lib/workload";
 import { line } from "../helpers";
 
 // These need a real Postgres, because what they check is that the SQL holds up under parallel requests.
@@ -11,7 +12,7 @@ describe.skipIf(!url)("with a real database", async () => {
   const { allow, LIMITS } = await import("@/lib/server/limits");
   const { reserveSpend, settleSpend } = await import("@/lib/server/spend");
   const { getReport, saveReport } = await import("@/lib/server/reports");
-  const { saveLead } = await import("@/lib/server/leads");
+  const { claimEmail, saveLead } = await import("@/lib/server/leads");
 
   beforeEach(async () => {
     await query("TRUNCATE leads, reports, rate_limits, llm_spend");
@@ -36,6 +37,17 @@ describe.skipIf(!url)("with a real database", async () => {
     expect(await reserveSpend(0.01)).toBeNull();
   });
 
+  it("treats an empty cap setting as the default, not as zero", async () => {
+    vi.stubEnv("LLM_DAILY_CAP_USD", "");
+    expect(await reserveSpend(1)).not.toBeNull();
+  });
+
+  it("stores a job name that contained a null character", async () => {
+    const [clean] = workloadSchema.parse([line({ label: "Bot\u0000 one" })]);
+    const { slug } = await saveReport([clean]);
+    expect((await getReport(slug))?.lines[0].line.label).toBe("Bot  one");
+  });
+
   it("counts requests per address, and stores no address", async () => {
     const tries = await Promise.all(Array.from({ length: LIMITS.lead.max + 3 }, () => allow("lead", "203.0.113.7")));
     expect(tries.filter(Boolean)).toHaveLength(LIMITS.lead.max);
@@ -48,7 +60,9 @@ describe.skipIf(!url)("with a real database", async () => {
     const { slug } = await saveReport([line()]);
     const lead = { kind: "report", slug, email: "Asha@Example.com", company: "Secret Co", role: undefined, spendBand: undefined, wantsCall: true } as const;
     const first = await saveLead(lead);
-    expect((await saveLead({ ...lead, wantsCall: false })).id).toBe(first.id);
+    expect(await saveLead({ ...lead, wantsCall: false })).toBe(first);
+    const claims = await Promise.all([claimEmail(first), claimEmail(first), claimEmail(first)]);
+    expect(claims.filter(Boolean)).toHaveLength(1);
 
     const publicReport = JSON.stringify(await getReport(slug));
     expect(publicReport).toContain("gpt-6.3-astra");

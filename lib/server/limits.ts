@@ -11,8 +11,9 @@ export const LIMITS = {
 export type LimitName = keyof typeof LIMITS;
 
 export function clientIp(headers: Headers): string {
-  // Netlify sets the first header itself, so a visitor can't fake it. The second is only for other hosts.
-  return headers.get("x-nf-client-connection-ip") ?? headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  // Netlify sets the first header itself, so a visitor can't fake it. On other hosts take the last forwarded
+  // address, which the nearest proxy added. The ones before it can be made up by the visitor.
+  return headers.get("x-nf-client-connection-ip") ?? headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "unknown";
 }
 
 function hashIp(ip: string): string {

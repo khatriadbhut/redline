@@ -35,18 +35,25 @@ interface NumberFieldProps extends Common {
   placeholder?: string;
 }
 
-/** Shows 40,000 but accepts 40000, 40,000, 1,00,000 or 40k while typing. */
+/** Reads 40000, 40,000, 1,00,000, 40k or 1.2m. Null when it isn't a number. */
+export function readNumber(text: string): number | null {
+  const match = /^(\d+\.?\d*|\.\d+)([km])?$/i.exec(text.replace(/[,\s]/g, ""));
+  if (!match) return null;
+  const scale = { k: 1_000, m: 1_000_000 }[match[2]?.toLowerCase() ?? ""] ?? 1;
+  return Math.round(Number(match[1]) * scale);
+}
+
+/** Shows 40,000 once you leave the box, and exactly what you typed until then. */
 export function NumberField({ value, onChange, placeholder, ...common }: NumberFieldProps) {
   const id = useId();
-  const [typing, setTyping] = useState<string | null>(null);
+  // Kept with the number it was read as. If the value changes from outside, what was typed no longer applies.
+  const [typed, setTyped] = useState<{ text: string; value: number | null } | null>(null);
+  const shown = typed && typed.value === value ? typed.text : value === null ? "" : count(value);
 
-  function read(text: string) {
-    setTyping(text);
-    const match = /^([\d.]+)\s*([km])?$/i.exec(text.replace(/[,\s]/g, ""));
-    if (!match) return onChange(null);
-    const scale = { k: 1_000, m: 1_000_000 }[match[2]?.toLowerCase() ?? ""] ?? 1;
-    const number = Number(match[1]) * scale;
-    onChange(Number.isFinite(number) ? Math.round(number) : null);
+  function type(text: string) {
+    const next = readNumber(text);
+    setTyped({ text, value: next });
+    onChange(next);
   }
 
   return (
@@ -56,9 +63,9 @@ export function NumberField({ value, onChange, placeholder, ...common }: NumberF
         inputMode="numeric"
         autoComplete="off"
         placeholder={placeholder}
-        value={typing ?? (value === null ? "" : count(value))}
-        onChange={(e) => read(e.target.value)}
-        onBlur={() => value !== null && setTyping(null)}
+        value={shown}
+        onChange={(e) => type(e.target.value)}
+        onBlur={() => value !== null && setTyped(null)}
         aria-invalid={Boolean(common.error)}
         aria-describedby={describedBy(id, common)}
       />

@@ -1,10 +1,9 @@
 import { z } from "zod";
+import { plainText } from "./workload";
 
 export const SPEND_BANDS = ["Under $500", "$500 to $5,000", "$5,000 to $25,000", "$25,000 to $100,000", "Over $100,000"] as const;
 
-const optionalText = z
-  .string()
-  .trim()
+const optionalText = plainText()
   .max(100, "Keep this under 100 characters.")
   .optional()
   .transform((v) => v || undefined);

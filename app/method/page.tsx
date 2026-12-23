@@ -108,7 +108,7 @@ export default function MethodPage() {
           <h2 id="prices-title">Prices</h2>
           <p>Dollars per million tokens, read from each provider&rsquo;s page on {PRICES_CHECKED_ON}. The model name links to the page.</p>
         </div>
-        <div className="scroll table-title" tabIndex={0} role="region" aria-label="Prices">
+        <div className="scroll table-title" tabIndex={0} role="region" aria-label="Price table">
           <table className="grid-table">
             <thead>
               <tr>

@@ -11,7 +11,7 @@ export interface ModelOption {
   tier: Tier;
   /** Monthly cost with the batch and caching levers this line can use. */
   monthlyCost: number;
-  /** Headline price of the model, per million tokens. */
+  /** What this line would pay per million tokens, before batch and caching. */
   inputPrice: number;
   outputPrice: number;
   tradeOff: string;

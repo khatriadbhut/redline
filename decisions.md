@@ -59,3 +59,12 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 53 | 2026-12-24 | "Make a public link" stays the main button on a result | agy, rejected | Sharing is the growth loop the brief asks for, and the text under it says exactly what becomes public |
 | 54 | 2026-12-24 | Price-alert signups are real: `npm run alerts` marks saved bills again and emails people whose saving grew | Claude | The page promises that email |
 | 55 | 2026-12-24 | PRICING_SOURCES.md and MODEL_TIERS.md are generated, with a test that fails on drift | Claude | Hand-kept price lists go stale |
+| 56 | 2026-12-24 | Number boxes forget what was typed when the value changes from outside | agy, accepted | Worst bug found: after "Use the example bill" a box could show old text while the bill used the new number |
+| 57 | 2026-12-24 | A late AI reply no longer overwrites lines edited while waiting | agy, accepted | Losing someone's typing is worse than asking them to press the button again |
+| 58 | 2026-12-24 | Saved drafts are checked field by field when read back | agy, accepted | A damaged one crashed the page on every reload |
+| 59 | 2026-12-24 | One request claims each email before sending | agy, accepted | A double click sent two |
+| 60 | 2026-12-24 | Control characters are stripped from names | agy's attack test | A null character in a job name caused a 500 from Postgres |
+| 61 | 2026-12-24 | Model options show the long-prompt price when it applies | agy, accepted | The price and the monthly cost disagreed |
+| 62 | 2026-12-24 | An empty cap setting means the default, not $0; body size is checked before reading; off Netlify the last forwarded address is used | agy, accepted | Small, real, cheap to fix |
+| 63 | 2026-12-24 | Routing stays one tier below what was asked for, not below the current model | agy, rejected | A "good enough" line kept on a frontier model already allows Strong for everything, so Basic is the right step down. I fixed the comment that said otherwise |
+| 64 | 2026-12-24 | GitHub repo is private until Adbhut makes it public | Claude | It isn't ready to submit without the three real conversations |

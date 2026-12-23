@@ -7,7 +7,7 @@ describe("the bill being edited", () => {
     expect(readDraft(JSON.stringify(draft))).toEqual(draft);
   });
 
-  it.each([null, "", "{", "[]", '{"lines":[]}', '{"description":"","guesses":{},"lines":[{"id":"a","modelId":"gone","task":"chat","quality":"good"}]}'])(
+  it.each([null, "", "{", "[]", '{"lines":[]}', '{"description":"","guesses":{},"lines":[{"id":"a","modelId":"gone","task":"chat","quality":"good"}]}', '{"description":"","guesses":{},"lines":[{"id":"a","modelId":"gpt-6.2-sol","task":"chat","quality":"good"}]}'])(
     "ignores a damaged or outdated save: %s",
     (raw) => expect(readDraft(raw)).toBeNull(),
   );

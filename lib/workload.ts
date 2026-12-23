@@ -43,9 +43,12 @@ const wholeNumber = (what: string, min: number, max: number) =>
 
 const share = (what: string) => wholeNumber(what, 0, 100);
 
+/** Text without control characters. Postgres refuses to store a null character, even escaped inside JSON. */
+export const plainText = () => z.string().overwrite((text) => text.replace(/\p{Cc}/gu, " ").trim());
+
 export const workloadLineSchema = z.object({
-  id: z.string().min(1).max(40),
-  label: z.string().trim().min(1, "Give this line a name.").max(60, "Keep the name under 60 characters."),
+  id: z.string().regex(/^[\w-]{1,40}$/),
+  label: plainText().min(1, "Give this line a name.").max(60, "Keep the name under 60 characters."),
   modelId: z.enum(MODEL_IDS, { error: "Pick the model you use today." }),
   requestsPerMonth: wholeNumber("requests per month", 1, 10_000_000_000),
   inputTokens: wholeNumber("input tokens", 1, 2_000_000),

@@ -1,7 +1,7 @@
 import { leadSchema } from "@/lib/lead";
 import { sendLeadEmail } from "@/lib/server/email";
 import { fieldErrors, problem, readJson, siteUrl, withinLimit } from "@/lib/server/http";
-import { saveLead, setEmailStatus } from "@/lib/server/leads";
+import { claimEmail, saveLead, setEmailStatus } from "@/lib/server/leads";
 import { getReport } from "@/lib/server/reports";
 
 export async function POST(request: Request) {
@@ -17,8 +17,8 @@ export async function POST(request: Request) {
     const report = await getReport(lead.slug);
     if (!report) return problem(404, "We can't find that report. Save it again.");
 
-    const { id, alreadyEmailed } = await saveLead(lead);
-    if (alreadyEmailed) return Response.json({ ok: true, email: "sent" });
+    const id = await saveLead(lead);
+    if (!(await claimEmail(id))) return Response.json({ ok: true, email: "sent" });
 
     const email = await sendLeadEmail(lead, report, `${siteUrl()}/r/${lead.slug}`);
     await setEmailStatus(id, email);
