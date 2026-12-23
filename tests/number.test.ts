@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readNumber } from "@/components/editor/Fields";
+import { readNumber } from "@/lib/number";
 
 describe("typing a number", () => {
   it.each([

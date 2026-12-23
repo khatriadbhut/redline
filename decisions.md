@@ -78,3 +78,11 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 72 | 2026-12-24 | A quote for a count needs a digit, and a quote for a model needs that model's name | Claude | The production model backed guesses with real but vague words |
 | 73 | 2026-12-24 | A nightly volume with no "per night" or "per month" is read as the monthly total | Claude | It has two fair readings, and this one claims the smaller saving |
 | 74 | 2026-12-24 | Stopped tuning at 383 of 389 on the production model | Claude | All values were right; further changes would fit the test, not visitors |
+| 75 | 2026-12-24 | Full redesign. The printout look, feed holes, green bars and mono type are gone | Adbhut | "Congested, doesn't convey the message, too much going on". The first screen had 197 words; Mercury, Copilot, Vantage and Stripe Billing have 37 to 53 |
+| 76 | 2026-12-24 | One device does everything: a red line. It strikes the price, makes the logo, draws the chart, shows progress and ends the page. Nothing else is red | Claude, from the research | Increase builds its brand on one shape, Wise on one colour and one action |
+| 77 | 2026-12-24 | Special Gothic, with its Expanded One cut for prices and headlines | Claude | Compared ten free faces on real prices. Its wide figures belong to no template, and one family covers both jobs |
+| 78 | 2026-12-24 | A landing page with one message; the tool on its own screens: one question, a check, the bill | Adbhut and Claude | One decision per screen. The old page asked for ten fields under a headline |
+| 79 | 2026-12-24 | The form is sentences with gaps | Claude | All ten fields the brief needs, read in seconds, and still real inputs and selects underneath |
+| 80 | 2026-12-24 | Options, notes and assumptions wait behind each job | Claude | Needed for trust, not for the first look. A single job opens by itself |
+| 81 | 2026-12-24 | "Per month" beside the numbers, exact cents in the chart, a button that stays in view, focus in the question box | agy, accepted | The chart's rounded figures didn't add up |
+| 82 | 2026-12-24 | Kept the red ending | agy, rejected | It judged a still. On the page it is the line itself, thickening as you scroll |

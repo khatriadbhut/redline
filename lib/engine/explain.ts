@@ -60,9 +60,6 @@ export function lineNotes(r: LineResult, { cacheable }: { cacheable: boolean }):
     notes.push(`The repeated part of your prompt is shorter than the ${next.minCacheTokens.toLocaleString("en-US")} tokens ${next.name} needs before it caches anything.`);
   }
   if (r.line.deferrablePercent > 0 && !provider.deferred && provider.deferredNote) notes.push(provider.deferredNote);
-  if (next.denseTokenizer && !current.denseTokenizer) {
-    notes.push(`Newer Claude models count about 30% more tokens for the same text. That is already in this price.`);
-  }
   if (startsThinking(current, next)) {
     notes.push(`${current.name} answers without thinking and ${next.name} thinks first, so we added ${THINKING_ALLOWANCE.toLocaleString("en-US")} output tokens to every request.`);
   }

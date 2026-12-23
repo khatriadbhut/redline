@@ -12,7 +12,7 @@ export function ShareLink({ url, result }: { url: string; result: BillResult }) 
   const [copied, setCopied] = useState(false);
   const post =
     result.verdict === "efficient"
-      ? `Redline marked up our LLM bill and found nothing worth changing.`
+      ? `Redline checked our LLM bill and found nothing worth changing.`
       : `Our LLM bill is ${dollars(result.currentMonthly)} a month. Redline says it could be ${dollars(result.optimisedMonthly)}. The sums:`;
 
   async function copy() {
@@ -28,10 +28,10 @@ export function ShareLink({ url, result }: { url: string; result: BillResult }) 
     <>
       <div className="copyline">
         <input readOnly value={url} aria-label="Link to this bill" onFocus={(e) => e.currentTarget.select()} />
-        <button type="button" className="button plain" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
+        <button type="button" className="button" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
       </div>
       <p className="sr-only" role="status">{copied ? "Link copied" : ""}</p>
-      <p className="actions">
+      <p className="small">
         <a href={`https://x.com/intent/post?text=${encodeURIComponent(post)}&url=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer">
           Post it on X
         </a>
@@ -63,12 +63,12 @@ export function Share({ result }: { result: BillResult }) {
   }
   return (
     <div className="share">
-      <div className="actions">
-        <button type="button" className="button" onClick={publish} disabled={busy}>{busy ? "Making the link" : "Make a public link"}</button>
-        <Link href="/#lines">Change the numbers</Link>
+      <div className="go">
+        <button type="button" className="button" onClick={publish} disabled={busy}>{busy ? "Making the link" : "Share this bill"}</button>
+        <Link className="quiet" href="/review">Change the numbers</Link>
       </div>
-      <p className="soft">Anyone with the link sees your job names, models, volumes and savings. Never your email or company.</p>
-      {error && <p className="message" role="alert">{error}</p>}
+      <p className="small">Sharing shows your job names, models, volumes and savings. Never your email or company.</p>
+      {error && <p className="problem" role="alert">{error}</p>}
     </div>
   );
 }

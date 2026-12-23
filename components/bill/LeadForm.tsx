@@ -45,7 +45,7 @@ export function LeadForm({ lines, kind, offerCall, button }: LeadFormProps) {
   if (state.step === "done") {
     const link = <a href={`/r/${state.slug}`}>Your report</a>;
     return (
-      <p className="message good" role="status">
+      <p className="done" role="status">
         {state.email === "sent" ? (
           <>Saved, and the link is on its way to your inbox. {link} is here too.</>
         ) : (
@@ -61,10 +61,10 @@ export function LeadForm({ lines, kind, offerCall, button }: LeadFormProps) {
       <div className="field">
         <label htmlFor={`${id}-email`}>Work email</label>
         <input id={`${id}-email`} name="email" type="email" autoComplete="email" aria-invalid={Boolean(fields.email)} aria-describedby={fields.email ? `${id}-email-error` : undefined} />
-        {fields.email && <p className="error" id={`${id}-email-error`} role="alert">{fields.email}</p>}
+        {fields.email && <p className="problem" id={`${id}-email-error`} role="alert">{fields.email}</p>}
       </div>
       <details>
-        <summary>Add your company and role (optional)</summary>
+        <summary>Add company and role</summary>
         <div>
           <div className="field">
             <label htmlFor={`${id}-company`}>Company</label>
@@ -96,7 +96,7 @@ export function LeadForm({ lines, kind, offerCall, button }: LeadFormProps) {
       <p>
         <button className="button" disabled={state.busy}>{state.busy ? "Saving" : button}</button>
       </p>
-      {state.message && <p className="message" role="alert">{state.message}</p>}
+      {state.message && <p className="problem" role="alert">{state.message}</p>}
     </form>
   );
 }

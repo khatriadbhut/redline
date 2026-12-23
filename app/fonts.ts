@@ -1,6 +1,5 @@
-import { Archivo, Azeret_Mono } from "next/font/google";
+import { Special_Gothic, Special_Gothic_Expanded_One } from "next/font/google";
 
-// Archivo's width axis gives condensed headings and normal text from one file.
-// Azeret Mono descends from OCR and early operating-system type, which suits a computer bill.
-export const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
-export const azeret = Azeret_Mono({ subsets: ["latin"], variable: "--font-azeret", display: "swap" });
+// One family in two widths. The expanded cut is for prices and headlines only; its figures are the brand.
+export const text = Special_Gothic({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+export const display = Special_Gothic_Expanded_One({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });

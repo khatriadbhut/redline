@@ -17,14 +17,14 @@ export function MyBill() {
     return check.ok ? optimiseBill(check.lines) : null;
   }, [draft]);
 
-  if (!ready) return <section className="block"><p>Working out your bill.</p></section>;
+  if (!ready) return <div className="step" aria-busy="true"><p className="lede">Working out your bill</p></div>;
   if (!result) {
     return (
-      <section className="block prose">
-        <h1 className="page-title">There&rsquo;s no bill here yet</h1>
-        <p>Add at least one job with its monthly requests, and we&rsquo;ll mark it up.</p>
-        <p><Link className="button" href="/#lines">Add a job</Link></p>
-      </section>
+      <div className="step">
+        <h1>No bill yet</h1>
+        <p className="lede">Tell us about one job and we&rsquo;ll price it.</p>
+        <div className="go"><Link className="button" href="/start">Start</Link></div>
+      </div>
     );
   }
   return <BillView result={result} actions={<Share result={result} />} ending={<NextSteps result={result} />} />;

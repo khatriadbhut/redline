@@ -7,7 +7,7 @@ export const FAQ: { question: string; answer: string }[] = [
   {
     question: "Is my data stored?",
     answer:
-      "Your bill stays in this browser until you make a public link or save it with your email. What you type in the text box goes to Google's Gemini API to be turned into numbers, and we don't keep it. We never ask for API keys or prompts.",
+      "Your bill stays in this browser until you share it or save it with your email. What you type in the text box goes to Google's Gemini API to be turned into numbers, and we don't keep it. We never ask for API keys or prompts.",
   },
   {
     question: "How do you know a cheaper model is good enough?",

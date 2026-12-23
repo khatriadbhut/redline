@@ -1,7 +1,7 @@
+import Link from "next/link";
 import { METERLINE_DISCOUNT } from "@/lib/engine/optimise";
 import { type BillResult, type Lever, LEVERS } from "@/lib/engine/types";
-import { money } from "@/lib/format";
-import Link from "next/link";
+import { exact } from "@/lib/format";
 
 const LEVER_NAMES: Record<Lever, string> = {
   downgrade: "Cheaper models",
@@ -10,81 +10,54 @@ const LEVER_NAMES: Record<Lever, string> = {
   caching: "Prompt caching",
 };
 
-const width = (part: number, whole: number) => `${whole > 0 ? (part / whole) * 100 : 0}%`;
+interface Bar {
+  name: string;
+  amount: string;
+  /** Percent of today's bill. */
+  left: number;
+  width: number;
+  kind: "total" | "cut" | "maybe";
+}
 
-/** A waterfall: each red bar starts where the last one stopped, so it's plain that no saving is counted twice. */
+/** The red line again, once per saving. Each starts where the last one stopped, so nothing can be counted twice. */
 export function LeverChart({ result }: { result: BillResult }) {
   const whole = result.currentMonthly;
+  const share = (n: number) => (whole > 0 ? (n / whole) * 100 : 0);
   const optional = result.lines.reduce((total, l) => total + (l.optionalRouting?.savings ?? 0), 0);
-  const steps = LEVERS.map((lever, i) => {
-    const saved = LEVERS.slice(0, i).reduce((total, l) => total + result.levers[l], 0);
-    return { lever, amount: result.levers[lever], left: whole - saved - result.levers[lever] };
-  }).filter((step) => step.lever !== "routing" || step.amount > 0 || optional === 0);
+  const withMeterline = result.optimisedMonthly - result.committedExtra;
+
+  const cuts: Bar[] = LEVERS.map((lever, i) => {
+    const amount = result.levers[lever];
+    const left = whole - LEVERS.slice(0, i + 1).reduce((total, l) => total + result.levers[l], 0);
+    return { name: LEVER_NAMES[lever], amount: amount > 0 ? `\u2212${exact(amount)}` : exact(0), left: share(left), width: share(amount), kind: "cut" };
+  });
+  const bars: Bar[] = [
+    { name: "Today", amount: exact(whole), left: 0, width: 100, kind: "total" },
+    ...cuts,
+    { name: "After", amount: exact(result.optimisedMonthly), left: 0, width: share(result.optimisedMonthly), kind: "total" },
+  ];
 
   return (
-    <section className="block levers" aria-labelledby="levers-title">
-      <div className="intro">
-        <h2 id="levers-title">Where the {money(result.monthlySavings)} comes off</h2>
-        <p>
-          The model comes first because it sets the price every other discount is taken from. Each step only works on what the one
-          before it left, so nothing is counted twice.
-        </p>
-        {optional > 0 && (
-          <p>
-            The striped bar isn&rsquo;t in your total. It&rsquo;s what routing easy requests would save on the jobs you said must stay
-            frontier.
-          </p>
-        )}
-        <p>
-          <Link href="/method">How every step is worked out</Link>
+    <section className="band" aria-labelledby="chart-title">
+      <h2 id="chart-title">Where it comes off</h2>
+      <div>
+        <table className="chart">
+          <caption className="sr-only">Monthly cost today, what each change takes off, and the cost after</caption>
+          <tbody>
+            {bars.map((b) => (
+              <tr key={b.name} className={b.kind}>
+                <th scope="row">{b.name}</th>
+                <td className="plot" aria-hidden="true"><i style={{ left: `${b.left}%`, width: `${b.width}%` }} data-zero={b.width <= 0 || undefined} /></td>
+                <td className="amount">{b.amount}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="chart-note">
+          {optional > 0 && <>Routing easy requests to a smaller model would save another {exact(optional)}, but you asked for frontier, so it isn&rsquo;t counted. </>}
+          Meterline&rsquo;s {METERLINE_DISCOUNT * 100}% off list price would bring this to {exact(withMeterline)}. <Link href="/method">How it&rsquo;s worked out</Link>
         </p>
       </div>
-      <table className="waterfall">
-        <caption className="sr-only">Monthly cost today, what each change takes off, and the cost after</caption>
-        <tbody>
-          <tr className="end">
-            <th scope="row">Today</th>
-            <td className="plot" aria-hidden="true">
-              <span className="track"><i style={{ left: 0, width: "100%" }} /></span>
-            </td>
-            <td className="amount">{money(whole)}</td>
-          </tr>
-          {steps.map(({ lever, amount, left }) => (
-            <tr key={lever} className={amount > 0 ? undefined : "none"}>
-              <th scope="row">{LEVER_NAMES[lever]}</th>
-              <td className="plot" aria-hidden="true">
-                <span className="track">{amount > 0 && <i style={{ left: width(left, whole), width: width(amount, whole) }} />}</span>
-              </td>
-              <td className="amount">{amount > 0 ? `-${money(amount)}` : "$0"}</td>
-            </tr>
-          ))}
-          <tr className="end">
-            <th scope="row">After</th>
-            <td className="plot" aria-hidden="true">
-              <span className="track"><i style={{ left: 0, width: width(result.optimisedMonthly, whole) }} /></span>
-            </td>
-            <td className="amount">{money(result.optimisedMonthly)}</td>
-          </tr>
-          {optional > 0 && (
-            <tr>
-              <th scope="row">Optional: route easy requests</th>
-              <td className="plot" aria-hidden="true">
-                <span className="track">
-                  <i className="maybe" style={{ left: width(result.optimisedMonthly - optional, whole), width: width(optional, whole) }} />
-                </span>
-              </td>
-              <td className="amount">(-{money(optional)})</td>
-            </tr>
-          )}
-          <tr>
-            <th scope="row">With Meterline&rsquo;s {METERLINE_DISCOUNT * 100}% off</th>
-            <td className="plot" aria-hidden="true">
-              <span className="track"><i style={{ left: 0, width: width(result.optimisedMonthly - result.committedExtra, whole), background: "var(--ink-soft)" }} /></span>
-            </td>
-            <td className="amount">{money(result.optimisedMonthly - result.committedExtra)}</td>
-          </tr>
-        </tbody>
-      </table>
     </section>
   );
 }

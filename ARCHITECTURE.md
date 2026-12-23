@@ -3,9 +3,9 @@
 ```mermaid
 flowchart LR
   subgraph Browser
-    T[Text box] --> F[Bill lines<br/>saved in localStorage]
+    T[One question] --> F[Jobs as sentences<br/>saved in localStorage]
     F --> E1[Cost engine]
-    E1 --> R[Marked-up bill]
+    E1 --> R[The bill]
   end
   subgraph Netlify
     I[POST /api/intake]
@@ -34,7 +34,7 @@ flowchart LR
    hourly limit, and sets aside the most the call could cost from today's budget. Then it calls Gemini once.
 2. **Check.** The reply must be valid JSON, match the schema, and pass the same rules as a line typed by hand. Each "the
    visitor said this" claim needs a quote that is really in their text. Anything else is marked as a guess.
-3. **Review.** The lines land in the form with guesses in dashed red boxes. No cost has been shown yet.
+3. **Review.** Each job is shown as a sentence with editable gaps, and guesses have a dashed underline. No cost has been shown yet.
 4. **Calculate.** `optimiseBill()` runs in the browser. It is plain TypeScript with no network, clock or randomness, so
    the same lines always give the same bill.
 5. **Publish, if asked.** The browser sends the lines, never the results. The server runs the same function and stores
@@ -64,7 +64,7 @@ because writes cost more than plain input, the engine correctly says not to both
 ## Why this stack
 
 - **Next.js and TypeScript.** The growth loop is a link that looks good when pasted, which needs tags and an image made on
-  the server for each report. The rest is one form and some tables. The same engine file runs in both places.
+  the server for each report. The rest is a few quiet screens. The same engine file runs in both places.
 - **Postgres on Netlify.** The rate limit and the spend cap both need an atomic "add and check". Netlify's database comes with
   the site, applies the migrations on deploy, and is ordinary Postgres, so any other one works through `DATABASE_URL`.
 - **No UI kit and no ORM.** One stylesheet, four tables. Either would be more to read than what it replaced.

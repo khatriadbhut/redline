@@ -10,8 +10,8 @@
 Assumptions made: DeepSeek sells two models, so it has two here and not three. Gemini 4 cache writes use the price that starts on 12 January 2027. "Must stay frontier" means every request, so routing isn't counted there.
 
 ## Day 2 — 2026-12-24
-**Hours worked:** 0.5
-**Shipped today:** The finished design. Public reports with preview images. The live site on Netlify with its database and working AI intake. CI. A demo video. The documents, except the customer conversations and my own words in the retro.
-**Learned:** Five LLM cost calculators were posted to Hacker News in the past month and got one point each, so the launch plan can't be "post it". The tool also shrinks the bill Meterline would earn from, so leads should be ranked by what is left, not by what was saved.
+**Hours worked:** 1
+**Shipped today:** A full redesign. Public reports with preview images. The live site on Netlify with its database and working AI intake. CI. A demo video. The documents, except the customer conversations and my own words in the retro.
+**Learned:** The first design was crowded: 197 words on the first screen, where Mercury and Stripe Billing have about 40. I sent it back. The new one has one message, one button and one red line. Five LLM cost calculators were posted to Hacker News in the past month and got one point each, so the launch plan can't be "post it". The tool also shrinks the bill Meterline would earn from, so leads should be ranked by what is left, not by what was saved.
 **Stuck on:** Two things that only broke on the live site. Next.js had packed my local settings into the build, so it looked for a database on its own machine. Then Gemini refused every request because of number limits our schema library adds. The evals had passed 391 of 391 on a different model and said nothing about it.
 **Tomorrow:** Three real customer conversations, and whatever they change.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Footer, Page } from "@/components/Chrome";
 import { DENSE_TOKENIZER_FACTOR, THINKING_ALLOWANCE } from "@/lib/engine/cost";
 import { METERLINE_DISCOUNT, MIN_SWITCH_DOLLARS, MIN_SWITCH_SHARE } from "@/lib/engine/optimise";
 import { EASY_SHARE, MISROUTED } from "@/lib/engine/routing";
@@ -19,9 +20,10 @@ const TIERS: Tier[] = [3, 2, 1];
 
 export default function MethodPage() {
   return (
-    <>
-      <section className="block prose">
-        <h1 className="page-title">How the sums are done</h1>
+    <Page action={<Link href="/start">Check my bill</Link>}>
+      <div className="method">
+      <section>
+        <h1>How the sums are done</h1>
         <p>
           Everything on a bill is worked out by ordinary code from the prices and scores on this page. An AI model only reads the text box.
           The four steps always run in this order.
@@ -53,13 +55,13 @@ export default function MethodPage() {
           Meterline&rsquo;s {percent(METERLINE_DISCOUNT)} is an assumption set by the assignment. It applies to what&rsquo;s left, and is
           never part of the savings.
         </p>
-        <h2 className="table-title">Where we lean against ourselves</h2>
+        <h2>Where we lean against ourselves</h2>
         <ul>
           <li>Newer Claude models split the same text into more tokens, so moving to one multiplies your tokens by {DENSE_TOKENIZER_FACTOR}.</li>
           <li>Leaving a model that doesn&rsquo;t think, like GPT-4o, adds {count(THINKING_ALLOWANCE)} output tokens to every request.</li>
           <li>Gemini cache writes use the higher rate that starts on 12 January 2027.</li>
         </ul>
-        <h2 className="table-title">What it doesn&rsquo;t cover</h2>
+        <h2>What it doesn&rsquo;t cover</h2>
         <ul>
           <li>Tool fees, images, audio, fine-tuned models, and prices you&rsquo;ve negotiated.</li>
           <li>Speed, uptime, and where your data is processed. DeepSeek&rsquo;s own API may not suit you for that last reason.</li>
@@ -67,8 +69,8 @@ export default function MethodPage() {
         </ul>
       </section>
 
-      <section className="block" aria-labelledby="tiers-title">
-        <div className="prose">
+      <section aria-labelledby="tiers-title">
+        <div>
           <h2 id="tiers-title">Quality tiers</h2>
           <p>
             A model&rsquo;s tier comes from one published score per task. Frontier also needs {FRONTIER_INDEX} or more on the{" "}
@@ -80,10 +82,10 @@ export default function MethodPage() {
           const rule = TASK_RULES[task];
           return (
             <div key={task}>
-              <h3 className="table-title">{TASK_LABELS[task]}</h3>
-              <p className="soft">{rule.why} Measured by <a href={rule.metricUrl}>{rule.metricName}</a>.</p>
+              <h3>{TASK_LABELS[task]}</h3>
+              <p>{rule.why} Measured by <a href={rule.metricUrl}>{rule.metricName}</a>.</p>
               <div className="scroll" tabIndex={0} role="region" aria-label={`Tiers for ${TASK_LABELS[task].toLowerCase()}`}>
-                <table className="grid-table">
+                <table>
                   <thead><tr><th scope="col">Tier</th><th scope="col">Models, best score first</th></tr></thead>
                   <tbody>
                     {TIERS.map((tier) => {
@@ -103,13 +105,13 @@ export default function MethodPage() {
         })}
       </section>
 
-      <section className="block" aria-labelledby="prices-title">
-        <div className="prose">
+      <section aria-labelledby="prices-title">
+        <div>
           <h2 id="prices-title">Prices</h2>
           <p>Dollars per million tokens, read from each provider&rsquo;s page on {PRICES_CHECKED_ON}. The model name links to the page.</p>
         </div>
-        <div className="scroll table-title" tabIndex={0} role="region" aria-label="Price table">
-          <table className="grid-table">
+        <div className="scroll" tabIndex={0} role="region" aria-label="Price table">
+          <table>
             <thead>
               <tr>
                 <th scope="col">Model</th><th scope="col">Sold by</th>
@@ -132,8 +134,10 @@ export default function MethodPage() {
             </tbody>
           </table>
         </div>
-        <p className="table-title"><Link className="button" href="/#lines">Mark up your bill</Link></p>
+        
       </section>
-    </>
+      </div>
+      <Footer />
+    </Page>
   );
 }

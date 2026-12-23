@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { Page } from "@/components/Chrome";
 
 export default function NotFound() {
   return (
-    <section className="block prose">
-      <h1 className="page-title">We can&rsquo;t find that page</h1>
-      <p>If someone sent you a report link, check that all of it was copied.</p>
-      <p><Link className="button" href="/">Mark up your own bill</Link></p>
-    </section>
+    <Page>
+      <div className="step">
+        <h1>Nothing here</h1>
+        <p className="lede">If someone sent you a link to a bill, check that all of it was copied.</p>
+        <div className="go"><Link className="button" href="/start">Check my own bill</Link></div>
+      </div>
+    </Page>
   );
 }

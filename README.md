@@ -2,19 +2,19 @@
 
 **[redline-llm.netlify.app](https://redline-llm.netlify.app)**
 
-Redline marks up your LLM API bill in red. Describe the models you run and it crosses out what you're overpaying, writes in the cheaper price, and shows the sums. It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
+Redline shows what your LLM API bill should be. Describe the models you run and it finds the cheaper setup that still does the job, with every sum and source shown. It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
 
-![A bill with the monthly total of $3,575 crossed out in red and $288 beside it](docs/bill.png)
+![The landing page: $3,575 with a red line through it, $288 below, and the headline See what your LLM bill should be](docs/landing.png)
 
-| Describe it or fill it in | See where the money goes |
+| Check what it understood | See what to change |
 |---|---|
-| ![The form, one line per job](docs/editor.png) | ![A waterfall chart of what each change takes off](docs/levers.png) |
+| ![Each job as a sentence with editable gaps](docs/review.png) | ![The result, with the yearly saving](docs/bill.png) |
 
-The landing page, and the preview image each shared bill gets:
+On a phone, and the preview image each shared bill gets:
 
 | | |
 |---|---|
-| ![Landing page](docs/landing.png) | ![Link preview showing the old and new totals](docs/preview-image.png) |
+| ![The result on a phone](docs/phone.png) | ![Link preview showing the old and new totals](docs/preview-image.png) |
 
 **Demo video:** [docs/demo.mp4](docs/demo.mp4)
 

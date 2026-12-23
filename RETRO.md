@@ -62,6 +62,6 @@ The rule that came out of it: a reviewer's finding is a claim to check, not an i
 
 - **Discipline: _/10.** The work happened in one stretch across 23 and 24 December, not spread over the week.
 - **Code quality: _/10.** Typed throughout, 91 tests, one engine shared by the browser and the server. The event tracking described in METRICS.md isn't built.
-- **Design sense: _/10.** One idea, the marked-up printout, carried through the page, the chart and the share image.
+- **Design sense: _/10.** The first version was crowded, with 197 words on the first screen, and Adbhut sent it back. The second is built on one red line.
 - **Problem-solving: _/10.** The thinking-token fix and the leaked settings file are the two best examples.
 - **Product thinking: _/10.** Noticing that the tool shrinks Meterline's own revenue. No real user has tried it yet.

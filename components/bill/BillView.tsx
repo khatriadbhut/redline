@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import type { BillResult } from "@/lib/engine/types";
-import { Bill } from "./Bill";
-import { Headline } from "./Headline";
-import { JobDetails } from "./JobDetails";
+import { Footer } from "../Chrome";
+import { BillJobs } from "./Jobs";
 import { LeverChart } from "./LeverChart";
+import { Verdict } from "./Verdict";
 
 interface BillViewProps {
   result: BillResult;
@@ -17,16 +17,11 @@ interface BillViewProps {
 export function BillView({ result, actions, ending }: BillViewProps) {
   return (
     <>
-      <section className="block result-head">
-        <Headline result={result} />
-        {actions}
-      </section>
-      <section className="block" aria-label="The bill">
-        <Bill result={result} marking />
-      </section>
+      <Verdict result={result} actions={actions} />
+      <BillJobs rows={result.lines} />
       {result.monthlySavings >= 1 && <LeverChart result={result} />}
-      <JobDetails rows={result.lines} />
       {ending}
+      <Footer />
     </>
   );
 }

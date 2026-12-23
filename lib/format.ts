@@ -9,6 +9,11 @@ export function money(amount: number): string {
   }).format(amount);
 }
 
+/** Dollars and cents, for columns a reader might add up. */
+export function exact(amount: number): string {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
+}
+
 /** Whole dollars, for headlines. */
 export function dollars(amount: number): string {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(amount);
