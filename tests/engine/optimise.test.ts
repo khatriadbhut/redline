@@ -90,6 +90,15 @@ describe("recommendations", () => {
     expect(r.optionalRouting?.savings).toBeGreaterThan(0);
   });
 
+  it("pays twice for the requests a router gets wrong", () => {
+    const l = line({ modelId: "gpt-6.2-sol", quality: "frontier" });
+    const r = optimiseLine(l);
+    const small = getModel(r.optionalRouting!.modelId);
+    const share = r.optionalRouting!.share;
+    const perfect = r.optimisedCost * share - monthlyCost(small, trafficFor({ ...l, requestsPerMonth: l.requestsPerMonth * share }, getModel(l.modelId), small), { caching: false, batching: false });
+    expect(r.optionalRouting!.savings).toBeCloseTo(perfect - r.optimisedCost * share * 0.1, 6);
+  });
+
   it("does not send a prompt to a model whose context window it overflows", () => {
     const r = optimiseLine(line({ modelId: "gemini-4-neon", task: "classification", quality: "cheapest", inputTokens: 200_000 }));
     for (const o of r.options) expect(getModel(o.modelId).contextWindow).toBeGreaterThanOrEqual(200_500);

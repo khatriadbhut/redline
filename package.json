@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "Your LLM API bill, marked up: which model, caching and batch changes would cut it, with the maths shown.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,10 +18,12 @@
     "eval": "tsx evals/run.ts"
   },
   "dependencies": {
+    "@netlify/database": "^2.0.6",
     "next": "16.5.3",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

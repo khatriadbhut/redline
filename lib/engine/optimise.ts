@@ -5,7 +5,7 @@ import { modelsAtLeast, REQUIRED_TIER, TASK_RULES, taskScore, TIER_LABELS, tierF
 import { type Task, TASK_PHRASES, type WorkloadLine } from "../workload";
 import { canCache, fitsContext, type Levers, monthlyCost, trafficFor, type Traffic } from "./cost";
 import { explainLine, lineNotes } from "./explain";
-import { EASY_SHARE } from "./routing";
+import { EASY_SHARE, MISROUTED } from "./routing";
 import { LEVERS, type BillResult, type LeverSavings, type LineResult, type ModelOption, type Verdict } from "./types";
 
 /** Changing model costs an engineer real time, so a switch has to clear both of these. */
@@ -88,15 +88,16 @@ export function optimiseLine(line: WorkloadLine): LineResult {
   const traffic = switchTo?.traffic ?? ownTraffic;
 
   // 2. Routing. It also decides which model answers, so it comes before any discount.
-  const route = cheapestRoute(line, current, requirement, habits);
+  const mainTier = tierFor(model, line.task) ?? 0;
+  const route = mainTier >= requirement ? cheapestRoute(line, current, requirement, habits) : null;
   const costWith = (levers: Levers, active: Route | null) =>
     active
-      ? monthlyCost(model, split(traffic, 1 - active.share), levers) +
+      ? monthlyCost(model, split(traffic, 1 - active.share * (1 - MISROUTED)), levers) +
         monthlyCost(active.small.model, split(active.small.traffic, active.share), levers)
       : monthlyCost(model, traffic, levers);
 
   const unrouted = costWith(ALL_ON, null);
-  const routeSaving = route && route.small.model.id !== model.id ? unrouted - costWith(ALL_ON, route) : 0;
+  const routeSaving = route ? unrouted - costWith(ALL_ON, route) : 0;
   const routePays = worthwhile(routeSaving, unrouted) && costWith(habits, route) <= costWith(habits, null);
   const countsRouting = routePays && line.quality !== "frontier";
   const active = countsRouting ? route : null;

@@ -26,3 +26,20 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 20 | 2026-12-23 | 1,500 extra output tokens per request when leaving a model that doesn't think | Claude | The first version ignored this and overstated the saving on GPT-4o tagging. Figure derived from Artificial Analysis cost data |
 | 21 | 2026-12-23 | Routing below frontier is shown but not counted on "must stay frontier" lines | Claude | It breaks what the user asked for |
 | 22 | 2026-12-23 | Easy share starts from RouteLLM's harder result (46%) and goes down from there | Claude | The 86% result is on easy chat questions |
+| 23 | 2026-12-23 | 10% of routed requests are charged twice, for ones the router gets wrong | agy, accepted | A router that never misjudges is an invented saving |
+| 24 | 2026-12-23 | Kept "waiting work gets batch or caching, never both", and described it as our cautious choice | agy, adapted | agy is right that Anthropic and OpenAI do stack them |
+| 25 | 2026-12-23 | Kept Together at no batch saving, and DeepSeek's off-peak price | agy, rejected | agy said both were wrong from memory. I re-read both live pages: Together's discount list has two audio models, DeepSeek's table shows peak and off-peak |
+| 26 | 2026-12-23 | Kept one 1,500-token thinking allowance instead of one per model and task | agy, adapted | Per-question medium-effort data could only be derived for two models |
+| 27 | 2026-12-23 | Name: Redline | agy and Claude | Marking up a document in red, and it sits well beside "Meterline". Known risk: the word also names a US lending-discrimination practice, and legal tools use it |
+| 28 | 2026-12-23 | Text box is a shortcut; the form is on the same page and works without it | agy, accepted | People who distrust an AI guess can start with the form |
+| 29 | 2026-12-23 | Next.js, TypeScript, Postgres on Netlify | Claude | Link previews need server-rendered tags and images. Netlify includes the database, and the account already exists |
+| 30 | 2026-12-23 | Gemini 3.5 Flash-Lite reads descriptions | Claude | Google recommends it for extraction, about $0.002 a call, has a free tier. It is also what our own engine picks for this job |
+| 31 | 2026-12-23 | Daily LLM cap defaults to $2, can't be set above $5; worst-case cost is set aside before each call | Claude | Checking after the call lets parallel calls overspend |
+| 32 | 2026-12-23 | No database means no AI call | Claude | Without it the budget can't be checked |
+| 33 | 2026-12-23 | One intake call, no retry, 12-second limit | Claude | The visitor is waiting and the form is right there |
+| 34 | 2026-12-23 | A field counts as "you said this" only when the model quotes words that are in the visitor's text | Claude | Asking a model "did you infer this?" is asking it to mark its own homework |
+| 35 | 2026-12-23 | Nothing is stored until someone presses share or save | Claude | The honest answer to "is my data stored?" should be short |
+| 36 | 2026-12-23 | The server recalculates every saved report | Claude | Otherwise anyone could publish a report with a made-up saving |
+| 37 | 2026-12-23 | agy wrote 20 eval cases; I loosened two with ambiguous wording and added the brief's example | agy, adapted | "10k nightly summaries" can mean per month or per night |
+| 38 | 2026-12-23 | Evals run agy from an empty folder | Claude | The first run scored 389/389 from inside the repo, where agy could have read the answers. The rerun matched |
+| 39 | 2026-12-23 | A job with no model named inherits the other jobs' model | Claude | Found by reading raw replies: the brief's own example gave the second job a model nobody mentioned |

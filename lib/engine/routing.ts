@@ -16,3 +16,9 @@ export const EASY_SHARE: Record<Task, number> = {
   code: 0.25,
   agentic: 0.15,
 };
+
+/**
+ * Share of "easy" requests the router gets wrong. They run twice: once on the small model, then again on the main one.
+ * Our own cautious guess, because a router that never misjudges would be an invented saving.
+ */
+export const MISROUTED = 0.1;
