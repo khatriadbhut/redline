@@ -11,7 +11,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { INTAKE_MODEL, readDescription } from "../lib/intake/llm";
 import { INTAKE_SYSTEM_PROMPT, intakeUserPrompt } from "../lib/intake/prompt";
-import { type IntakeField, intakeJsonSchema, type IntakeLine, parseIntake } from "../lib/intake/schema";
+import type { IntakeField } from "../lib/intake/fields";
+import { intakeJsonSchema, type IntakeLine, parseIntake } from "../lib/intake/schema";
 
 type Expected = string | number | boolean | { min: number; max: number } | { oneOf: (string | number)[] };
 export interface Case {

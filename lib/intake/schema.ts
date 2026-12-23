@@ -1,21 +1,8 @@
 import { z } from "zod";
 import { MODEL_IDS } from "../pricing/models";
 import { MAX_LINES, QUALITIES, TASKS, type WorkloadLine, workloadLineSchema } from "../workload";
+import { INTAKE_FIELDS, type IntakeField } from "./fields";
 
-/** Fields the reader can state or the model can infer. */
-export const INTAKE_FIELDS = [
-  "modelId",
-  "requestsPerMonth",
-  "inputTokens",
-  "outputTokens",
-  "task",
-  "quality",
-  "prefixPercent",
-  "deferrablePercent",
-  "alreadyCaching",
-  "alreadyBatching",
-] as const;
-export type IntakeField = (typeof INTAKE_FIELDS)[number];
 
 const intakeLineSchema = z.object({
   label: z.string().describe("2 to 4 plain words naming the job, such as 'Support bot'"),

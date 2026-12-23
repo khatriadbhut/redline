@@ -1,4 +1,4 @@
-import { MAX_DESCRIPTION_LENGTH } from "./prompt";
+import { MAX_DESCRIPTION_LENGTH } from "./limits";
 
 export type IntakeFailure =
   | "off"

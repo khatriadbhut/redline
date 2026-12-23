@@ -14,26 +14,27 @@ function list(parts: string[]): string {
 export function explainLine(r: LineResult): string {
   const current = getModel(r.line.modelId);
   const next = getModel(r.recommendedModelId);
-  const task = TASK_PHRASES[r.line.task];
   const provider = PROVIDERS[next.provider];
   const steps: string[] = [];
 
+  if (next.id !== current.id) {
+    const bar = r.recommendedTier ? TIER_LABELS[r.recommendedTier].toLowerCase() : "quality";
+    steps.push(`move to ${next.name}, which meets our ${bar} bar for ${TASK_PHRASES[r.line.task]}`);
+  } else {
+    steps.push(`keep ${current.name}`);
+  }
   if (r.routing) steps.push(`send the easiest ${percent(r.routing.share)} of requests to ${getModel(r.routing.modelId).name}`);
   if (r.usesBatch && provider.deferred) {
-    steps.push(`run the ${r.line.deferrablePercent}% that can wait ${provider.deferred.kind === "batch" ? "through" : "in"} ${provider.name}'s ${provider.deferred.label}`);
+    const what = r.line.deferrablePercent === 100 ? "it" : `the ${r.line.deferrablePercent}% that can wait`;
+    steps.push(`run ${what} ${provider.deferred.kind === "batch" ? "through" : "in"} ${provider.name}'s ${provider.deferred.label}`);
   }
   if (r.usesCaching) steps.push(`cache the ${r.line.prefixPercent}% of input that repeats`);
 
-  if (next.id !== current.id) {
-    const tier = r.recommendedTier ? TIER_LABELS[r.recommendedTier].toLowerCase() : "right";
-    const then = steps.length ? `, then ${list(steps)}` : "";
-    return `${next.name} is in our ${tier} tier for ${task} and costs less for the same traffic${then}.`;
+  if (steps.length === 1 && next.id === current.id) {
+    return `Leave this one alone: nothing we price does the same job for at least 10% less.`;
   }
-  if (steps.length) {
-    const joined = list(steps);
-    return `Keep ${current.name}, and ${joined}.`;
-  }
-  return `Leave this one alone: nothing we price does the same job for at least 10% less.`;
+  const sentence = steps.length > 1 && next.id !== current.id ? `${steps[0]}, then ${list(steps.slice(1))}` : list(steps);
+  return `${sentence[0].toUpperCase()}${sentence.slice(1)}.`;
 }
 
 /** Things worth knowing that don't change the numbers. */

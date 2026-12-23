@@ -1,8 +1,6 @@
 import { MODELS } from "../pricing/models";
 import { PROVIDERS } from "../pricing/providers";
 
-export const MAX_DESCRIPTION_LENGTH = 2_000;
-
 const modelList = MODELS.map((m) => `${m.id} = ${PROVIDERS[m.provider].name} ${m.name}`).join("\n");
 
 export const INTAKE_SYSTEM_PROMPT = `You turn a visitor's description of how they use LLM APIs into rows for a cost calculator. You never calculate cost, give advice or answer questions.

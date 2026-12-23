@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readDescription, worstCaseCostUsd } from "@/lib/intake/llm";
-import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/prompt";
+import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/limits";
 
 afterEach(() => vi.unstubAllGlobals());
 const answerWith = (fetcher: () => Promise<Response>) => vi.stubGlobal("fetch", vi.fn(fetcher));

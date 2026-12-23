@@ -1,5 +1,5 @@
 import { FAILURE_MESSAGES, type IntakeFailure } from "@/lib/intake/messages";
-import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/prompt";
+import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/limits";
 import { runIntake } from "@/lib/intake/service";
 import { readJson, withinLimit } from "@/lib/server/http";
 

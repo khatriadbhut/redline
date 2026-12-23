@@ -43,3 +43,12 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 37 | 2026-12-23 | agy wrote 20 eval cases; I loosened two with ambiguous wording and added the brief's example | agy, adapted | "10k nightly summaries" can mean per month or per night |
 | 38 | 2026-12-23 | Evals run agy from an empty folder | Claude | The first run scored 389/389 from inside the repo, where agy could have read the answers. The rerun matched |
 | 39 | 2026-12-23 | A job with no model named inherits the other jobs' model | Claude | Found by reading raw replies: the brief's own example gave the second job a model nobody mentioned |
+| 40 | 2026-12-23 | Look: green-bar computer printout, marked up in red pen. The whole site is one continuous sheet | Claude, tested on agy | Computer time was billed on this paper in the 1970s, and LLM tokens are metered the same way. The green bars are the table rows and red is only ever a correction |
+| 41 | 2026-12-23 | No handwriting font, paper texture, curl or shadow; feed holes on wide screens only | agy, accepted | Fake handwriting makes exact sums look improvised |
+| 42 | 2026-12-23 | Archivo for text and headings, Azeret Mono for figures | Claude | Both are in Adbhut's type library. Azeret Mono comes from OCR and early computer type |
+| 43 | 2026-12-23 | Levers drawn as a waterfall, one red for every cut | Claude | Each bar starts where the last one ended, which shows that nothing is counted twice |
+| 44 | 2026-12-24 | Share button moved under the headline, from the bottom of the page | Claude | That's the moment someone wants to pass it on |
+| 45 | 2026-12-24 | Shared reports end with "Mark up your own bill" and have no lead form | Claude | The reader isn't the bill's owner; the useful next step is their own bill |
+| 46 | 2026-12-24 | Shared reports ask search engines not to index them | Claude | People share a link with someone, not with Google |
+| 47 | 2026-12-24 | No testimonials on the site | Claude | Adbhut's rule against fake social proof. The brief's mocked block is in LANDING_COPY.md, labelled as mocked |
+| 48 | 2026-12-24 | Netlify confirmed over Vercel | Adbhut | Database included, account already signed in |
