@@ -2,6 +2,7 @@ import { PROVIDERS } from "../pricing/providers";
 import { getModel, PRICES_CHECKED_ON } from "../pricing/models";
 import type { Model } from "../pricing/types";
 import { modelsAtLeast, REQUIRED_TIER, TASK_RULES, taskScore, TIER_LABELS, tierFor, type Tier } from "../tiers";
+import { atEnd } from "../sizes";
 import { type Task, type WorkloadLine } from "../workload";
 import { canCache, fitsContext, type Levers, monthlyCost, priceBand, trafficFor, type Traffic } from "./cost";
 import { explainLine, lineNotes } from "./explain";
@@ -205,8 +206,20 @@ function verdictFor(savings: number, current: number): Verdict {
 
 const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
 
+const totals = (lines: WorkloadLine[]) => {
+  const results = lines.map(optimiseLine);
+  return { now: sum(results.map((r) => r.currentCost)), enough: sum(results.map((r) => r.optimisedCost)) };
+};
+
+function rangeFor(lines: WorkloadLine[]): BillResult["range"] {
+  if (!lines.some((l) => l.sizeGuessed)) return undefined;
+  const [low, high] = [totals(atEnd(lines, "low")), totals(atEnd(lines, "high"))];
+  return { now: [low.now, high.now], enough: [Math.min(low.enough, high.enough), Math.max(low.enough, high.enough)] };
+}
+
 export function optimiseBill(lines: WorkloadLine[]): BillResult {
   const results = lines.map(optimiseLine);
+  const range = rangeFor(lines);
   const currentMonthly = sum(results.map((r) => r.currentCost));
   const optimisedMonthly = sum(results.map((r) => r.optimisedCost));
   const monthlySavings = currentMonthly - optimisedMonthly;
@@ -218,6 +231,7 @@ export function optimiseBill(lines: WorkloadLine[]): BillResult {
     annualSavings: monthlySavings * 12,
     levers: Object.fromEntries(LEVERS.map((l) => [l, sum(results.map((r) => r.levers[l]))])) as LeverSavings,
     committedExtra: optimisedMonthly * METERLINE_DISCOUNT,
+    ...(range && { range }),
     verdict: verdictFor(monthlySavings, currentMonthly),
     pricesCheckedOn: PRICES_CHECKED_ON,
   };

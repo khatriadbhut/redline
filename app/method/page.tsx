@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Basis } from "@/components/Basis";
 import { Footer, Page } from "@/components/Chrome";
 import { DENSE_TOKENIZER_FACTOR, THINKING_ALLOWANCE } from "@/lib/engine/cost";
 import { METERLINE_DISCOUNT, MIN_SWITCH_DOLLARS, MIN_SWITCH_SHARE } from "@/lib/engine/optimise";
@@ -7,6 +8,7 @@ import { count, percent, tokenPrice } from "@/lib/format";
 import { MODELS, PRICES_CHECKED_ON } from "@/lib/pricing/models";
 import { PROVIDERS } from "@/lib/pricing/providers";
 import { FRONTIER_INDEX, TASK_RULES, taskScore, TIER_LABELS, tierFor, type Tier } from "@/lib/tiers";
+import { SIZES } from "@/lib/sizes";
 import { TASK_LABELS, TASKS } from "@/lib/workload";
 
 export const metadata: Metadata = {
@@ -57,9 +59,30 @@ export default function MethodPage() {
         <h2>Where we lean against ourselves</h2>
         <ul>
           <li>Newer Claude models split the same text into more tokens, so moving to one multiplies your tokens by {DENSE_TOKENIZER_FACTOR}.</li>
-          <li>Leaving a model that doesn&rsquo;t think, like GPT-4o, adds {count(THINKING_ALLOWANCE)} output tokens to every request.</li>
+          <li>Leaving a model that doesn&rsquo;t think, like GPT-4o, adds {count(THINKING_ALLOWANCE)} output tokens to every request, or to every task for an agent.</li>
           <li>Gemini cache writes use the higher rate that starts on 12 January 2027.</li>
         </ul>
+        <h2>When you don&rsquo;t give a size</h2>
+        <p>
+          We fill in what has been measured elsewhere, mark it as a guess, and show the bill as a range. An agent reads its work again at every
+          step, so one task can read as much as fifty chats.
+        </p>
+        <div className="scroll" tabIndex={0} role="region" aria-label="Sizes we assume">
+          <table>
+            <thead><tr><th scope="col">Kind of work</th><th scope="col" className="num">Reads</th><th scope="col" className="num">Writes</th><th scope="col" className="num">Steps</th><th scope="col">Where it comes from</th></tr></thead>
+            <tbody>
+              {TASKS.map((task) => (
+                <tr key={task}>
+                  <th scope="row">{TASK_LABELS[task]}</th>
+                  <td className="num">{count(SIZES[task].inputTokens)}</td>
+                  <td className="num">{count(SIZES[task].outputTokens)}</td>
+                  <td className="num">{SIZES[task].low.steps ? `${SIZES[task].low.steps} to ${SIZES[task].high.steps}` : SIZES[task].steps}</td>
+                  <td><Basis task={task} intro="" /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <h2>What it doesn&rsquo;t cover</h2>
         <ul>
           <li>Tool fees, images, audio, fine-tuned models, and prices you&rsquo;ve negotiated.</li>

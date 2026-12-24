@@ -1,29 +1,35 @@
 import { z } from "zod";
 import { INTAKE_FIELDS, type IntakeField } from "./intake/fields";
 import { MODEL_IDS } from "./pricing/models";
+import { SIZES } from "./sizes";
 import { QUALITIES, type Task, TASKS, type WorkloadLine, workloadSchema } from "./workload";
 
-export type NumberFieldName = "requestsPerMonth" | "inputTokens" | "outputTokens" | "prefixPercent" | "deferrablePercent";
+export type NumberFieldName = "requestsPerMonth" | "steps" | "inputTokens" | "outputTokens" | "prefixPercent" | "deferrablePercent";
 
 /** A line while someone is editing it. A number box can be empty. */
-export type DraftLine = Omit<WorkloadLine, NumberFieldName> & Record<NumberFieldName, number | null>;
+export type DraftLine = Omit<WorkloadLine, NumberFieldName | "sizeGuessed"> & Record<NumberFieldName, number | null>;
+
+/** The AI never fills in steps, so they are kept apart from the fields it returns. */
+export type GuessedField = IntakeField | "steps";
 
 export interface Draft {
   description: string;
   lines: DraftLine[];
   /** For each line id, the fields nobody has confirmed yet. */
-  guesses: Record<string, IntakeField[]>;
+  guesses: Record<string, GuessedField[]>;
 }
 
-/** Typical tokens per request, used until someone types their own. The intake prompt uses the same numbers. */
-export const TYPICAL_TOKENS: Record<Task, { inputTokens: number; outputTokens: number }> = {
-  chat: { inputTokens: 1_500, outputTokens: 300 },
-  classification: { inputTokens: 600, outputTokens: 30 },
-  summarisation: { inputTokens: 3_000, outputTokens: 300 },
-  code: { inputTokens: 4_000, outputTokens: 800 },
-  rag: { inputTokens: 4_000, outputTokens: 350 },
-  agentic: { inputTokens: 8_000, outputTokens: 800 },
+const sized = (task: Task) => {
+  const { steps, inputTokens, outputTokens, prefixPercent, alreadyCaching } = SIZES[task];
+  return { steps, inputTokens, outputTokens, prefixPercent, alreadyCaching };
 };
+
+/** Fills in the measured size for this kind of work, and marks all of it as a guess. */
+export function guessSize(line: DraftLine, guesses: GuessedField[]): { line: DraftLine; guesses: GuessedField[] } {
+  const agent = SIZES[line.task].steps > 1;
+  const filled: GuessedField[] = ["inputTokens", "outputTokens", ...(agent ? (["steps", "prefixPercent", "alreadyCaching"] as const) : [])];
+  return { line: { ...line, ...sized(line.task) }, guesses: [...new Set([...guesses.filter((g) => g !== "steps"), ...filled])] };
+}
 
 export function blankLine(id: string): DraftLine {
   return {
@@ -31,12 +37,10 @@ export function blankLine(id: string): DraftLine {
     label: "",
     modelId: "gpt-6.2-sol",
     requestsPerMonth: null,
-    ...TYPICAL_TOKENS.chat,
+    ...sized("chat"),
     task: "chat",
     quality: "good",
-    prefixPercent: 0,
     deferrablePercent: 0,
-    alreadyCaching: false,
     alreadyBatching: false,
   };
 }
@@ -50,13 +54,19 @@ export const EMPTY_DRAFT: Draft = {
 /** Applies an edit. Anything the person touches stops being a guess, and a new task refreshes token guesses. */
 export function editLine(draft: Draft, id: string, change: Partial<DraftLine>): Draft {
   const touched = new Set(Object.keys(change));
-  const guesses = (draft.guesses[id] ?? []).filter((f) => !touched.has(f));
+  let guesses = (draft.guesses[id] ?? []).filter((f) => !touched.has(f));
   const lines = draft.lines.map((line) => {
     if (line.id !== id) return line;
     const next = { ...line, ...change };
-    if (change.task && guesses.includes("inputTokens")) next.inputTokens = TYPICAL_TOKENS[change.task].inputTokens;
-    if (change.task && guesses.includes("outputTokens")) next.outputTokens = TYPICAL_TOKENS[change.task].outputTokens;
-    return next;
+    if (!change.task || change.task === line.task || !guesses.includes("inputTokens")) {
+      if (change.task && guesses.includes("outputTokens")) next.outputTokens = SIZES[change.task].outputTokens;
+      return next;
+    }
+    // A new kind of work brings its own size, except for anything already typed.
+    const typedOutput = !guesses.includes("outputTokens");
+    const fresh = guessSize(next, guesses.filter((g) => g !== "prefixPercent" && g !== "alreadyCaching"));
+    guesses = typedOutput ? fresh.guesses.filter((g) => g !== "outputTokens") : fresh.guesses;
+    return typedOutput ? { ...fresh.line, outputTokens: next.outputTokens } : fresh.line;
   });
   return { ...draft, lines, guesses: { ...draft.guesses, [id]: guesses } };
 }
@@ -76,7 +86,10 @@ export type DraftCheck = { ok: true; lines: WorkloadLine[] } | { ok: false; erro
 
 /** Errors are keyed "0.inputTokens": line position, then field. */
 export function checkDraft(draft: Draft): DraftCheck {
-  const named = draft.lines.map((l, i) => ({ ...l, label: l.label.trim() || `Job ${i + 1}` }));
+  const named = draft.lines.map((l, i) => {
+    const guesses = draft.guesses[l.id] ?? [];
+    return { ...l, label: l.label.trim() || `Job ${i + 1}`, sizeGuessed: guesses.includes("inputTokens") || guesses.includes("steps") };
+  });
   const parsed = workloadSchema.safeParse(named);
   if (parsed.success) return { ok: true, lines: parsed.data };
   const errors: Record<string, string> = {};
@@ -97,6 +110,7 @@ const savedDraftSchema = z.object({
         task: z.enum(TASKS),
         quality: z.enum(QUALITIES),
         requestsPerMonth: savedNumber,
+        steps: savedNumber.default(1),
         inputTokens: savedNumber,
         outputTokens: savedNumber,
         prefixPercent: savedNumber,
@@ -106,7 +120,7 @@ const savedDraftSchema = z.object({
       }),
     )
     .min(1),
-  guesses: z.record(z.string(), z.array(z.enum(INTAKE_FIELDS))),
+  guesses: z.record(z.string(), z.array(z.enum([...INTAKE_FIELDS, "steps"]))),
 });
 
 /** Reads a saved draft, or returns null if it was written by an older version or damaged. */

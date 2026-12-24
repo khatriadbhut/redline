@@ -12,7 +12,7 @@ const PER_MILLION = 1_000_000;
 export const DENSE_TOKENIZER_FACTOR = 1.3;
 
 /**
- * Output tokens added per request when someone leaves a model that doesn't think (GPT-4o) for one that does.
+ * Output tokens added per request (for an agent, per task) when someone leaves a model that doesn't think (GPT-4o) for one that does.
  * From what Artificial Analysis paid per AA-Omniscience question at medium effort: GPT-6 Luna used about 1,745
  * output tokens and Claude Haiku 5.5 about 1,350. Those questions are hard, so this errs towards a smaller saving.
  * https://artificialanalysis.ai/evaluations/omniscience
@@ -23,7 +23,9 @@ export const startsThinking = (from: Model, to: Model) => Boolean(from.skipsThin
 
 /** What one line asks of a model, after adjusting for how that model counts and thinks. */
 export interface Traffic {
+  /** Model calls a month: requests, times the steps each one takes. */
   requests: number;
+  steps: number;
   inputTokens: number;
   outputTokens: number;
   prefixTokens: number;
@@ -40,10 +42,12 @@ export function trafficFor(line: WorkloadLine, from: Model, to: Model): Traffic 
   // Only ever adjusts upwards. Leaving Claude probably means fewer tokens, but nobody publishes by how much.
   const factor = to.denseTokenizer && !from.denseTokenizer ? DENSE_TOKENIZER_FACTOR : 1;
   const inputTokens = line.inputTokens * factor;
+  const steps = line.steps ?? 1;
   return {
-    requests: line.requestsPerMonth,
+    requests: line.requestsPerMonth * steps,
+    steps,
     inputTokens,
-    outputTokens: line.outputTokens * factor + (startsThinking(from, to) ? THINKING_ALLOWANCE : 0),
+    outputTokens: line.outputTokens * factor + (startsThinking(from, to) ? THINKING_ALLOWANCE / steps : 0),
     prefixTokens: (inputTokens * line.prefixPercent) / 100,
     deferrable: line.deferrablePercent / 100,
   };
@@ -79,7 +83,8 @@ function plainRequestCost(p: Pick<TokenPrices, "input" | "output">, t: Traffic):
 }
 
 function cachedRequestCost(model: Model, p: TokenPrices, t: Traffic): number {
-  const hit = cacheHitRate(t.requests, PROVIDERS[model.provider].cacheTtlMinutes);
+  // The steps of one task follow each other in seconds, so every step after the first finds the cache warm.
+  const hit = Math.max(cacheHitRate(t.requests, PROVIDERS[model.provider].cacheTtlMinutes), 1 - 1 / t.steps);
   const prefixPrice = hit * p.cachedInput + (1 - hit) * p.cacheWrite;
   const freshTokens = t.inputTokens - t.prefixTokens;
   return (t.prefixTokens * prefixPrice + freshTokens * p.input + t.outputTokens * p.output) / PER_MILLION;

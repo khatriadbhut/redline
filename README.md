@@ -84,6 +84,6 @@ Five trade-offs that shaped it. All of them, with who made each one, are in [dec
 | `app`, `components` | Pages and interface |
 | `evals`, `tests` | [TESTS.md](TESTS.md) |
 
-More: [ARCHITECTURE](ARCHITECTURE.md), [PRICING_SOURCES](PRICING_SOURCES.md), [MODEL_TIERS](MODEL_TIERS.md), [PROMPTS](PROMPTS.md), [GTM](GTM.md), [UNIT_ECONOMICS](UNIT_ECONOMICS.md), [METRICS](METRICS.md), [LANDING_COPY](LANDING_COPY.md), [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md), [BUILD_LOG](BUILD_LOG.md), [RETRO](RETRO.md)
+More: [ARCHITECTURE](ARCHITECTURE.md), [RESEARCH](RESEARCH.md), [PRICING_SOURCES](PRICING_SOURCES.md), [MODEL_TIERS](MODEL_TIERS.md), [PROMPTS](PROMPTS.md), [GTM](GTM.md), [UNIT_ECONOMICS](UNIT_ECONOMICS.md), [METRICS](METRICS.md), [LANDING_COPY](LANDING_COPY.md), [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md), [BUILD_LOG](BUILD_LOG.md), [RETRO](RETRO.md)
 
 Meterline is a fictional company, made up for a hiring assignment.

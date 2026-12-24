@@ -4,10 +4,9 @@ import { useEffect, useRef } from "react";
 import { dollars, money } from "@/lib/format";
 
 /** A price that runs from what you pay to what you need, once, when it comes into view. The page always holds the final number. */
-export function Count({ from, to, whole = false }: { from: number; to: number; whole?: boolean }) {
+export function Count({ from, to, text }: { from: number; to: number; text?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const show = whole ? dollars : money;
-  const final = show(to);
+  const final = text ?? money(to);
 
   useEffect(() => {
     const el = ref.current;

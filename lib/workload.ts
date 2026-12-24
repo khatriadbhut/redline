@@ -53,6 +53,10 @@ export const workloadLineSchema = z.object({
   requestsPerMonth: wholeNumber("requests per month", 1, 10_000_000_000),
   inputTokens: wholeNumber("input tokens", 1, 2_000_000),
   outputTokens: wholeNumber("output tokens", 1, 400_000),
+  /** Model calls for each request. Left out for anything but agents, where it means 1. */
+  steps: wholeNumber("steps", 1, 1_000).optional(),
+  /** True when nobody gave the size, so the bill is shown as a range. */
+  sizeGuessed: z.boolean().optional(),
   task: z.enum(TASKS, { error: "Pick the kind of task." }),
   quality: z.enum(QUALITIES, { error: "Pick how good it has to be." }),
   prefixPercent: share("repeated share"),

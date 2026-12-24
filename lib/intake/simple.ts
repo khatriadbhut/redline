@@ -1,8 +1,7 @@
-import { blankLine, type Draft, type DraftLine, TYPICAL_TOKENS } from "../draft";
+import { blankLine, type Draft, type DraftLine, type GuessedField, guessSize } from "../draft";
 import { readNumber } from "../number";
 import { getModel, MODELS } from "../pricing/models";
 import { MAX_LINES, type Task } from "../workload";
-import type { IntakeField } from "./fields";
 
 /**
  * A reader with no AI in it, for when the real one can't be reached. It finds a model name, a number with a period, and
@@ -111,7 +110,7 @@ interface Read {
   line: DraftLine;
   /** False when this part of the text names no model at all. */
   named: boolean;
-  guesses: IntakeField[];
+  guesses: GuessedField[];
 }
 
 function readJob(text: string, id: string): Read | null {
@@ -130,29 +129,28 @@ function readJob(text: string, id: string): Read | null {
 
   const [task, , label] = job ?? (["chat", /./, ""] as const);
   const quality = /\b(best|strongest|frontier|most accurate)\b/.test(lower) ? "frontier" : /\b(cheap(est)?|lowest cost)\b/.test(lower) ? "cheapest" : null;
-  const typical = TYPICAL_TOKENS[task];
-  const guesses: IntakeField[] = ["prefixPercent", "deferrablePercent"];
-  if (!input) guesses.push("inputTokens");
-  if (!output) guesses.push("outputTokens");
+  const steps = stated(text, "steps?|calls?");
+  const guesses: GuessedField[] = ["prefixPercent", "deferrablePercent"];
   if (!found?.sure) guesses.push("modelId");
   if (!job) guesses.push("task");
   if (!quality) guesses.push("quality");
   if (count.monthly && !count.sure) guesses.push("requestsPerMonth");
-  return {
-    named: Boolean(found),
-    line: {
+  const line: DraftLine = {
       ...blankLine(id),
-      inputTokens: input ?? typical.inputTokens,
-      outputTokens: output ?? typical.outputTokens,
       label,
       task,
       requestsPerMonth: count.monthly,
       quality: quality ?? "good",
       deferrablePercent: /\b(nightly|overnight|every night)\b/.test(lower) ? 100 : 0,
       ...(found && { modelId: found.model.id }),
-    },
-    guesses,
   };
+  // Sizes in the text win over the measured ones. Tokens given for an agent are taken as the whole task.
+  const size = guessSize(line, guesses);
+  if (input) size.line = { ...size.line, inputTokens: input, steps: 1, prefixPercent: 0, alreadyCaching: false };
+  if (output) size.line.outputTokens = output;
+  if (steps) size.line.steps = steps;
+  const known = new Set<GuessedField>([...(input ? (["inputTokens", "steps", "alreadyCaching"] as const) : []), ...(output ? (["outputTokens"] as const) : []), ...(steps ? (["steps"] as const) : [])]);
+  return { named: Boolean(found), line: size.line, guesses: size.guesses.filter((g) => !known.has(g)) };
 }
 
 export function readSimply(description: string): Pick<Draft, "lines" | "guesses"> | null {
@@ -182,7 +180,7 @@ const COUNT_GUESS = 1_000;
 export function readAnything(description: string): Pick<Draft, "lines" | "guesses"> {
   const { lines, guesses } = readSimply(description) ?? {
     lines: [blankLine("line-1")],
-    guesses: { "line-1": ["modelId", "task", "quality", "inputTokens", "outputTokens", "prefixPercent", "deferrablePercent"] as IntakeField[] },
+    guesses: { "line-1": ["modelId", "task", "quality", "inputTokens", "outputTokens", "prefixPercent", "deferrablePercent"] as GuessedField[] },
   };
   return {
     lines: lines.map((l) => ({ ...l, requestsPerMonth: l.requestsPerMonth ?? COUNT_GUESS })),

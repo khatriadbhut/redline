@@ -16,7 +16,7 @@ describe("models that make things up", () => {
     expect(rates.filter((r) => Math.abs(r - MIN_ADMITS) < 0.08)).toEqual([]);
   });
   it("changes the advice for an agent that applies for jobs", () => {
-    const row = optimiseLine({ ...blankLine("a"), label: "Job applications", modelId: "gpt-6.3-astra", task: "agentic", requestsPerMonth: 3_000, inputTokens: 8_000, outputTokens: 800, prefixPercent: 0, deferrablePercent: 0 });
+    const row = optimiseLine({ ...blankLine("a"), steps: 1, label: "Job applications", modelId: "gpt-6.3-astra", task: "agentic", requestsPerMonth: 3_000, inputTokens: 8_000, outputTokens: 800, prefixPercent: 0, deferrablePercent: 0 });
     expect(row.recommendedModelId).toBe("deepseek-v4.1-flash");
   });
 });

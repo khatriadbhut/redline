@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Page } from "@/components/Chrome";
 import { BillView } from "@/components/bill/BillView";
 import { ShareLink } from "@/components/bill/Share";
-import { dollars } from "@/lib/format";
+import { headline } from "@/lib/format";
 import { siteUrl } from "@/lib/server/http";
 import { getReport } from "@/lib/server/reports";
 import { overkillPercent } from "@/lib/words";
@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!report) return { title: "Report not found" };
   const title =
     report.verdict === "efficient"
-      ? `A ${dollars(report.currentMonthly)} AI bill with nothing to cut`
+      ? `A ${headline(report).now} AI bill with nothing to cut`
       : `${overkillPercent(report.currentMonthly, report.optimisedMonthly)}% of this AI bill is overkill`;
-  const description = `${dollars(report.currentMonthly)} a month now, and ${dollars(report.optimisedMonthly)} is enough. See why, then check your own.`;
+  const description = `${headline(report).now} a month now, and ${headline(report).enough} is enough. See why, then check your own.`;
   // Unlisted: anyone with the link can read it, but search engines are asked not to collect them.
   return { title, description, robots: { index: false }, openGraph: { title, description }, twitter: { card: "summary_large_image", title, description } };
 }

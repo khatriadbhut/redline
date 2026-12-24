@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { METERLINE_DISCOUNT } from "@/lib/engine/optimise";
 import { type BillResult, type Lever, LEVERS } from "@/lib/engine/types";
-import { exact } from "@/lib/format";
+import { about, exact } from "@/lib/format";
 
 const LEVER_NAMES: Record<Lever, string> = {
   downgrade: "Cheaper models",
@@ -22,6 +22,7 @@ interface Bar {
 
 /** One orange bar per saving. Each starts where the last one stopped, so nothing can be counted twice. */
 export function LeverChart({ result }: { result: BillResult }) {
+  const price = result.range ? about : exact;
   const whole = result.currentMonthly;
   const share = (n: number) => (whole > 0 ? (n / whole) * 100 : 0);
   const optional = result.lines.reduce((total, l) => total + (l.optionalRouting?.savings ?? 0), 0);
@@ -30,13 +31,13 @@ export function LeverChart({ result }: { result: BillResult }) {
   const cuts: Bar[] = LEVERS.map((lever, i) => {
     const amount = result.levers[lever];
     const left = whole - LEVERS.slice(0, i + 1).reduce((total, l) => total + result.levers[l], 0);
-    return { name: LEVER_NAMES[lever], amount: `\u2212${exact(amount)}`, left: share(left), width: share(amount), kind: "cut" };
+    return { name: LEVER_NAMES[lever], amount: `\u2212${price(amount)}`, left: share(left), width: share(amount), kind: "cut" };
   });
   const bars: Bar[] = [
     // Changes that save nothing here are left out.
-    { name: "You pay now", amount: exact(whole), left: 0, width: 100, kind: "now total" },
+    { name: "You pay now", amount: price(whole), left: 0, width: 100, kind: "now total" },
     ...cuts.filter((c) => c.width > 0),
-    { name: "Enough", amount: exact(result.optimisedMonthly), left: 0, width: share(result.optimisedMonthly), kind: "total" },
+    { name: "Enough", amount: price(result.optimisedMonthly), left: 0, width: share(result.optimisedMonthly), kind: "total" },
   ];
 
   return (
@@ -56,8 +57,8 @@ export function LeverChart({ result }: { result: BillResult }) {
           </tbody>
         </table>
         <p className="chart-note">
-          {optional > 0 && <>Routing easy requests to a smaller model would save another {exact(optional)}, but you asked for the strongest, so it isn&rsquo;t counted. </>}
-          Meterline&rsquo;s {METERLINE_DISCOUNT * 100}% off list price would bring this to {exact(withMeterline)}. <Link href="/method">See the sums</Link>
+          {optional > 0 && <>Routing easy requests to a smaller model would save another {price(optional)}, but you asked for the strongest, so it isn&rsquo;t counted. </>}
+          Meterline&rsquo;s {METERLINE_DISCOUNT * 100}% off list price would bring this to {price(withMeterline)}. <Link href="/method">See the sums</Link>
         </p>
       </div>
     </section>

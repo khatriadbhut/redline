@@ -28,7 +28,7 @@ NUMBERS
 - If two numbers contradict each other, use the one described as a total, and don't list that field in "stated".
 
 TYPICAL VALUES when the visitor doesn't say (input / output tokens):
-chat 1500 / 300, classification 600 / 30, summarisation 3000 / 300, code 4000 / 800, rag 4000 / 350, agentic 8000 / 800.
+chat 3000 / 350, classification 600 / 30, summarisation 3000 / 150, code 4000 / 800, rag 3500 / 350, agentic 8600 / 180.
 "Long system prompt" or "long context" without a number: 3000 input tokens, prefixPercent 60.
 
 OTHER FIELDS

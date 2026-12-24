@@ -61,7 +61,7 @@ export function lineNotes(r: LineResult, { cacheable }: { cacheable: boolean }):
   }
   if (r.line.deferrablePercent > 0 && !provider.deferred && provider.deferredNote) notes.push(provider.deferredNote);
   if (startsThinking(current, next)) {
-    notes.push(`${current.name} answers without thinking and ${next.name} thinks first, so we added ${THINKING_ALLOWANCE.toLocaleString("en-US")} output tokens to every request.`);
+    notes.push(`${current.name} answers without thinking and ${next.name} thinks first, so we added ${THINKING_ALLOWANCE.toLocaleString("en-US")} output tokens to every ${(r.line.steps ?? 1) > 1 ? "task" : "request"}.`);
   }
   if (next.priceNote && next.id !== current.id) notes.push(next.priceNote);
   return notes;

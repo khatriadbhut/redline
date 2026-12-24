@@ -47,6 +47,8 @@ export interface BillResult {
   monthlySavings: number;
   annualSavings: number;
   levers: LeverSavings;
+  /** Lowest and highest totals, when the size of a job was guessed. Missing when every size was given. */
+  range?: { now: [number, number]; enough: [number, number] };
   /** 20% off list price for what is left of the bill. Shown separately, never part of the savings above. */
   committedExtra: number;
   verdict: Verdict;

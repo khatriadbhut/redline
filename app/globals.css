@@ -304,6 +304,12 @@ a.quiet { text-decoration: underline; }
   .result h1 { text-align: center; justify-self: center; }
   .verdict { position: static; padding-top: 0; justify-self: center; width: min(100%, 34rem); }
 }
+.figures { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin: 0; border-block: 1px solid var(--rule); }
+.figures > div { padding: 1.1rem 0.5rem 1.2rem; }
+.figures > div + div { border-left: 1px solid var(--rule); }
+.figures dt { color: var(--soft); }
+.figures dd { font-size: clamp(1.9rem, 8cqi, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.05em; }
+.verdict > .small { max-width: 27em; }
 .share { display: grid; gap: 0.9rem; justify-items: center; width: 100%; }
 .share .go { justify-content: center; }
 .share .small { max-width: 27em; }

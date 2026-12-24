@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { BillResult } from "@/lib/engine/types";
-import { dollars } from "@/lib/format";
+import { headline } from "@/lib/format";
 import { overkillPercent } from "@/lib/words";
 import { publishBill } from "./actions";
 
@@ -14,7 +14,7 @@ export function ShareLink({ url, result }: { url: string; result: BillResult }) 
   const post =
     result.verdict === "efficient"
       ? "Overkill checked our AI bill and found nothing worth changing."
-      : `${overkillPercent(result.currentMonthly, result.optimisedMonthly)}% of our AI bill is overkill. We pay ${dollars(result.currentMonthly)} a month and ${dollars(result.optimisedMonthly)} is enough.`;
+      : `${overkillPercent(result.currentMonthly, result.optimisedMonthly)}% of our AI bill is overkill. We pay ${headline(result).now} a month and ${headline(result).enough} is enough.`;
 
   async function copy() {
     try {

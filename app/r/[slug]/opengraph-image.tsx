@@ -1,4 +1,4 @@
-import { dollars } from "@/lib/format";
+import { headline } from "@/lib/format";
 import { poster, POSTER_SIZE } from "@/lib/server/poster";
 import { getReport } from "@/lib/server/reports";
 
@@ -10,6 +10,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const report = await getReport((await params).slug);
   if (!report) return poster({ share: 0.08, big: "Overkill", words: "Is your AI stronger than the job needs?" });
   const share = report.currentMonthly > 0 ? report.optimisedMonthly / report.currentMonthly : 1;
-  if (report.verdict === "efficient") return poster({ share, big: dollars(report.currentMonthly), words: "a month, and nothing to cut" });
-  return poster({ share, big: dollars(report.optimisedMonthly), words: `is enough, not ${dollars(report.currentMonthly)}` });
+  const { now, enough } = headline(report);
+  if (report.verdict === "efficient") return poster({ share, big: now, words: "a month, and nothing to cut" });
+  return poster({ share, big: enough, words: `is ${report.range ? "about " : ""}enough, not ${now}` });
 }

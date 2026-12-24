@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { type Draft, EMPTY_DRAFT } from "@/lib/draft";
+import { type Draft, EMPTY_DRAFT, guessSize } from "@/lib/draft";
 import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/limits";
 import { FAILURE_MESSAGES } from "@/lib/intake/messages";
 import type { IntakeLine } from "@/lib/intake/schema";
@@ -26,10 +26,15 @@ async function readIt(description: string): Promise<Reply> {
   }
 }
 
-const toDraft = (lines: IntakeLine[]): Pick<Draft, "lines" | "guesses"> => ({
-  lines: lines.map((l) => l.line),
-  guesses: Object.fromEntries(lines.map((l) => [l.line.id, l.inferred])),
-});
+/** The AI says what the job is. How big an agent's work is comes from measurements, unless the text gave it. */
+function toDraft(lines: IntakeLine[], text: string): Pick<Draft, "lines" | "guesses"> {
+  const counted = /\b\d+\s+(?:\w+\s+)?(?:calls|steps)\b/i.test(text);
+  const read = lines.map(({ line, inferred }) => {
+    const plain = { line: { ...line, steps: 1 }, guesses: inferred };
+    return line.task === "agentic" && inferred.includes("inputTokens") && !counted ? guessSize(plain.line, inferred) : plain;
+  });
+  return { lines: read.map((r) => r.line), guesses: Object.fromEntries(read.map((r) => [r.line.id, r.guesses])) };
+}
 
 /** One box. The landing page has only that. `full` is its own page, which also offers examples and the form. */
 export function Describe({ full = false }: { full?: boolean }) {
@@ -59,7 +64,7 @@ export function Describe({ full = false }: { full?: boolean }) {
     const reply = await readIt(text);
     if (!here.current) return;
     // The AI may be out of reach, or find no job in the text. Either way the person gets something to check, never a refusal.
-    const read = reply.ok && reply.lines.length ? toDraft(reply.lines) : readAnything(text);
+    const read = reply.ok && reply.lines.length ? toDraft(reply.lines, text) : readAnything(text);
     updateDraft((d) => ({ ...d, ...read }));
     router.push("/review");
   }

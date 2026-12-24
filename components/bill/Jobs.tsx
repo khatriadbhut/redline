@@ -1,8 +1,9 @@
 import type { LineResult } from "@/lib/engine/types";
-import { count, money, tokenPrice } from "@/lib/format";
+import { about, count, money, tokenPrice } from "@/lib/format";
 import { getModel } from "@/lib/pricing/models";
 import { TIER_LABELS } from "@/lib/tiers";
 import { shortAdvice } from "@/lib/words";
+import { Basis } from "../Basis";
 import { Compare } from "../Compare";
 import { Split } from "../Split";
 
@@ -18,11 +19,13 @@ export function BillJobs({ rows }: { rows: LineResult[] }) {
 
 function Job({ row, most, open }: { row: LineResult; most: number; open: boolean }) {
   const { line } = row;
+  const price = line.sizeGuessed ? about : money;
+  const steps = line.steps ?? 1;
   return (
     <details className="row" open={open}>
       <summary>
         <span className="job-name">{line.label}</span>
-        <span className="job-price">{money(row.optimisedCost)}{row.savings > 0 && <small> was {money(row.currentCost)}</small>}</span>
+        <span className="job-price">{price(row.optimisedCost)}{row.savings > 0 && <small> was {price(row.currentCost)}</small>}</span>
         <span className="job-how">{shortAdvice(row)}</span>
         {row.currentCost > 0 && <Split was={row.currentCost} now={row.optimisedCost} most={most} />}
       </summary>
@@ -44,7 +47,7 @@ function Job({ row, most, open }: { row: LineResult; most: number; open: boolean
                       <a href={model.priceUrl} rel="noreferrer">{model.name}</a>
                       <small>{TIER_LABELS[o.tier]} tier, {tokenPrice(o.inputPrice)} in, {tokenPrice(o.outputPrice)} out</small>
                     </th>
-                    <td className="option-price">{money(o.monthlyCost)}</td>
+                    <td className="option-price">{price(o.monthlyCost)}</td>
                     <td>{o.tradeOff}</td>
                   </tr>
                 );
@@ -55,7 +58,10 @@ function Job({ row, most, open }: { row: LineResult; most: number; open: boolean
           <p>No model we price takes a prompt this long at the quality you asked for, so we left it alone.</p>
         )}
         <ul className="notes">
-          <li>Based on {count(line.requestsPerMonth)} requests a month, {count(line.inputTokens)} tokens in and {count(line.outputTokens)} out.</li>
+          <li>
+            Based on {count(line.requestsPerMonth)} {steps > 1 ? `tasks a month of ${steps} steps, each` : "requests a month, each"} reading {count(line.inputTokens)} tokens and writing {count(line.outputTokens)}.
+            {line.sizeGuessed && <> <Basis task={line.task} /></>}
+          </li>
           {row.notes.map((note) => <li key={note}>{note}</li>)}
         </ul>
       </div>
