@@ -32,6 +32,7 @@ One file: `npx vitest run tests/engine/optimise.test.ts`
 | `tests/month.test.ts` (3) | What the landing dial says on any day of the month, and that it ends on the figures in the example |
 | `tests/landing.test.ts` (5) | The two replies really cost 51 times apart, and in the price chart the black bar is the cheapest AI that passes and matches the bill |
 | `tests/sizes.test.ts` (9) | Agents pay for every step, checked against a sum done by hand; a guessed size gives a range that contains the answer; a known size gives none; every guess has a source or says it has none |
+| `tests/recap.test.ts` (5) | What the check page says it understood: what was said, what was guessed, and several jobs summed up |
 | `tests/catalogue.test.ts` (3) | Six or more providers, sources, dates, sane prices |
 | `tests/alerts.test.ts` (3) | Price alerts stay quiet unless a real saving appears |
 | `tests/docs.test.ts` (3) | PRICING_SOURCES.md, MODEL_TIERS.md and PROMPTS.md match the code |

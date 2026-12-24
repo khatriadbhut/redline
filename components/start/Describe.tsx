@@ -44,6 +44,8 @@ export function Describe({ full = false }: { full?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [example, setExample] = useState(0);
+  /** The example being typed out, in full, so sending early still sends all of it. */
+  const [typed, setTyped] = useState<string | null>(null);
   const setDescription = (text: string) => updateDraft((d) => ({ ...d, description: text }));
 
   // If someone leaves for the next screen while we're reading, their own numbers win.
@@ -58,7 +60,9 @@ export function Describe({ full = false }: { full?: boolean }) {
   async function submit(event: FormEvent) {
     event.preventDefault();
     clearInterval(typing.current);
-    const text = description.trim();
+    const text = (typed ?? description).trim();
+    if (typed) setDescription(typed);
+    setTyped(null);
     if (!text) return setProblem(FAILURE_MESSAGES.empty);
     setBusy(true);
     setProblem(null);
@@ -85,10 +89,13 @@ export function Describe({ full = false }: { full?: boolean }) {
     setProblem(null);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setDescription(text);
     let shown = 0;
+    setTyped(text);
     typing.current = setInterval(() => {
       shown += 2;
       setDescription(text.slice(0, shown));
-      if (shown >= text.length) clearInterval(typing.current);
+      if (shown < text.length) return;
+      clearInterval(typing.current);
+      setTyped(null);
     }, 28);
   }
   useEffect(() => () => clearInterval(typing.current), []);
@@ -107,6 +114,7 @@ export function Describe({ full = false }: { full?: boolean }) {
           placeholder="A support bot on GPT-4o, about 40,000 chats a month"
           onChange={(e) => {
             clearInterval(typing.current);
+            setTyped(null);
             setDescription(e.target.value);
           }}
           onKeyDown={(e) => {

@@ -150,6 +150,8 @@ a.quiet { text-decoration: underline; }
 [data-got] > .ask-fill { stroke-dasharray: 100.5 200; }
 .dial .ask-word { font-size: 25px; fill: var(--soft); }
 .dial [data-got] > .ask-word { fill: #fff; }
+[data-got="guessed"] > .ask-fill { stroke: var(--orange); }
+.dial [data-got="guessed"] > .ask-word { fill: var(--on-orange); }
 .asks { --point: inherit; }
 .asking h1 { max-width: 7em; }
 .asking > .known { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -165,9 +167,19 @@ a.quiet { text-decoration: underline; }
   .asking > .known { position: static; order: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; width: min(100%, 38rem); height: auto; margin: 0; clip-path: none; }
   .known div { padding-top: 0.6rem; border-top: 3px solid #dcdcd9; transition: border-color 0.3s; }
   .known [data-got] { border-color: var(--ink); }
+  .known [data-got="guessed"] { border-color: var(--orange); }
+  .checking .go { order: 5; }
+  .checking .job-lines { order: 4; }
   .known dt { font-size: 0.9375rem; color: var(--soft); }
   .known dd { min-height: 2.5em; margin: 0; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
 }
+
+/* ---- the check: the same dial, one sentence and one button ---- */
+.checking .hero-words > p { max-width: 27em; }
+.checking .key.extra { color: inherit; }
+.checking .go { justify-content: center; margin-top: 0.4rem; }
+.job-lines { list-style: none; margin: 0; padding: 0; font-size: clamp(1.0625rem, calc(var(--r) * 0.03), 1.35rem); font-weight: 500; line-height: 1.45; }
+.step.edit { min-height: 0; padding-top: clamp(1.5rem, 6vh, 3.5rem); padding-bottom: 0; scroll-margin-top: 0; }
 
 /* ---- the box ---- */
 .ask { display: grid; gap: 0.6rem; justify-items: center; }

@@ -16,7 +16,7 @@ When the page opens, the month runs from the 1st to the 30th and the wasted doll
 
 **Check my bill**
 
-It sits inside the box where people type. The question page asks **What do you use AI for?** inside a dial with three parts, "What it does", "Which AI" and "How often", which fill in as the person types. The steps after it: "Is this right?" (**Show my bill**), then the result (**Share this bill**).
+It sits inside the box where people type. The question page asks **What do you use AI for?** inside a dial with three parts, "What it does", "Which AI" and "How often", which fill in as the person types. The steps after it: "Is this right?", which shows the same dial with our guesses in orange (**Show my bill**, or **Change something**), then the result (**Share this bill**).
 
 ## Two things to try
 
