@@ -7,7 +7,7 @@ export const POSTER_SIZE = { width: 1200, height: 630 };
 
 const INK = "#111111";
 const ORANGE = "#ff4d12";
-const [CX, CY, R, BAND] = [600, 566, 470, 104];
+const [CX, CY, R, BAND] = [600, 566, 470, 92];
 
 const at = (radius: number, degrees: number) => {
   const a = (degrees * Math.PI) / 180;
@@ -29,9 +29,6 @@ export async function poster({ share, big, words }: { share: number; big: string
         <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", left: 0, top: 0 }}>
           <path d={arc(180)} fill="none" stroke={ORANGE} strokeWidth={BAND} />
           <path d={arc(degrees)} fill="none" stroke={INK} strokeWidth={BAND} />
-          {Array.from({ length: 29 }, (_, i) => i + 1).map((day) => (
-            <path key={day} d={`M${at(R + 1, day * 6)}L${at(R - BAND * (day % 5 ? 0.13 : 0.28), day * 6)}`} stroke="#ffffff" strokeWidth={2.5} />
-          ))}
           <path d={`M${at(R - BAND - 9, degrees)}L${at(R - BAND - 72, degrees - 1.8)}L${at(R - BAND - 88, degrees)}L${at(R - BAND - 72, degrees + 1.8)}Z`} fill={INK} />
         </svg>
         <div style={{ position: "absolute", left: 48, top: 36, display: "flex", fontSize: 46, letterSpacing: -2 }}>Overkill</div>

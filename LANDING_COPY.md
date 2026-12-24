@@ -6,22 +6,19 @@ Written for someone who has never compared AI models. The page says "AI", not "L
 
 **Headline** (8 words): Your AI bill should stop on the 3rd
 
-**Subheadline** (21 words): Is your AI stronger than the job needs? Tell us what you use it for, and see what it should cost.
+**Subheadline** (12 words): Is your AI stronger than the job needs? Tell us what it does.
 
-Around it, a dial of one month. The black part: **$288 is enough**. The orange part: **$3,287 of overkill**. Below it: "Example: three AI features for $3,575 a month."
+Around it, a dial of one month, from the 1st to the 30th. The black part: **$288 is enough**. The orange part: **$3,287 is overkill**. Below it: "Shown: a $3,575 monthly bill."
 
 ## Primary button
 
 **Check my bill**
 
-It sits inside the box where people type, with **Try an example** beside it. The steps after it: "Is this right?" (**Show my bill**), then the result (**Share this bill**).
+It sits inside the box where people type. The steps after it: "Is this right?" (**Show my bill**), then the result (**Share this bill**).
 
-## Two sections
+## One section
 
-- **Same work, a sixth of the price.** Two models side by side. The scores and the company match, and the price is drawn to scale.
-- **Small jobs don't need a genius.** "AI charges for every word it reads and writes, and strong AI charges the most." Four jobs, with a black bar for what each needs and orange for the extra.
-
-The page ends on "What should yours be?"
+**Same work, a sixth of the price.** "AI charges by the word, and strong AI charges more. Here are two that can answer the same 40,000 support chats." Two scores that match, and two prices drawn to scale.
 
 ## Social proof (MOCKED, not on the live site)
 
@@ -33,7 +30,7 @@ The page ends on "What should yours be?"
 > "It told us our setup was already fine. That's why I believed the other number."
 > Invented name, founding engineer, invented company
 
-The live page shows no testimonials, because made-up praise on a tool that asks to be trusted with numbers would be the wrong place to start. In that spot it has four real sums, and one of them saves nothing. Real quotes would replace this block after launch.
+The live page shows no testimonials, because made-up praise on a tool that asks to be trusted with numbers would be the wrong place to start. In that spot it has one real comparison, with the score and the price of both models. Real quotes would replace this block after launch.
 
 ## FAQ
 

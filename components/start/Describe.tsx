@@ -30,8 +30,8 @@ const toDraft = (lines: IntakeLine[]): Pick<Draft, "lines" | "guesses"> => ({
   guesses: Object.fromEntries(lines.map((l) => [l.line.id, l.inferred])),
 });
 
-/** One box. It is on the landing page, and on its own page for people who arrive from a shared bill. */
-export function Describe({ focus = false }: { focus?: boolean }) {
+/** One box. The landing page has only that. `full` is its own page, which also offers examples and the form. */
+export function Describe({ full = false }: { full?: boolean }) {
   const { description } = useDraft();
   const ready = useReady();
   const router = useRouter();
@@ -85,18 +85,20 @@ export function Describe({ focus = false }: { focus?: boolean }) {
           value={description}
           readOnly={busy}
           maxLength={MAX_DESCRIPTION_LENGTH}
-          autoFocus={focus}
-          rows={2}
+          autoFocus={full}
+          rows={1}
           placeholder="A support bot on GPT-4o, about 40,000 chats a month"
           onChange={(e) => setDescription(e.target.value)}
         />
-        <div className="ask-row">
-          <button type="button" className="quiet" disabled={!ready || busy} onClick={tryExample}>{example ? "Another example" : "Try an example"}</button>
-          <button className="button orange" disabled={!ready || busy}>{busy ? "Reading it" : "Check my bill"}</button>
-        </div>
+        <button className="button orange" disabled={!ready || busy}>{busy ? "Reading it" : "Check my bill"}</button>
       </div>
       <div aria-live="polite">{problem && <p className="problem">{problem}</p>}</div>
-      <button type="button" className="quiet ask-self" disabled={!ready} onClick={startEmpty}>Or fill in the numbers yourself</button>
+      {(full || problem) && (
+        <div className="ask-other">
+          <button type="button" className="quiet" disabled={!ready || busy} onClick={tryExample}>{example ? "Another example" : "Try an example"}</button>
+          <button type="button" className="quiet" disabled={!ready} onClick={startEmpty}>Fill in the numbers myself</button>
+        </div>
+      )}
     </form>
   );
 }

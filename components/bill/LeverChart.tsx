@@ -30,11 +30,12 @@ export function LeverChart({ result }: { result: BillResult }) {
   const cuts: Bar[] = LEVERS.map((lever, i) => {
     const amount = result.levers[lever];
     const left = whole - LEVERS.slice(0, i + 1).reduce((total, l) => total + result.levers[l], 0);
-    return { name: LEVER_NAMES[lever], amount: amount > 0 ? `\u2212${exact(amount)}` : exact(0), left: share(left), width: share(amount), kind: "cut" };
+    return { name: LEVER_NAMES[lever], amount: `\u2212${exact(amount)}`, left: share(left), width: share(amount), kind: "cut" };
   });
   const bars: Bar[] = [
+    // Changes that save nothing here are left out.
     { name: "You pay now", amount: exact(whole), left: 0, width: 100, kind: "now total" },
-    ...cuts,
+    ...cuts.filter((c) => c.width > 0),
     { name: "Enough", amount: exact(result.optimisedMonthly), left: 0, width: share(result.optimisedMonthly), kind: "total" },
   ];
 
@@ -48,7 +49,7 @@ export function LeverChart({ result }: { result: BillResult }) {
             {bars.map((b) => (
               <tr key={b.name} className={b.kind}>
                 <th scope="row">{b.name}</th>
-                <td className="plot" aria-hidden="true"><i style={{ left: `${b.left}%`, width: `${b.width}%`, "--needed": `${share(result.optimisedMonthly)}%` } as CSSProperties} data-zero={b.width <= 0 || undefined} /></td>
+                <td className="plot" aria-hidden="true"><i style={{ left: `${b.left}%`, width: `${b.width}%`, "--needed": `${share(result.optimisedMonthly)}%` } as CSSProperties} /></td>
                 <td className="amount">{b.amount}</td>
               </tr>
             ))}

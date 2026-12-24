@@ -68,7 +68,7 @@ export function Share({ result }: { result: BillResult }) {
         <button type="button" className="button" onClick={publish} disabled={busy}>{busy ? "Making the link" : "Share this bill"}</button>
         <Link className="quiet" href="/review">Change the numbers</Link>
       </div>
-      <p className="small">Sharing shows your job names, models, volumes and savings. Never your email or company.</p>
+      <p className="small">The link shows your jobs, models and costs. Never your email or company.</p>
       {error && <p className="problem" role="alert">{error}</p>}
     </div>
   );

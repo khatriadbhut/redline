@@ -4,7 +4,7 @@
 
 Overkill, by Meterline, shows whether your AI is stronger than the job needs. Say what you use it for, and it shows what the bill should be and which cheaper models would do the same work, with every sum and source. It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
 
-![The landing page: a dial of one month. The black part says $288 is enough, the orange part says $3,287 of overkill, and the headline is Your AI bill should stop on the 3rd](docs/landing.png)
+![The landing page: a dial of one month. The black part says $288 is enough, the orange part says $3,287 is overkill, and the headline is Your AI bill should stop on the 3rd](docs/landing.png)
 
 | Check what it understood | See what to change |
 |---|---|

@@ -23,7 +23,7 @@ export function BillView({ result, actions, ending }: BillViewProps) {
         <Verdict result={result} actions={actions} />
         <section className="result-jobs" aria-label="Your jobs">
           <BillJobs rows={result.lines} />
-          <p className="small"><b className="key">Black</b> is what the job needs. <b className="key extra">Orange</b> is extra. Tap a job to see why.</p>
+          <p className="small"><b className="key">Black</b> is needed. <b className="key extra">Orange</b> is extra. Tap a job to see why.</p>
         </section>
       </div>
       {result.monthlySavings >= 1 && <LeverChart result={result} />}

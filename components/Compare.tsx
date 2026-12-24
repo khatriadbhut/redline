@@ -4,8 +4,8 @@ import { getModel } from "@/lib/pricing/models";
 import { comparison } from "@/lib/words";
 
 /** Two models side by side. Everything is close except the price, and the price is drawn to scale. */
-export function Compare({ row, job }: { row: LineResult; job: string }) {
-  const rows = comparison(row);
+export function Compare({ row, job, brief = false }: { row: LineResult; job: string; brief?: boolean }) {
+  const rows = brief ? comparison(row).slice(0, 1) : comparison(row);
   if (!rows.length) return null;
   const height = (cost: number) => `${Math.max(0.6, (cost / row.currentCost) * 100)}%`;
   return (

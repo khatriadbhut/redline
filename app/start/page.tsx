@@ -9,8 +9,8 @@ export default function StartPage() {
     <Page>
       <div className="step">
         <h1>What do you use AI for?</h1>
-        <p className="lede">Plain words are fine. Say what it does, which AI it runs on, and roughly how often.</p>
-        <Describe focus />
+        <p className="lede">What it does, which AI it runs on, and how often.</p>
+        <Describe full />
       </div>
     </Page>
   );
