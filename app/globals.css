@@ -97,7 +97,6 @@ a.quiet { text-decoration: underline; }
   .row:nth-child(n + 3) .split i { animation-delay: 0.55s; }
   /* While the text is being read, the needle looks for the answer. */
   .hero:has(.busy) .opens { animation: search 1.5s ease-in-out infinite alternate; }
-  .reveal[data-seen="no"] .compare-price i:not(.extra) { height: 100% !important; background: var(--orange); }
   .reveal[data-seen="yes"] .compare-price i:not(.extra) { animation: settle 1.3s var(--swing) backwards; }
 }
 @keyframes month {
@@ -186,6 +185,60 @@ a.quiet { text-decoration: underline; }
 .job-how { grid-column: 1; grid-row: 2; color: var(--soft); }
 .job-price { grid-column: 2; grid-row: 1 / 3; align-self: start; }
 .row .split { grid-column: 1 / -1; margin-top: 0.75rem; }
+
+/* ---- landing: guess the expensive one ---- */
+.quiz { display: grid; justify-items: center; gap: clamp(1.5rem, 4vh, 2.5rem); margin-top: clamp(2rem, 8vh, 5rem); padding: clamp(4rem, 13vh, 8rem) var(--edge); background: var(--wash); text-align: center; }
+.quiz h2, .prices h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); line-height: 1; }
+.quiz .reveal { display: grid; gap: 1.25rem; width: min(100%, 70rem); text-align: left; }
+.quiz-message { justify-self: center; max-width: 36em; padding: 0.9rem 1.3rem; border-radius: 1.4rem; background: #e4e4e1; }
+.quiz-replies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.reply { display: grid; align-content: space-between; gap: 1.75rem; padding: clamp(1.25rem, 2.4vw, 2rem); border-radius: 1.75rem; background: var(--paper); font-size: 1.125rem; transition: background 0.5s ease, color 0.35s ease; }
+.reply .button { justify-self: start; }
+.reply.enough { background: var(--ink); color: #fff; }
+.reply.dear { background: var(--orange); color: var(--on-orange); }
+.reply-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; font-weight: 600; }
+.reply-price b { font-size: clamp(2.75rem, 6vw, 4.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.055em; }
+
+/* ---- landing: every model as a bar ---- */
+.prices { display: grid; gap: clamp(1.5rem, 4vh, 2.5rem); padding: clamp(4rem, 13vh, 8rem) var(--edge); }
+.prices-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+.prices h2 { max-width: 9.5em; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 1.6rem; background: var(--wash); }
+.tabs button { min-height: 2.75rem; padding: 0 1.05rem; border: 0; border-radius: 1.4rem; background: none; font-weight: 500; transition: background 0.2s; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.prices-bars { position: relative; height: clamp(15rem, 46svh, 28rem); border-bottom: 2px solid var(--ink); }
+.bar { position: absolute; inset-block: 0; left: 0; width: calc(100% / var(--count)); transform: translateX(calc(var(--place) * 100%)); transition: transform 0.8s var(--swing); }
+.bar i { position: absolute; inset: auto 12% 0; height: var(--height); background: #b9b9b5; transition: height 0.8s var(--swing), background 0.4s; }
+.bar.fails i { background: #e6e6e3; }
+.bar.now i { background: var(--orange); }
+.bar.pick i { background: var(--ink); }
+.bar.looking i { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bar b { position: absolute; left: 12%; bottom: calc(var(--height) + 0.5rem); font-size: 1.0625rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; white-space: nowrap; transition: bottom 0.8s var(--swing); }
+.bar.late b { left: auto; right: 12%; text-align: right; }
+.bar small { display: block; font-size: 0.9375rem; font-weight: 400; letter-spacing: -0.01em; color: var(--soft); }
+.prices-says { min-height: 3.6em; max-width: 44em; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.4; letter-spacing: -0.02em; }
+@media (max-width: 48rem) {
+  .quiz-replies { grid-template-columns: minmax(0, 1fr); }
+  .bar i { inset-inline: 7%; }
+  .tabs { width: 100%; }
+  .tabs button { flex: 1 1 45%; padding: 0 0.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-seen="yes"] .word { animation: appear 0.12s calc(0.35s + var(--i) * 0.035s) backwards; }
+  .quiz[data-done] .word { animation: none !important; }
+  .reply-price b { animation: rise 0.5s var(--swing) 0.1s backwards; }
+  /* First all of them, then the test, then the answer. */
+  .reveal[data-seen="yes"] .bar b { animation: appear 0.4s 1.5s backwards; }
+  .reveal[data-seen="yes"] .bar i { animation: grow 0.9s calc(var(--place) * 0.02s) var(--swing) backwards, sort-out 2.6s backwards; transition-delay: calc(var(--place) * 0.012s); }
+  .prices-bars[data-touched] .bar i { animation: none !important; }
+  .prices-bars[data-touched] .bar b { animation: appear 0.35s 0.3s backwards !important; }
+}
+@keyframes grow { from { height: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.35em); } }
+@keyframes sort-out { from, 55% { background: #b9b9b5; } }
+
+.finale { display: grid; justify-items: center; gap: 2rem; padding: clamp(5rem, 18vh, 11rem) var(--edge); background: var(--orange); color: var(--on-orange); text-align: center; }
+.finale h2 { font-size: clamp(2.75rem, 7vw, 6rem); }
 
 .faq details { border-bottom: 1px solid var(--rule); }
 .faq details:first-child { border-top: 1px solid var(--rule); }

@@ -1,18 +1,19 @@
+import Link from "next/link";
 import { Footer, Page } from "@/components/Chrome";
-import { Compare } from "@/components/Compare";
+import { Field } from "@/components/landing/Field";
+import { Quiz } from "@/components/landing/Quiz";
 import { MonthDial } from "@/components/MonthDial";
-import { Reveal } from "@/components/Reveal";
 import { Describe } from "@/components/start/Describe";
 import { optimiseBill } from "@/lib/engine/optimise";
 import { FAQ } from "@/lib/faq";
-import { count, dollars } from "@/lib/format";
-import { SAMPLE_LINES } from "@/lib/sample";
-import { cheaperBy } from "@/lib/words";
+import { fieldFor } from "@/lib/field";
+import { dollars } from "@/lib/format";
+import { DEMO_JOBS, SAMPLE_LINES } from "@/lib/sample";
+import { replies } from "@/lib/replies";
 
 export default function Home() {
   const sample = optimiseBill(SAMPLE_LINES);
   const was = dollars(sample.currentMonthly);
-  const [bot] = sample.lines;
 
   return (
     <Page>
@@ -28,13 +29,8 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="band">
-        <h2>Same work,<br />{cheaperBy(bot.currentCost, bot.optimisedCost)}</h2>
-        <div>
-          <p className="lede">AI charges by the word, and strong AI charges more. Here are two that can answer the same {count(bot.line.requestsPerMonth)} support chats.</p>
-          <Reveal><Compare row={bot} job="Support bot" brief /></Reveal>
-        </div>
-      </section>
+      <Quiz replies={replies()} />
+      <Field jobs={DEMO_JOBS.map(fieldFor)} />
 
       <section className="band" aria-labelledby="faq-title">
         <h2 id="faq-title">Questions</h2>
@@ -48,6 +44,10 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="finale">
+        <h2>What should yours be?</h2>
+        <Link className="button" href="/start">Check my bill</Link>
+      </section>
       <Footer />
     </Page>
   );

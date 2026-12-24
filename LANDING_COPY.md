@@ -18,9 +18,13 @@ When the page opens, the month runs from the 1st to the 30th and the wasted doll
 
 It sits inside the box where people type. The steps after it: "Is this right?" (**Show my bill**), then the result (**Share this bill**).
 
-## One section
+## Two things to try
 
-**Same work, a sixth of the price.** "AI charges by the word, and strong AI charges more. Here are two that can answer the same 40,000 support chats." Two scores that match, and two prices drawn to scale.
+**One of these costs 51 times more.** Two real AI replies to the same customer, word for word. Tap **This one** on the reply you think is dearer. The heading answers ("Right. It costs 51 times more" or "It's the other one, by 51 times"), and the cards show the names and prices: $3.34 and $171 for 40,000 replies a month.
+
+**We price 23 AIs for your job.** One bar for each, with four jobs to switch between. Orange is "Now", black is "Enough", and the pale ones aren't good enough. One of the four jobs is already on the right AI, and the page says so.
+
+The page ends on **What should yours be?** and the same button.
 
 ## Social proof (MOCKED, not on the live site)
 
@@ -32,7 +36,7 @@ It sits inside the box where people type. The steps after it: "Is this right?" (
 > "It told us our setup was already fine. That's why I believed the other number."
 > Invented name, founding engineer, invented company
 
-The live page shows no testimonials, because made-up praise on a tool that asks to be trusted with numbers would be the wrong place to start. In that spot it has one real comparison, with the score and the price of both models. Real quotes would replace this block after launch.
+The live page shows no testimonials, because made-up praise on a tool that asks to be trusted with numbers would be the wrong place to start. In that spot it has two real replies and real prices for four jobs. Real quotes would replace this block after launch.
 
 ## FAQ
 
