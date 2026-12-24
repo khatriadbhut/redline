@@ -47,8 +47,10 @@ export default function Home() {
       <section className="finale">
         <h2>What should yours be?</h2>
         <Link className="button" href="/start">Check my bill</Link>
+        <Footer />
+        {/* The name, too big for the page. Its last letter grows as you scroll, further than it needs to. */}
+        <p className="giant" aria-hidden="true">Overkil<span>l</span></p>
       </section>
-      <Footer />
     </Page>
   );
 }

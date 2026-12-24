@@ -237,8 +237,19 @@ a.quiet { text-decoration: underline; }
 @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } }
 @keyframes sort-out { from, 55% { background: #b9b9b5; } }
 
-.finale { display: grid; justify-items: center; gap: 2rem; padding: clamp(5rem, 18vh, 11rem) var(--edge); background: var(--orange); color: var(--on-orange); text-align: center; }
-.finale h2 { font-size: clamp(2.75rem, 7vw, 6rem); }
+/* ---- landing: the ending ---- */
+.finale { container-type: inline-size; display: grid; justify-items: center; gap: 2rem; padding-top: clamp(5rem, 16vh, 9rem); background: var(--orange); color: var(--on-orange); text-align: center; overflow: clip; }
+.finale h2 { padding: 0 var(--edge); font-size: clamp(2.5rem, 5vw, 4.25rem); }
+.finale .foot { order: 3; width: 100%; padding-block: 1.25rem; border-top: 1px solid rgb(31 9 0 / 0.25); color: inherit; text-align: left; }
+.giant { order: 2; margin-top: clamp(4.5rem, 17cqi, 18rem); font-size: 31.4cqi; font-weight: 700; line-height: 0.74; letter-spacing: -0.05em; white-space: nowrap; user-select: none; }
+.giant span { display: inline-block; transform-origin: 50% 97.2%; transform: scaleY(1.75); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .finale { view-timeline: --ending block; }
+    .giant span { animation: stretch linear both; animation-timeline: --ending; animation-range: entry 55% exit 0%; }
+  }
+}
+@keyframes stretch { from { transform: scaleY(1); } }
 
 .faq details { border-bottom: 1px solid var(--rule); }
 .faq details:first-child { border-top: 1px solid var(--rule); }

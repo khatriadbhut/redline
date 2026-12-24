@@ -24,7 +24,7 @@ It sits inside the box where people type. The steps after it: "Is this right?" (
 
 **We price 23 AIs for your job.** One bar for each, with four jobs to switch between. Orange is "Now", black is "Enough", and the pale ones aren't good enough. One of the four jobs is already on the right AI, and the page says so.
 
-The page ends on **What should yours be?** and the same button.
+The page ends on **What should yours be?** and the same button. Under it, the name **Overkill** fills the width of the page, and its last letter grows as you scroll, further than it needs to.
 
 ## Social proof (MOCKED, not on the live site)
 
