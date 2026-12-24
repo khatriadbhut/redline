@@ -23,7 +23,7 @@ One file: `npx vitest run tests/engine/optimise.test.ts`
 | `tests/intake/schema.test.ts` (25) | **Checking LLM output**: good replies; made-up quotes; vague quotes for counts and models; a model or kind of work the text names but the reply forgot to quote; no limits Gemini refuses; not JSON; cut-off JSON; wrong shape; unknown model; zero requests; share over 100%; number as text; unknown task; one bad line among good ones; no workload; tag escape |
 | `tests/intake/llm.test.ts` (4) | Cost of a call including thinking tokens; timeout; refusal; the most one call can reserve |
 | `tests/intake/scorer.test.ts` (3) | The eval scorer fails wrong answers |
-| `tests/intake/simple.test.ts` (34) | The reader with no AI: model names in any order, lakh and million, headcounts, two jobs in one text, guesses marked, version numbers never taken for counts, any text at all leads to something to check, and what the dial shows while someone types |
+| `tests/intake/simple.test.ts` (35) | The reader with no AI: model names in any order, lakh and million, headcounts, two jobs in one text, guesses marked, version numbers never taken for counts, any text at all leads to something to check, and what the dial shows while someone types |
 | `tests/tiers.test.ts` (4) | Models that make things up are never suggested for chat or agents, and the line sits in a real gap |
 | `tests/draft.test.ts` (12) | Form state survives a reload; damaged saves are ignored; edits clear guesses; task changes refresh guessed tokens; missing requests are pointed out; line ids stay unique |
 | `tests/number.test.ts` (12) | Reads 40,000, 1,00,000, 40k and 1.2M; refuses the rest |

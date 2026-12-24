@@ -99,6 +99,8 @@ function findCount(text: string): Count {
   const alone = [...text.matchAll(/(?<![\w.-])(\d[\d,]*(?:\.\d+)?\s?[km]?)(?![\w.%])/gi)].map((m) => readNumber(m[1]));
   const period = /\b(every ?day|daily|nightly|every night|weekly|every week|monthly|every month)\b/i.exec(text)?.[1].toLowerCase();
   if (alone.length !== 1 || !alone[0] || !period || EACH.test(text)) return NONE;
+  // "A nightly job that tags 200k tickets" doesn't say if that is each night or in all. The AI reads it as the month's total, so this does too.
+  if (/\b(nightly|weekly|daily)\s+(?:\w+\s+)?(job|batch|run|task|script)\b/i.test(text)) return { monthly: Math.round(alone[0]), sure: false };
   return { monthly: Math.round(alone[0] * (/week/.test(period) ? 52 / 12 : /month/.test(period) ? 1 : 30)), sure: false };
 }
 

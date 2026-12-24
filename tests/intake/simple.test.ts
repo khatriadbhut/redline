@@ -55,6 +55,12 @@ describe("the reader with no AI in it", () => {
     expect(brief?.lines.map((l) => [l.modelId, l.task, l.requestsPerMonth])).toEqual([["gpt-4o", "chat", 40_000], ["gpt-4o", "classification", 200_000]]);
   });
 
+  it("reads a nightly job's volume as the month's total, as the AI does, and marks it as a guess", () => {
+    const { lines, guesses } = readSimply("We run a support bot on Claude Opus 5.6, about 40k chats a month, and a nightly job that tags 200k tickets.")!;
+    expect(lines.map((l) => l.requestsPerMonth)).toEqual([40_000, 200_000]);
+    expect(guesses["line-2"]).toContain("requestsPerMonth");
+  });
+
   it("uses token counts when they are given", () => expect(read("GPT-4o, 1000 tokens in, 200 out, 5000 chats a month")).toMatchObject({ inputTokens: 1_000, outputTokens: 200 }));
 
   it("gives up on text with no job in it", () => expect(readSimply("hello there")).toBeNull());
