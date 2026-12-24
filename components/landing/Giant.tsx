@@ -4,7 +4,7 @@ import { type CSSProperties, useEffect, useRef } from "react";
 
 /**
  * The name, standing on the bottom edge of the page. Its letters rise into place when they come into view, and the last
- * one goes further than it needs to. It plays again after it has been out of sight. Without scripts the name is just there.
+ * one keeps going past the others in the same move. It plays again after it has been out of sight. Without scripts the name is just there.
  */
 export function Giant() {
   const ref = useRef<HTMLParagraphElement>(null);
