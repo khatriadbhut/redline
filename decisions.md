@@ -99,3 +99,6 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 93 | 2026-12-24 | The dial can be moved by mouse, finger or arrow keys | Claude | Trying a day teaches the idea faster than a sentence |
 | 94 | 2026-12-24 | Below the dial, two things to do instead of things to read: guess which reply costs 51 times more, and watch 23 AIs priced for one job | Adbhut wanted the rest of the page to be alive, Claude proposed the two | A visitor convinces themselves. Both use real replies and the same engine as the bill |
 | 95 | 2026-12-24 | The page ends on the name, as wide as the screen, with a last letter that keeps growing | Adbhut asked for big branding at the end, Claude added the letter | The joke is the product: more than the job needs |
+| 96 | 2026-12-24 | If the AI reader can't be reached, simple rules read the text instead | Adbhut hit the dead end, Claude proposed the fix | People should always get an answer. Whatever the rules don't find is marked as a guess or left empty |
+| 97 | 2026-12-24 | Enter sends the box | Claude | Adbhut pressed it and got an empty line |
+| 98 | 2026-12-24 | The name at the end is smaller and stands alone in the orange, and the scrollbar is hidden | Adbhut | It read as the answer to "What should yours be?" |

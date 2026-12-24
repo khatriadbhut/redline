@@ -4,12 +4,16 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { type Draft, EMPTY_DRAFT } from "@/lib/draft";
 import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/limits";
-import { FAILURE_MESSAGES } from "@/lib/intake/messages";
+import { FAILURE_MESSAGES, type IntakeFailure } from "@/lib/intake/messages";
 import type { IntakeLine } from "@/lib/intake/schema";
+import { readSimply } from "@/lib/intake/simple";
 import { EXAMPLES } from "@/lib/sample";
 import { updateDraft, useDraft, useReady } from "../useDraft";
 
-type Reply = { ok: true; lines: IntakeLine[] } | { ok: false; message: string };
+type Reply = { ok: true; lines: IntakeLine[] } | { ok: false; reason?: IntakeFailure; message: string };
+
+/** The AI is out of reach, but the text is fine. These are worth a second try with the simple reader. */
+const UNREACHABLE = new Set<IntakeFailure | undefined>(["off", "budget", "rate-limited", "timeout", "failed"]);
 
 async function readIt(description: string): Promise<Reply> {
   try {
@@ -21,7 +25,7 @@ async function readIt(description: string): Promise<Reply> {
     });
     return (await response.json()) as Reply;
   } catch {
-    return { ok: false, message: FAILURE_MESSAGES.failed };
+    return { ok: false, reason: "failed", message: FAILURE_MESSAGES.failed };
   }
 }
 
@@ -58,6 +62,11 @@ export function Describe({ full = false }: { full?: boolean }) {
     const reply = await readIt(text);
     if (!here.current) return;
     if (!reply.ok) {
+      const simple = UNREACHABLE.has(reply.reason) ? readSimply(text) : null;
+      if (simple) {
+        updateDraft((d) => ({ ...d, ...simple }));
+        return router.push("/review");
+      }
       setBusy(false);
       return setProblem(reply.message);
     }
@@ -89,6 +98,12 @@ export function Describe({ full = false }: { full?: boolean }) {
           rows={1}
           placeholder="A support bot on GPT-4o, about 40,000 chats a month"
           onChange={(e) => setDescription(e.target.value)}
+          onKeyDown={(e) => {
+            // Enter sends, as in any chat box. Shift and Enter makes a new line, and a word still being composed is left alone.
+            if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+            e.preventDefault();
+            e.currentTarget.form?.requestSubmit();
+          }}
         />
         <button className="button orange" disabled={!ready || busy}>{busy ? "Reading it" : "Check my bill"}</button>
       </div>

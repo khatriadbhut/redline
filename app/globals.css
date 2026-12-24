@@ -20,7 +20,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.5 var(--font-text), "Helvetica Neue", sans-serif; letter-spacing: -0.012em; font-variant-numeric: tabular-nums; overflow-x: clip; }
 h1, h2, h3, p, ul, dl, dd, figure, table, caption { margin: 0; padding: 0; }
 h1, h2 { font-weight: 600; letter-spacing: -0.045em; line-height: 1; text-wrap: balance; }
@@ -238,10 +239,12 @@ a.quiet { text-decoration: underline; }
 @keyframes sort-out { from, 55% { background: #b9b9b5; } }
 
 /* ---- landing: the ending ---- */
-.finale { container-type: inline-size; display: grid; justify-items: center; gap: 2rem; padding-top: clamp(5rem, 16vh, 9rem); background: var(--orange); color: var(--on-orange); text-align: center; overflow: clip; }
-.finale h2 { padding: 0 var(--edge); font-size: clamp(2.5rem, 5vw, 4.25rem); }
-.finale .foot { order: 3; width: 100%; padding-block: 1.25rem; border-top: 1px solid rgb(31 9 0 / 0.25); color: inherit; text-align: left; }
-.giant { order: 2; margin-top: clamp(4.5rem, 17cqi, 18rem); font-size: 31.4cqi; font-weight: 700; line-height: 0.74; letter-spacing: -0.05em; white-space: nowrap; user-select: none; }
+.ask-again { display: grid; justify-items: center; gap: 1.75rem; padding: clamp(3rem, 10vh, 6rem) var(--edge) clamp(6rem, 20vh, 12rem); text-align: center; }
+.ask-again h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); }
+/* Its own place: only the name and the small print. */
+.finale { container-type: inline-size; display: grid; justify-items: center; background: var(--orange); color: var(--on-orange); overflow: clip; }
+.finale .foot { order: 2; width: 100%; padding-block: 1.25rem; color: inherit; }
+.giant { order: 1; padding-block: 27cqi 7cqi; font-size: 23cqi; font-weight: 700; line-height: 0.74; letter-spacing: -0.05em; white-space: nowrap; user-select: none; }
 .giant span { display: inline-block; transform-origin: 50% 97.2%; transform: scaleY(1.75); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
