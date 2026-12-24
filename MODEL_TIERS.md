@@ -16,25 +16,22 @@ Measured by [AA-Briefcase v1.1 (Elo)](https://artificialanalysis.ai/evaluations/
 |---|---|---|---|---|---|
 | Frontier | Claude Opus 5.6 (Anthropic) | 1,646 | 58.9 | medium | [scores](https://artificialanalysis.ai/models/claude-opus-5-6) |
 | Frontier | Claude Fable 5.2 (Anthropic) | 1,615 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/claude-fable-5-2) |
-| Frontier | Gemini Carbon (Google) | 1,602 | 53.4 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
+| Frontier | Gemini Carbon (Google) | 1,602 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
 | Frontier | Gemini Neon (Google) | 1,514 | 50.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-neon) |
 | Frontier | Claude Sonnet 5.6 (Anthropic) | 1,496 | 49.1 | medium | [scores](https://artificialanalysis.ai/models/claude-sonnet-5-6) |
 | Frontier | GPT-6.2 Sol (OpenAI) | 1,491 | 47.9 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-2-sol) |
 | Frontier | GPT-6.3 Astra (OpenAI) | 1,486 | 53.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-3-astra) |
 | Strong | Kimi K3.1 Pro (Together AI) | 1,663 | 43.1 | max | [scores](https://artificialanalysis.ai/models/kimi-k3-1-pro) |
-| Strong | DeepSeek V4.1 Flash (DeepSeek) | 1,621 | 35.6 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
+| Strong | DeepSeek V4.1 Flash (DeepSeek) | 1,621 | 37.4 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
 | Strong | Gemini Helium (Google) | 1,518 | 39.9 | medium | [scores](https://artificialanalysis.ai/models/gemini-helium) |
-| Strong | MiniMax M3.1 Flash (Together AI) | 1,471 | not published | default | [scores](https://artificialanalysis.ai/models/minimax-m3-1-flash) |
 | Strong | GLM-5.3 Flash (Together AI) | 1,444 | 25.9 | max | [scores](https://artificialanalysis.ai/models/glm-5-3-flash) |
 | Strong | Claude Haiku 5.5 (Anthropic) | 1,361 | 22.1 | medium | [scores](https://artificialanalysis.ai/models/claude-haiku-5-5) |
 | Strong | Muse Spark Open (Meta) (Together AI) | 1,283 | not published | xhigh | [scores](https://artificialanalysis.ai/models/muse-spark-open) |
 | Basic | GPT-6.1 Terra (OpenAI) | 1,193 | 33.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-1-terra) |
 | Basic | Mistral Large 4 (Mistral) | 1,186 | not published | medium | [scores](https://artificialanalysis.ai/models/mistral-large-4) |
-| Basic | DeepSeek V4 Pro (DeepSeek) | 1,147 | not published | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-pro) |
-| Basic | GPT-6 Luna (OpenAI) | 1,096 | 16.3 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-luna) |
 | Basic | Gemini 3.5 Flash-Lite (Google) | 659 | not published | default | [scores](https://artificialanalysis.ai/models/gemini-3-5-flash-lite) |
 
-Not suggested for this task: Mistral Small 4, Ministral 3 8B, gpt-oss-120b, gpt-oss-20b.
+Not suggested for this task: GPT-6 Luna, Mistral Small 4, Ministral 3 8B, DeepSeek V4 Pro, MiniMax M3.1 Flash, gpt-oss-120b, gpt-oss-20b.
 
 ## Classification or extraction
 
@@ -46,12 +43,12 @@ Measured by [AutomationBench-AA v1.5](https://artificialanalysis.ai/evaluations/
 |---|---|---|---|---|---|
 | Frontier | Claude Opus 5.6 (Anthropic) | 0.821 | 58.9 | medium | [scores](https://artificialanalysis.ai/models/claude-opus-5-6) |
 | Frontier | Gemini Neon (Google) | 0.784 | 50.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-neon) |
-| Frontier | Gemini Carbon (Google) | 0.767 | 53.4 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
+| Frontier | Gemini Carbon (Google) | 0.767 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
 | Frontier | Claude Sonnet 5.6 (Anthropic) | 0.741 | 49.1 | medium | [scores](https://artificialanalysis.ai/models/claude-sonnet-5-6) |
 | Frontier | GPT-6.3 Astra (OpenAI) | 0.713 | 53.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-3-astra) |
 | Frontier | GPT-6.2 Sol (OpenAI) | 0.647 | 47.9 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-2-sol) |
 | Frontier | Claude Fable 5.2 (Anthropic) | 0.634 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/claude-fable-5-2) |
-| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.744 | 35.6 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
+| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.744 | 37.4 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
 | Strong | Kimi K3.1 Pro (Together AI) | 0.732 | 43.1 | max | [scores](https://artificialanalysis.ai/models/kimi-k3-1-pro) |
 | Strong | Gemini Helium (Google) | 0.698 | 39.9 | medium | [scores](https://artificialanalysis.ai/models/gemini-helium) |
 | Strong | MiniMax M3.1 Flash (Together AI) | 0.673 | not published | default | [scores](https://artificialanalysis.ai/models/minimax-m3-1-flash) |
@@ -78,13 +75,13 @@ Measured by [AA-Briefcase v1.1 (Elo)](https://artificialanalysis.ai/evaluations/
 |---|---|---|---|---|---|
 | Frontier | Claude Opus 5.6 (Anthropic) | 1,646 | 58.9 | medium | [scores](https://artificialanalysis.ai/models/claude-opus-5-6) |
 | Frontier | Claude Fable 5.2 (Anthropic) | 1,615 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/claude-fable-5-2) |
-| Frontier | Gemini Carbon (Google) | 1,602 | 53.4 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
+| Frontier | Gemini Carbon (Google) | 1,602 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
 | Frontier | Gemini Neon (Google) | 1,514 | 50.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-neon) |
 | Frontier | Claude Sonnet 5.6 (Anthropic) | 1,496 | 49.1 | medium | [scores](https://artificialanalysis.ai/models/claude-sonnet-5-6) |
 | Frontier | GPT-6.2 Sol (OpenAI) | 1,491 | 47.9 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-2-sol) |
 | Frontier | GPT-6.3 Astra (OpenAI) | 1,486 | 53.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-3-astra) |
 | Strong | Kimi K3.1 Pro (Together AI) | 1,663 | 43.1 | max | [scores](https://artificialanalysis.ai/models/kimi-k3-1-pro) |
-| Strong | DeepSeek V4.1 Flash (DeepSeek) | 1,621 | 35.6 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
+| Strong | DeepSeek V4.1 Flash (DeepSeek) | 1,621 | 37.4 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
 | Strong | Gemini Helium (Google) | 1,518 | 39.9 | medium | [scores](https://artificialanalysis.ai/models/gemini-helium) |
 | Strong | MiniMax M3.1 Flash (Together AI) | 1,471 | not published | default | [scores](https://artificialanalysis.ai/models/minimax-m3-1-flash) |
 | Strong | GLM-5.3 Flash (Together AI) | 1,444 | 25.9 | max | [scores](https://artificialanalysis.ai/models/glm-5-3-flash) |
@@ -111,10 +108,10 @@ Measured by [FrontierCode-AA 2.0](https://artificialanalysis.ai/evaluations/fron
 | Frontier | GPT-6.3 Astra (OpenAI) | 0.448 | 53.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-3-astra) |
 | Frontier | GPT-6.2 Sol (OpenAI) | 0.414 | 47.9 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-2-sol) |
 | Frontier | Claude Fable 5.2 (Anthropic) | 0.413 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/claude-fable-5-2) |
-| Frontier | Gemini Carbon (Google) | 0.395 | 53.4 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
+| Frontier | Gemini Carbon (Google) | 0.395 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
 | Frontier | Gemini Neon (Google) | 0.369 | 50.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-neon) |
 | Strong | GPT-6.1 Terra (OpenAI) | 0.345 | 33.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-1-terra) |
-| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.269 | 35.6 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
+| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.269 | 37.4 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
 | Strong | Kimi K3.1 Pro (Together AI) | 0.255 | 43.1 | max | [scores](https://artificialanalysis.ai/models/kimi-k3-1-pro) |
 | Strong | Gemini Helium (Google) | 0.238 | 39.9 | medium | [scores](https://artificialanalysis.ai/models/gemini-helium) |
 | Basic | MiniMax M3.1 Flash (Together AI) | 0.208 | not published | default | [scores](https://artificialanalysis.ai/models/minimax-m3-1-flash) |
@@ -134,7 +131,7 @@ Measured by [AA-Omniscience v1.1, non-hallucination rate](https://artificialanal
 
 | Tier | Model | Score | Intelligence Index | Effort | Source |
 |---|---|---|---|---|---|
-| Frontier | Gemini Carbon (Google) | 0.958 | 53.4 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
+| Frontier | Gemini Carbon (Google) | 0.958 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
 | Frontier | Gemini Neon (Google) | 0.838 | 50.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-neon) |
 | Frontier | Claude Opus 5.6 (Anthropic) | 0.648 | 58.9 | medium | [scores](https://artificialanalysis.ai/models/claude-opus-5-6) |
 | Frontier | Claude Sonnet 5.6 (Anthropic) | 0.573 | 49.1 | medium | [scores](https://artificialanalysis.ai/models/claude-sonnet-5-6) |
@@ -149,7 +146,7 @@ Measured by [AA-Omniscience v1.1, non-hallucination rate](https://artificialanal
 | Strong | GLM-5.3 Flash (Together AI) | 0.617 | 25.9 | max | [scores](https://artificialanalysis.ai/models/glm-5-3-flash) |
 | Strong | GPT-6.1 Terra (OpenAI) | 0.604 | 33.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-1-terra) |
 | Strong | Claude Haiku 5.5 (Anthropic) | 0.596 | 22.1 | medium | [scores](https://artificialanalysis.ai/models/claude-haiku-5-5) |
-| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.403 | 35.6 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
+| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.403 | 37.4 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
 | Basic | Mistral Small 4 (Mistral) | 0.334 | not published | reasoning on | [scores](https://artificialanalysis.ai/models/mistral-small-4) |
 
 Not suggested for this task: GPT-6 Luna, Ministral 3 8B, DeepSeek V4 Pro, MiniMax M3.1 Flash, gpt-oss-120b, gpt-oss-20b.
@@ -164,29 +161,29 @@ Measured by [AutomationBench-AA v1.5](https://artificialanalysis.ai/evaluations/
 |---|---|---|---|---|---|
 | Frontier | Claude Opus 5.6 (Anthropic) | 0.821 | 58.9 | medium | [scores](https://artificialanalysis.ai/models/claude-opus-5-6) |
 | Frontier | Gemini Neon (Google) | 0.784 | 50.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-neon) |
-| Frontier | Gemini Carbon (Google) | 0.767 | 53.4 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
+| Frontier | Gemini Carbon (Google) | 0.767 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/gemini-4-carbon) |
 | Frontier | Claude Sonnet 5.6 (Anthropic) | 0.741 | 49.1 | medium | [scores](https://artificialanalysis.ai/models/claude-sonnet-5-6) |
 | Frontier | GPT-6.3 Astra (OpenAI) | 0.713 | 53.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-3-astra) |
 | Frontier | GPT-6.2 Sol (OpenAI) | 0.647 | 47.9 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-2-sol) |
 | Frontier | Claude Fable 5.2 (Anthropic) | 0.634 | 53.5 | medium | [scores](https://artificialanalysis.ai/models/claude-fable-5-2) |
-| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.744 | 35.6 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
+| Strong | DeepSeek V4.1 Flash (DeepSeek) | 0.744 | 37.4 | high | [scores](https://artificialanalysis.ai/models/deepseek-v4-1-flash) |
 | Strong | Kimi K3.1 Pro (Together AI) | 0.732 | 43.1 | max | [scores](https://artificialanalysis.ai/models/kimi-k3-1-pro) |
 | Strong | Gemini Helium (Google) | 0.698 | 39.9 | medium | [scores](https://artificialanalysis.ai/models/gemini-helium) |
-| Strong | MiniMax M3.1 Flash (Together AI) | 0.673 | not published | default | [scores](https://artificialanalysis.ai/models/minimax-m3-1-flash) |
 | Strong | GPT-6.1 Terra (OpenAI) | 0.568 | 33.7 | medium | [scores](https://artificialanalysis.ai/models/gpt-6-1-terra) |
 | Basic | GLM-5.3 Flash (Together AI) | 0.540 | 25.9 | max | [scores](https://artificialanalysis.ai/models/glm-5-3-flash) |
 | Basic | Mistral Large 4 (Mistral) | 0.435 | not published | medium | [scores](https://artificialanalysis.ai/models/mistral-large-4) |
 | Basic | Muse Spark Open (Meta) (Together AI) | 0.413 | not published | xhigh | [scores](https://artificialanalysis.ai/models/muse-spark-open) |
 
-Not suggested for this task: GPT-6 Luna, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Mistral Small 4, Ministral 3 8B, DeepSeek V4 Pro, gpt-oss-120b, gpt-oss-20b.
+Not suggested for this task: GPT-6 Luna, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, Mistral Small 4, Ministral 3 8B, DeepSeek V4 Pro, MiniMax M3.1 Flash, gpt-oss-120b, gpt-oss-20b.
 
 ## Where I used judgement
 
 - **Which test stands for which task.** No public test measures "support chat" or "ticket tagging". I picked the closest one and said why above.
 - **The cut-offs.** They sit in gaps between groups of scores, not at a natural law. Moving one changes a tier, and they are all in one table in `lib/tiers.ts`.
-- **Frontier needs a second score.** DeepSeek V4.1 Flash beats GPT-6.3 Astra on AA-Briefcase but scores 35.6 on the Intelligence Index. Calling it frontier on one test would be wrong, so frontier also needs an index of 47, a level that starts at GPT-6.2 Sol (47.9).
+- **Frontier needs a second score.** DeepSeek V4.1 Flash beats GPT-6.3 Astra on AA-Briefcase but scores 37.4 on the Intelligence Index. Calling it frontier on one test would be wrong, so frontier also needs an index of 47, a level that starts at GPT-6.2 Sol (47.9).
 - **Effort.** Scores are for medium effort. Where only higher effort is published (DeepSeek, Kimi, GLM, Muse Spark, gpt-oss) I had to use that, which flatters those models.
 - **gpt-oss on classification.** Both score 0 or nothing on AutomationBench, but 0.69 and 0.65 on [IFBench](https://artificialanalysis.ai/evaluations/ifbench), which tests following exact instructions. I put them in Basic by hand.
+- **Models that rarely admit they don't know are kept out of chat and agent work.** The task score alone would suggest MiniMax M3.1 Flash for agents, but on [AA-Omniscience](https://artificialanalysis.ai/evaluations/omniscience) it says so only 6% of the time and makes something up otherwise. The limit is 25%, set in the gap between four models under 15% and the rest above 33%.
 - **Ministral 3 8B is kept out of reading tasks.** It made up facts in 21.7% of summaries on [Vectara's leaderboard](https://github.com/vectara/hallucination-leaderboard) (30 Nov 2026). The limit is 15%.
 - **LMArena is not used.** Its site refused my requests, and I don't cite pages I couldn't open.
 - **Older models have no tier.** They can be what you run today, never what we suggest.

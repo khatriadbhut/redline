@@ -18,6 +18,12 @@ export const FRONTIER_INDEX = 47;
 /** A model that invents facts in more than this share of Vectara's summaries is never suggested for reading tasks. */
 export const MAX_SUMMARY_HALLUCINATION = 0.15;
 
+/**
+ * How often a model must admit it doesn't know, instead of making something up, before we suggest it for work where it
+ * talks to people or acts for them. The published rates leave a wide gap here: four models are under 0.15 and the rest above 0.33.
+ */
+export const MIN_ADMITS = 0.25;
+
 type Metric = "briefcase" | "automationBench" | "frontierCode" | "nonHallucination";
 
 export interface TaskRule {
@@ -97,6 +103,8 @@ export const TASK_RULES: Record<Task, TaskRule> = {
 };
 
 const READING_TASKS: ReadonlySet<Task> = new Set(["summarisation", "rag"]);
+/** Work where an invented fact reaches someone before anyone checks it. */
+export const UNCHECKED_TASKS: ReadonlySet<Task> = new Set(["chat", "agentic"]);
 
 export function taskScore(model: Model, task: Task): number | null {
   return model.benchmarks ? model.benchmarks[TASK_RULES[task].metric] : null;
@@ -112,6 +120,8 @@ export function tierFor(model: Model, task: Task): Tier | null {
   const { benchmarks } = model;
   if (!benchmarks) return null;
   if (READING_TASKS.has(task) && (benchmarks.summaryHallucination ?? 0) > MAX_SUMMARY_HALLUCINATION) return null;
+
+  if (UNCHECKED_TASKS.has(task) && benchmarks.nonHallucination !== null && benchmarks.nonHallucination < MIN_ADMITS) return null;
 
   const byHand = rule.placedByHand?.[model.id];
   if (byHand) return byHand.tier;

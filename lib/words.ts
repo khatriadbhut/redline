@@ -1,7 +1,7 @@
 import type { LineResult } from "./engine/types";
 import { getModel } from "./pricing/models";
 import { PROVIDERS } from "./pricing/providers";
-import { REQUIRED_TIER, TASK_RULES, taskScore } from "./tiers";
+import { REQUIRED_TIER, TASK_RULES, taskScore, UNCHECKED_TASKS } from "./tiers";
 
 const ORDINALS = ["third", "quarter", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
 
@@ -53,6 +53,10 @@ export function comparison(row: LineResult): ComparisonRow[] {
   // Two models are placed by hand from another test, so their score here would only mislead.
   if (nextScore !== null && nextScore >= enough) {
     rows.push({ label: "Test score", hint: `${shown(enough)} is enough for this job`, now: nowScore === null ? "Not tested" : shown(nowScore), next: shown(nextScore) });
+  }
+  const admits = [now, next].map((m) => m.benchmarks?.nonHallucination ?? null);
+  if (UNCHECKED_TASKS.has(row.line.task) && admits[1] !== null) {
+    rows.push({ label: "Says “I don’t know”", hint: "instead of making things up", now: admits[0] === null ? "Not tested" : `${shown(admits[0])}%`, next: `${shown(admits[1])}%` });
   }
   const same = now.provider === next.provider;
   rows.push({ label: "Company", hint: same ? "a small change in your code" : "you’d need a new account", now: PROVIDERS[now.provider].name, next: PROVIDERS[next.provider].name });

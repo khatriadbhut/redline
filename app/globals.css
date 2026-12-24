@@ -239,17 +239,16 @@ a.quiet { text-decoration: underline; }
 @keyframes sort-out { from, 55% { background: #b9b9b5; } }
 
 /* ---- landing: the ending ---- */
-.ask-again { display: grid; justify-items: center; gap: 1.75rem; padding: clamp(3rem, 10vh, 6rem) var(--edge) clamp(6rem, 20vh, 12rem); text-align: center; }
-.ask-again h2 { font-size: clamp(2.25rem, 5vw, 4.25rem); }
-/* Its own place: only the name and the small print. */
-.finale { container-type: inline-size; display: grid; justify-items: center; background: var(--orange); color: var(--on-orange); overflow: clip; }
-.finale .foot { order: 2; width: 100%; padding-block: 1.25rem; color: inherit; }
-.giant { order: 1; padding-block: 27cqi 7cqi; font-size: 23cqi; font-weight: 700; line-height: 0.74; letter-spacing: -0.05em; white-space: nowrap; user-select: none; }
-.giant span { display: inline-block; transform-origin: 50% 97.2%; transform: scaleY(1.75); }
+.finale { container-type: inline-size; display: grid; justify-items: center; gap: 1.6rem; padding-top: clamp(3rem, 5.5cqi, 5.5rem); background: var(--orange); color: var(--on-orange); text-align: center; overflow: clip; }
+.finale h2 { padding: 0 var(--edge); font-size: clamp(2.25rem, 5vw, 4.25rem); }
+/* The bottom margin removes the space under the baseline, so the letters rest on the edge of the page. */
+.giant { margin: 1.5rem 0 -0.021em; font-size: 32.6cqi; font-weight: 700; line-height: 0.74; letter-spacing: -0.05em; text-indent: -0.05em; white-space: nowrap; user-select: none; }
+@media (max-width: 48rem) { .giant { margin-top: 19cqi; } }
+.giant span { display: inline-block; text-indent: 0; transform-origin: 50% 97.2%; transform: scaleY(1.6); }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .finale { view-timeline: --ending block; }
-    .giant span { animation: stretch linear both; animation-timeline: --ending; animation-range: entry 55% exit 0%; }
+    .giant span { animation: stretch linear both; animation-timeline: --ending; animation-range: entry 45% entry 100%; }
   }
 }
 @keyframes stretch { from { transform: scaleY(1); } }

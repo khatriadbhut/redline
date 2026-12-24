@@ -4,7 +4,7 @@ import { intakeJsonSchema } from "./intake/schema";
 import { DEEPSEEK_PEAK_SHARE, MODELS, PRICES_CHECKED_ON } from "./pricing/models";
 import { PROVIDERS } from "./pricing/providers";
 import type { Model } from "./pricing/types";
-import { FRONTIER_INDEX, MAX_SUMMARY_HALLUCINATION, TASK_RULES, taskScore, TIER_LABELS, tierFor, type Tier } from "./tiers";
+import { FRONTIER_INDEX, MAX_SUMMARY_HALLUCINATION, MIN_ADMITS, TASK_RULES, taskScore, TIER_LABELS, tierFor, type Tier } from "./tiers";
 import { TASK_LABELS, TASKS } from "./workload";
 
 const usd = (n: number) => `$${Number(n.toFixed(4))}`;
@@ -106,9 +106,10 @@ ${tasks.join("\n\n")}
 
 - **Which test stands for which task.** No public test measures "support chat" or "ticket tagging". I picked the closest one and said why above.
 - **The cut-offs.** They sit in gaps between groups of scores, not at a natural law. Moving one changes a tier, and they are all in one table in \`lib/tiers.ts\`.
-- **Frontier needs a second score.** DeepSeek V4.1 Flash beats GPT-6.3 Astra on AA-Briefcase but scores 35.6 on the Intelligence Index. Calling it frontier on one test would be wrong, so frontier also needs an index of ${FRONTIER_INDEX}, a level that starts at GPT-6.2 Sol (47.9).
+- **Frontier needs a second score.** DeepSeek V4.1 Flash beats GPT-6.3 Astra on AA-Briefcase but scores 37.4 on the Intelligence Index. Calling it frontier on one test would be wrong, so frontier also needs an index of ${FRONTIER_INDEX}, a level that starts at GPT-6.2 Sol (47.9).
 - **Effort.** Scores are for medium effort. Where only higher effort is published (DeepSeek, Kimi, GLM, Muse Spark, gpt-oss) I had to use that, which flatters those models.
 - **gpt-oss on classification.** Both score 0 or nothing on AutomationBench, but 0.69 and 0.65 on [IFBench](https://artificialanalysis.ai/evaluations/ifbench), which tests following exact instructions. I put them in Basic by hand.
+- **Models that rarely admit they don't know are kept out of chat and agent work.** The task score alone would suggest MiniMax M3.1 Flash for agents, but on [AA-Omniscience](https://artificialanalysis.ai/evaluations/omniscience) it says so only 6% of the time and makes something up otherwise. The limit is ${MIN_ADMITS * 100}%, set in the gap between four models under 15% and the rest above 33%.
 - **Ministral 3 8B is kept out of reading tasks.** It made up facts in 21.7% of summaries on [Vectara's leaderboard](https://github.com/vectara/hallucination-leaderboard) (30 Nov 2026). The limit is ${MAX_SUMMARY_HALLUCINATION * 100}%.
 - **LMArena is not used.** Its site refused my requests, and I don't cite pages I couldn't open.
 - **Older models have no tier.** They can be what you run today, never what we suggest.

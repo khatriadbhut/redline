@@ -19,6 +19,8 @@ export function Review() {
 
   const check = checkDraft(draft);
   const errors = tried && !check.ok ? check.errors : {};
+  /** Nothing in the text told us which AI, what for, or how often. */
+  const lost = draft.lines.every((l) => (["modelId", "task", "requestsPerMonth"] as const).every((f) => draft.guesses[l.id]?.includes(f)));
   const guessing = draft.lines.some((l) => draft.guesses[l.id]?.length);
 
   function run() {
@@ -30,8 +32,8 @@ export function Review() {
 
   return (
     <div className="step" ref={area}>
-      <h1>Is this right?</h1>
-      <p className="lede">Tap any underlined word to change it.{guessing && <> <span className="guess-key">Orange</span> means we guessed.</>}</p>
+      <h1>{lost ? "Help us out" : "Is this right?"}</h1>
+      <p className="lede">{lost && "We couldn’t tell much from that, so this is mostly guesses. "}Tap any underlined word to change it.{guessing && <> <span className="guess-key">Orange</span> means we guessed.</>}</p>
       {draft.lines.map((line, i) => (
         <JobSentence
           key={line.id}

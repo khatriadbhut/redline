@@ -1,7 +1,7 @@
 import { blankLine, type Draft, type DraftLine, TYPICAL_TOKENS } from "../draft";
 import { readNumber } from "../number";
-import { MODELS } from "../pricing/models";
-import type { Task } from "../workload";
+import { getModel, MODELS } from "../pricing/models";
+import { MAX_LINES, type Task } from "../workload";
 import type { IntakeField } from "./fields";
 
 /**
@@ -20,68 +20,172 @@ const TASK_WORDS: [Task, RegExp, string][] = [
 ];
 
 const A_MONTH: [RegExp, number][] = [
-  [/^(minutes?|mins?)/, 43_200],
-  [/^(hours?|hourly|hrs?)/, 720],
-  [/^(days?|daily|nights?|nightly)/, 30],
-  [/^(weeks?|weekly)/, 52 / 12],
-  [/^(months?|monthly)/, 1],
-  [/^(years?|yearly)/, 1 / 12],
+  [/^sec/, 2_592_000],
+  [/^min/, 43_200],
+  [/^h/, 720],
+  [/^(d|n)/, 30],
+  [/^w/, 52 / 12],
+  [/^m/, 1],
+  [/^y/, 1 / 12],
 ];
+const PERIOD = "seconds?|secs?|minutes?|mins?|hours?|hourly|hrs?|days?|daily|nights?|nightly|weeks?|weekly|wks?|months?|monthly|mos?|years?|yearly|yrs?";
+const PEOPLE = /(\d[\d,]*)\s+(?:\w+\s+)?(?:users|people|customers|clients|engineers|developers|devs|employees|agents|students|members|teams|companies)\b/i;
+const EACH = /\b(each|apiece|per (?:user|person|customer|engineer|developer|employee|student|member|team))\b/i;
+const SCALE: Record<string, number> = { thousand: 1e3, lakh: 1e5, lac: 1e5, million: 1e6, mn: 1e6, crore: 1e7, billion: 1e9 };
+
+/** Writes "5 lakh", "2 million" and "a million" as plain digits. */
+const inDigits = (text: string) =>
+  text
+    .replace(/\bhalf a million\b/gi, "500000")
+    .replace(/(\d[\d,]*(?:\.\d+)?|\ban?|\bone)\s+(thousand|lakh|lac|million|mn|crore|billion)s?\b/gi, (_, n: string, unit: string) => String(Math.round((parseFloat(n.replace(/,/g, "")) || 1) * SCALE[unit.toLowerCase()])));
 
 const tokens = (text: string) => text.toLowerCase().match(/[a-z]+\d[\w.]*|\d+(?:\.\d+)?[a-z]*|[a-z]+/g) ?? [];
 
-/** Every word of the name, in any order ("gpt astra 6.3"), or else one word that only that family uses ("opus"). */
+/** What to assume when someone names only the company or the family. Always marked as a guess. */
+const FAMILIES: [RegExp, string][] = [
+  [/^(claude|anthropic)$/, "claude-sonnet-5.6"],
+  [/^(gemini|google|bard)$/, "gemini-4-neon"],
+  [/^(mistral|mixtral)$/, "mistral-large-4"],
+  [/^deepseek$/, "deepseek-v4.1-flash"],
+  [/^(llama|groq|oss)$/, "groq-gpt-oss-120b"],
+  [/^(gpt|openai|chatgpt)$/, "gpt-6.2-sol"],
+];
+const BRANDS = new Set(["gpt", "claude", "gemini", "mistral"]);
+const COMMON = new Set([...BRANDS, "deepseek", "open", "large", "small", "pro", "mini", "flash", "lite", "meta", "oss"]);
+
 function findModel(words: Set<string>) {
   const named = MODELS.map((model) => ({ model, parts: tokens(model.name) }));
-  const full = named.filter(({ parts }) => parts.every((p) => words.has(p))).sort((a, b) => b.parts.length - a.parts.length)[0];
+  // Every word of the name in any order. The brand can be left out if a real word remains: "sonnet 5.6", but not "5.6".
+  const full = named
+    .filter(({ parts }) => {
+      const missing = parts.filter((p) => !words.has(p));
+      return !missing.length || (missing.every((p) => BRANDS.has(p)) && parts.some((p) => !BRANDS.has(p) && /[a-z]{3}/.test(p)));
+    })
+    .sort((a, b) => b.parts.length - a.parts.length)[0];
   if (full) return { model: full.model, parts: full.parts, sure: true };
-  const common = new Set(["gpt", "claude", "gemini", "mistral", "deepseek", "open", "large", "small", "pro", "mini", "flash", "lite", "meta", "oss"]);
-  const partly = named.find(({ model, parts }) => model.status === "current" && parts.some((p) => /^[a-z]{3,}$/.test(p) && !common.has(p) && words.has(p)));
-  return partly && { model: partly.model, parts: partly.parts, sure: false };
+  // One word that only that model uses, such as "opus". Then the company on its own.
+  const partly = named.find(({ model, parts }) => model.status === "current" && parts.some((p) => /^[a-z]{3,}$/.test(p) && !COMMON.has(p) && words.has(p)));
+  if (partly) return { ...partly, sure: false };
+  const family = FAMILIES.find(([word]) => [...words].some((w) => word.test(w)));
+  return family && { model: getModel(family[1]), parts: [] as string[], sure: false };
 }
 
-/** "100 jobs per day" is 3,000 a month. "60 runs each a day" is unknown, because it depends on how many people there are. */
-function findCount(text: string): number | null {
-  const pattern = /(?<![\w.-])(\d[\d,]*(?:\.\d+)?\s?[km]?)\b((?:\s+(?!\d)[\w'-]+){0,4}?)\s*(?:\/|\b(?:an?|per|every|each)\s+)?\s*\b(minutes?|mins?|hours?|hourly|hrs?|days?|daily|nights?|nightly|weeks?|weekly|months?|monthly|years?|yearly)\b/gi;
-  for (const [, number, between, period] of text.matchAll(pattern)) {
-    if (/\b(each|per (user|person|customer|engineer))\b/i.test(between)) continue;
+interface Count {
+  monthly: number | null;
+  /** The number and its period stood side by side, so nothing was assumed. */
+  sure: boolean;
+}
+
+const NONE: Count = { monthly: null, sure: false };
+
+/** "100 jobs per day" is 3,000 a month. "200 users who each send 10 a day" is 60,000. "60 runs each" with no headcount is unknown. */
+function findCount(text: string): Count {
+  const pattern = new RegExp(`(?<![\\w.-])(\\d[\\d,]*(?:\\.\\d+)?\\s?[km]?)\\b((?:\\s+(?!\\d)[\\w'-]+){0,4}?)\\s*(?:\\/|\\b(?:an?|per|every|each)\\s+)?\\s*\\b(${PERIOD})\\b`, "gi");
+  const people = PEOPLE.exec(text);
+  for (const match of text.matchAll(pattern)) {
+    const [, number, between, period] = match;
     const n = readNumber(number);
     const times = A_MONTH.find(([word]) => word.test(period.toLowerCase()))?.[1];
-    if (n && times) return Math.max(1, Math.round(n * times));
+    if (!n || !times) continue;
+    const start = match.index;
+    if (people && start < people.index + people[0].length) continue;
+    const each = EACH.test(between) || (people && EACH.test(text.slice(people.index, start)));
+    if (each && !people) return NONE;
+    const heads = each && people ? (readNumber(people[1]) ?? 1) : 1;
+    return { monthly: Math.max(1, Math.round(n * times * heads)), sure: !each };
   }
   // "Everyday, 100 jobs": the period is somewhere else in the text, so it only counts if there is one number to go with it.
   const alone = [...text.matchAll(/(?<![\w.-])(\d[\d,]*(?:\.\d+)?\s?[km]?)(?![\w.%])/gi)].map((m) => readNumber(m[1]));
   const period = /\b(every ?day|daily|nightly|every night|weekly|every week|monthly|every month)\b/i.exec(text)?.[1].toLowerCase();
-  if (alone.length !== 1 || !alone[0] || !period || /\beach\b/i.test(text)) return null;
-  return Math.round(alone[0] * (/week/.test(period) ? 52 / 12 : /month/.test(period) ? 1 : 30));
+  if (alone.length !== 1 || !alone[0] || !period || EACH.test(text)) return NONE;
+  return { monthly: Math.round(alone[0] * (/week/.test(period) ? 52 / 12 : /month/.test(period) ? 1 : 30)), sure: false };
 }
 
-export function readSimply(description: string): Pick<Draft, "lines" | "guesses"> | null {
-  const words = new Set(tokens(description));
-  const found = findModel(words);
-  // The version in a model's name ("6.3") must not be read as a count.
-  const rest = (found?.parts ?? []).filter((p) => /\d/.test(p)).reduce((text, p) => text.replace(new RegExp(`(?<![\\w])[a-z]*-?${p.replace(".", "\\.")}(?![\\w])`, "i"), " "), description);
-  const lower = description.toLowerCase();
+/** "3,000 tokens in" and "400 tokens out", when someone knows them. */
+const stated = (text: string, side: string) => {
+  const m = new RegExp(`(\\d[\\d,]*k?)\\s*(?:tokens?\\s*)?(?:${side})\\b`, "i").exec(text);
+  return m ? readNumber(m[1]) : null;
+};
+
+interface Read {
+  line: DraftLine;
+  /** False when this part of the text names no model at all. */
+  named: boolean;
+  guesses: IntakeField[];
+}
+
+function readJob(text: string, id: string): Read | null {
+  const found = findModel(new Set(tokens(text)));
+  const lower = text.toLowerCase();
+  const input = stated(text, "in|input");
+  const output = stated(text, "out|output");
+  // Numbers that mean something else must not be read as a count: the version in a model's name, and tokens.
+  const rest = (found?.parts ?? [])
+    .filter((p) => /\d/.test(p))
+    .reduce((t, p) => t.replace(new RegExp(`(?<![\\w])[a-z]*-?${p.replace(".", "\\.")}(?![\\w])`, "i"), " "), text)
+    .replace(/\d[\d,]*k?\s*tokens?(\s*(in|out|input|output))?|\d[\d,]*k?\s+(in|out|input|output)\b/gi, " ");
   const job = TASK_WORDS.find(([, pattern]) => pattern.test(lower));
-  const requestsPerMonth = findCount(rest);
-  if (!found && !job && !requestsPerMonth) return null;
+  const count = findCount(rest);
+  if (!found && !job && !count.monthly) return null;
 
   const [task, , label] = job ?? (["chat", /./, ""] as const);
-  const waits = /\b(nightly|overnight|every night)\b/.test(lower);
   const quality = /\b(best|strongest|frontier|most accurate)\b/.test(lower) ? "frontier" : /\b(cheap(est)?|lowest cost)\b/.test(lower) ? "cheapest" : null;
-  const line: DraftLine = {
-    ...blankLine("line-1"),
-    ...TYPICAL_TOKENS[task],
-    label,
-    task,
-    requestsPerMonth,
-    quality: quality ?? "good",
-    deferrablePercent: waits ? 100 : 0,
-    ...(found && { modelId: found.model.id }),
-  };
-  const guesses: IntakeField[] = ["inputTokens", "outputTokens", "prefixPercent", "deferrablePercent"];
+  const typical = TYPICAL_TOKENS[task];
+  const guesses: IntakeField[] = ["prefixPercent", "deferrablePercent"];
+  if (!input) guesses.push("inputTokens");
+  if (!output) guesses.push("outputTokens");
   if (!found?.sure) guesses.push("modelId");
   if (!job) guesses.push("task");
   if (!quality) guesses.push("quality");
-  return { lines: [line], guesses: { [line.id]: guesses } };
+  if (count.monthly && !count.sure) guesses.push("requestsPerMonth");
+  return {
+    named: Boolean(found),
+    line: {
+      ...blankLine(id),
+      inputTokens: input ?? typical.inputTokens,
+      outputTokens: output ?? typical.outputTokens,
+      label,
+      task,
+      requestsPerMonth: count.monthly,
+      quality: quality ?? "good",
+      deferrablePercent: /\b(nightly|overnight|every night)\b/.test(lower) ? 100 : 0,
+      ...(found && { modelId: found.model.id }),
+    },
+    guesses,
+  };
+}
+
+export function readSimply(description: string): Pick<Draft, "lines" | "guesses"> | null {
+  const text = inDigits(description);
+  // More than one job: each part needs its own count. A part with no model runs on the one named before it.
+  const parts = text.split(/[;\n]+|\.\s+|,?\s+(?:and|plus)\s+(?=(?:an?|another|also)\s)/i).filter((p) => p.trim());
+  const split = parts.map((p, i) => readJob(p, `line-${i + 1}`)).filter((r): r is Read => Boolean(r?.line.requestsPerMonth));
+  const whole = readJob(text, "line-1");
+  if (!whole) return null;
+  const jobs = split.length > 1 ? split.slice(0, MAX_LINES).map((r, i) => ({ ...r, line: { ...r.line, id: `line-${i + 1}` } })) : [whole];
+  let model = whole.line.modelId;
+  const lines = jobs.map(({ line, named }) => {
+    if (jobs.length > 1 && !named) return { ...line, modelId: model };
+    model = line.modelId;
+    return line;
+  });
+  return { lines, guesses: Object.fromEntries(jobs.map((r) => [r.line.id, r.guesses])) };
+}
+
+/** Used when the text gives no count. It shows as a guess, so the person is asked about it. */
+const COUNT_GUESS = 1_000;
+
+/**
+ * Turns any text at all into something to check, so nobody who types is turned away. The less the text says, the more
+ * of the result is marked as a guess.
+ */
+export function readAnything(description: string): Pick<Draft, "lines" | "guesses"> {
+  const { lines, guesses } = readSimply(description) ?? {
+    lines: [blankLine("line-1")],
+    guesses: { "line-1": ["modelId", "task", "quality", "inputTokens", "outputTokens", "prefixPercent", "deferrablePercent"] as IntakeField[] },
+  };
+  return {
+    lines: lines.map((l) => ({ ...l, requestsPerMonth: l.requestsPerMonth ?? COUNT_GUESS })),
+    guesses: Object.fromEntries(lines.map((l) => [l.id, l.requestsPerMonth === null ? [...guesses[l.id], "requestsPerMonth" as const] : guesses[l.id]])),
+  };
 }

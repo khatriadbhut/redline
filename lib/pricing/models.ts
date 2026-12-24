@@ -103,7 +103,7 @@ export const MODELS: readonly Model[] = [
 
   // Google
   { id: "gemini-4-carbon", name: "Gemini Carbon", role: "flagship", ...gemini4, ...halfPriceBatch(prices(4, 20, 0.2, 5)),
-    benchmarks: scores("gemini-4-carbon", "medium", [53.4, 1602, 0.767, 0.395, 0.958, null]) },
+    benchmarks: scores("gemini-4-carbon", "medium", [53.5, 1602, 0.767, 0.395, 0.958, null]) },
   { id: "gemini-4-neon", name: "Gemini Neon", role: "mid", ...gemini4, ...halfPriceBatch(prices(3, 15, 0.15, 3.75)),
     benchmarks: scores("gemini-4-neon", "medium", [50.5, 1514, 0.784, 0.369, 0.838, null]) },
   { id: "gemini-helium", name: "Gemini Helium", role: "mid", ...gemini4, ...halfPriceBatch(prices(1.5, 7.5, 0.075, 1.875)),
@@ -134,7 +134,7 @@ export const MODELS: readonly Model[] = [
   { id: "deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", provider: "deepseek", status: "current", role: "small", ...deepseek(0.15, 0.6, 0.003),
     minCacheTokens: 1024, contextWindow: 1_000_000, priceUrl: DEEPSEEK, ...checked,
     priceNote: "Off-peak $0.15 / $0.60, peak $0.30 / $1.20. Shown as the average for traffic spread evenly over the week.",
-    benchmarks: scores("deepseek-v4-1-flash", "high", [35.6, 1621, 0.744, 0.269, 0.403, null], 0.042) },
+    benchmarks: scores("deepseek-v4-1-flash", "high", [37.4, 1621, 0.744, 0.269, 0.403, null], 0.042) },
 
   // Together AI (open-weight models)
   { id: "together-kimi-k3.1-pro", name: "Kimi K3.1 Pro", role: "flagship", ...together, prices: prices(2, 10, 0.2),

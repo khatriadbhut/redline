@@ -4,16 +4,13 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { type Draft, EMPTY_DRAFT } from "@/lib/draft";
 import { MAX_DESCRIPTION_LENGTH } from "@/lib/intake/limits";
-import { FAILURE_MESSAGES, type IntakeFailure } from "@/lib/intake/messages";
+import { FAILURE_MESSAGES } from "@/lib/intake/messages";
 import type { IntakeLine } from "@/lib/intake/schema";
-import { readSimply } from "@/lib/intake/simple";
+import { readAnything } from "@/lib/intake/simple";
 import { EXAMPLES } from "@/lib/sample";
 import { updateDraft, useDraft, useReady } from "../useDraft";
 
-type Reply = { ok: true; lines: IntakeLine[] } | { ok: false; reason?: IntakeFailure; message: string };
-
-/** The AI is out of reach, but the text is fine. These are worth a second try with the simple reader. */
-const UNREACHABLE = new Set<IntakeFailure | undefined>(["off", "budget", "rate-limited", "timeout", "failed"]);
+type Reply = { ok: true; lines: IntakeLine[] } | { ok: false };
 
 async function readIt(description: string): Promise<Reply> {
   try {
@@ -25,7 +22,7 @@ async function readIt(description: string): Promise<Reply> {
     });
     return (await response.json()) as Reply;
   } catch {
-    return { ok: false, reason: "failed", message: FAILURE_MESSAGES.failed };
+    return { ok: false };
   }
 }
 
@@ -61,16 +58,9 @@ export function Describe({ full = false }: { full?: boolean }) {
     setProblem(null);
     const reply = await readIt(text);
     if (!here.current) return;
-    if (!reply.ok) {
-      const simple = UNREACHABLE.has(reply.reason) ? readSimply(text) : null;
-      if (simple) {
-        updateDraft((d) => ({ ...d, ...simple }));
-        return router.push("/review");
-      }
-      setBusy(false);
-      return setProblem(reply.message);
-    }
-    updateDraft((d) => ({ ...d, ...toDraft(reply.lines) }));
+    // The AI may be out of reach, or find no job in the text. Either way the person gets something to check, never a refusal.
+    const read = reply.ok && reply.lines.length ? toDraft(reply.lines) : readAnything(text);
+    updateDraft((d) => ({ ...d, ...read }));
     router.push("/review");
   }
 
