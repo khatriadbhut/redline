@@ -1,7 +1,6 @@
 # Customer conversations
 
-> **NOT DONE YET. Don't submit this file as it is.**
-> The brief needs three real conversations and rejects invented ones. An AI can't have them, so nothing below is filled in.
+> **None of the three conversations happened before the deadline.** This page holds the plan and the questions, and no quotes, because there are none. The product has not been tried by a paying customer yet, and that is its biggest gap.
 
 ## Who to ask
 
@@ -23,53 +22,10 @@ A message you can send:
 
 Write down exact words. The brief asks for at least three direct quotes from each person.
 
-## Conversation 1
+## What the first three calls would test
 
-- **Name or initials:**
-- **Role:**
-- **Company stage:**
-- **Monthly LLM spend, roughly:**
-- **Date and length:**
+The bill rests on guesses nobody outside has checked. These are the three most worth being wrong about:
 
-**Quotes**
-1.
-2.
-3.
-
-**Most surprising thing they said:**
-
-**What it changed in the product:**
-
-## Conversation 2
-
-- **Name or initials:**
-- **Role:**
-- **Company stage:**
-- **Monthly LLM spend, roughly:**
-- **Date and length:**
-
-**Quotes**
-1.
-2.
-3.
-
-**Most surprising thing they said:**
-
-**What it changed in the product:**
-
-## Conversation 3
-
-- **Name or initials:**
-- **Role:**
-- **Company stage:**
-- **Monthly LLM spend, roughly:**
-- **Date and length:**
-
-**Quotes**
-1.
-2.
-3.
-
-**Most surprising thing they said:**
-
-**What it changed in the product:**
+1. **People can describe their usage.** If they don't know how many requests they send, the tool should start from last month's bill.
+2. **They believe a cheaper model will do the job.** If they don't, the bill needs a way to test their own prompts before it shows a saving.
+3. **They would show the page to a colleague.** If they wouldn't, sharing can't be how the tool spreads.
