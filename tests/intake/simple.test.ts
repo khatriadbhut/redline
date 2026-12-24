@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkDraft } from "@/lib/draft";
-import { readAnything, readSimply } from "@/lib/intake/simple";
+import { glimpse, readAnything, readSimply } from "@/lib/intake/simple";
 
 const read = (text: string) => {
   const result = readSimply(text);
@@ -71,4 +71,15 @@ describe("never turning anyone away", () => {
     expect(lines[0]).toMatchObject({ modelId: "claude-opus-5.6", task: "code", requestsPerMonth: 1_000 });
     expect(guesses["line-1"]).not.toContain("modelId");
   });
+});
+
+describe("what shows while someone types", () => {
+  it.each([
+    ["", null, null, null],
+    ["a bot that applies to jobs", "AI agent", null, null],
+    ["a bot that applies to jobs on opus", "AI agent", "Claude Opus 5.6", null],
+    ["a bot that applies to jobs on opus, 100 a day", "AI agent", "Claude Opus 5.6", "3,000 a month"],
+    ["100 a day", null, null, "3,000 a month"],
+    ["GPT-4o: 40k chats/month; Haiku 5.5: tags 200k tickets/month", "2 jobs", "2 AIs", "240,000 a month"],
+  ])("%s", (text, what, ai, often) => expect(glimpse(text)).toEqual({ what, ai, often }));
 });

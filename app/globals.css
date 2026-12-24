@@ -143,6 +143,32 @@ a.quiet { text-decoration: underline; }
   .top { height: 4.5rem; }
 }
 
+/* ---- the question: the dial shows what we have understood so far ---- */
+.ask-part, .ask-fill { fill: none; }
+.ask-part { stroke: #ebebe8; }
+.ask-fill { stroke: var(--ink); stroke-dasharray: 0 200; }
+[data-got] > .ask-fill { stroke-dasharray: 100.5 200; }
+.dial .ask-word { font-size: 25px; fill: var(--soft); }
+.dial [data-got] > .ask-word { fill: #fff; }
+.asks { --point: inherit; }
+.asking h1 { max-width: 7em; }
+.asking > .known { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .month:has(.asks) { transition: --point 0.8s var(--swing); }
+  .ask-fill { transition: stroke-dasharray 0.6s var(--swing); }
+  .ask-word { transition: fill 0.3s 0.1s; }
+  .hero:has(.busy) .asks { animation: search 1.5s ease-in-out infinite alternate; }
+}
+@media (max-width: 70rem), (max-height: 39.99rem) {
+  /* The words on the band would be too small, so the same three stand in a row below it. */
+  .asks .ask-word { display: none; }
+  .asking > .known { position: static; order: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; width: min(100%, 38rem); height: auto; margin: 0; clip-path: none; }
+  .known div { padding-top: 0.6rem; border-top: 3px solid #dcdcd9; transition: border-color 0.3s; }
+  .known [data-got] { border-color: var(--ink); }
+  .known dt { font-size: 0.9375rem; color: var(--soft); }
+  .known dd { min-height: 2.5em; margin: 0; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+}
+
 /* ---- the box ---- */
 .ask { display: grid; gap: 0.6rem; justify-items: center; }
 .ask-box { display: flex; align-items: flex-end; gap: 0.75rem; width: 100%; border-radius: 2.15rem; background: var(--paper); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 12px 36px rgb(0 0 0 / 0.08); padding: 0.45rem 0.45rem 0.45rem 1.6rem; text-align: left; transition: box-shadow 0.15s; }

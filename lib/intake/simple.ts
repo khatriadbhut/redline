@@ -187,3 +187,23 @@ export function readAnything(description: string): Pick<Draft, "lines" | "guesse
     guesses: Object.fromEntries(lines.map((l) => [l.id, l.requestsPerMonth === null ? [...guesses[l.id], "requestsPerMonth" as const] : guesses[l.id]])),
   };
 }
+
+export interface Glimpse {
+  what: string | null;
+  ai: string | null;
+  often: string | null;
+}
+
+/** What can be made out so far, for showing while someone types. Null means the text hasn't said it yet. */
+export function glimpse(description: string): Glimpse {
+  const read = readSimply(description);
+  if (!read) return { what: null, ai: null, often: null };
+  const { lines, guesses } = read;
+  const names = [...new Set(lines.map((l) => getModel(l.modelId).name))];
+  const total = lines.reduce((sum, l) => sum + (l.requestsPerMonth ?? 0), 0);
+  return {
+    what: lines.length > 1 ? `${lines.length} jobs` : guesses[lines[0].id].includes("task") ? null : lines[0].label,
+    ai: !findModel(new Set(tokens(description))) ? null : names.length > 1 ? `${names.length} AIs` : names[0],
+    often: total ? `${total.toLocaleString("en-US")} a month` : null,
+  };
+}

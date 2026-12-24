@@ -18,7 +18,7 @@ export const DEMO_JOBS: { tab: string; sentence: string; line: WorkloadLine }[] 
 ];
 
 export const EXAMPLES = [
-  { label: "Support bot and tagging", text: "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets." },
+  { label: "Support bot and tagging", text: "We run a support bot on GPT-4o, about 40k chats a month, with a long system prompt." },
   { label: "Coding agent", text: "A coding agent on Claude Opus 5.6 for 30 engineers, roughly 60 runs each a day, about 20k tokens in and 1,500 out per call. It has to be the best model." },
   { label: "Document search", text: "Customers ask questions about their contracts, around 2,000 a day on Gemini Neon. Each one sends about 5 pages of context. Cheapest that works is fine." },
 ];

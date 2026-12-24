@@ -57,6 +57,7 @@ export function Describe({ full = false }: { full?: boolean }) {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    clearInterval(typing.current);
     const text = description.trim();
     if (!text) return setProblem(FAILURE_MESSAGES.empty);
     setBusy(true);
@@ -74,11 +75,23 @@ export function Describe({ full = false }: { full?: boolean }) {
     router.push("/review");
   }
 
+  /** Types the example out, so the dial can be seen filling in. Any key stops it. */
+  const typing = useRef<ReturnType<typeof setInterval>>(undefined);
+
   function tryExample() {
-    setDescription(EXAMPLES[example % EXAMPLES.length].text);
+    clearInterval(typing.current);
+    const { text } = EXAMPLES[example % EXAMPLES.length];
     setExample(example + 1);
     setProblem(null);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setDescription(text);
+    let shown = 0;
+    typing.current = setInterval(() => {
+      shown += 2;
+      setDescription(text.slice(0, shown));
+      if (shown >= text.length) clearInterval(typing.current);
+    }, 28);
   }
+  useEffect(() => () => clearInterval(typing.current), []);
 
   return (
     <form className="ask" onSubmit={submit}>
@@ -92,7 +105,10 @@ export function Describe({ full = false }: { full?: boolean }) {
           autoFocus={full}
           rows={1}
           placeholder="A support bot on GPT-4o, about 40,000 chats a month"
-          onChange={(e) => setDescription(e.target.value)}
+          onChange={(e) => {
+            clearInterval(typing.current);
+            setDescription(e.target.value);
+          }}
           onKeyDown={(e) => {
             // Enter sends, as in any chat box. Shift and Enter makes a new line, and a word still being composed is left alone.
             if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;

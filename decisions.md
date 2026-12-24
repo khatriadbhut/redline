@@ -111,3 +111,4 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 105 | 2026-12-24 | When a size is guessed, amounts are rounded and shown with a range | Adbhut approved | "$6.09" claimed a precision nobody has |
 | 106 | 2026-12-24 | Every guess links to its source, and tagging says it has none | Adbhut approved | RESEARCH.md has the working |
 | 107 | 2026-12-24 | "Would do" became "Worth testing", and the yearly saving is a headline number | Claude, after Adbhut's doubts and the brief | A public test score isn't proof for his job. The brief asks for three big numbers |
+| 108 | 2026-12-24 | The question page is a dial in three parts that fill in as you type | Adbhut said the page didn't look nice, Claude proposed it | It was a search box on an empty page. Now it shows what is still missing, so nobody needs instructions or a form |
