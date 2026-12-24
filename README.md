@@ -1,22 +1,81 @@
+<div align="center">
+
+<img src="docs/brand/app-icon.svg" alt="The Meterline mark: a round letter M drawn as a dial, with a needle" width="72">
+
 # Overkill
 
-**[overkill-llm.netlify.app](https://overkill-llm.netlify.app)**
+**Is your AI stronger than the job needs?**
 
-Overkill, by Meterline, shows whether your AI is stronger than the job needs. Say what you use it for, and it shows what the bill should be and which cheaper models would do the same work, with every sum and source. It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
+Say what you use AI for. Overkill, by Meterline, shows what the bill should be and which cheaper models would do the same work, with every sum and source.
 
-![The landing page: a dial of one month. The black part says $288 is enough, the orange part says $3,287 is overkill, and the headline is Your AI bill should stop on the 3rd](docs/landing.png)
+It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
 
-| Check what it understood | See what to change |
-|---|---|
-| ![A dial in three parts: the job, the AI and how often. Black was said, orange was guessed](docs/review.png) | ![The result: 92% of this bill is overkill, with one bar for each job](docs/bill.png) |
+### [Open the live site](https://overkill-llm.netlify.app)
 
-On a phone, and the preview image each shared bill gets:
+[Demo](#demo) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Decisions](#decisions) · [Where things are](#where-things-are) · [Build log](BUILD_LOG.md)
+
+</div>
+
+<br>
+
+<p align="center">
+  <img src="docs/landing.png" alt="The landing page: a dial of one month. The black part says $288 is enough, the orange part says $3,287 is overkill, and the headline is Your AI bill should stop on the 3rd" width="100%">
+</p>
+
+<p align="center">
+  <sub>One month on a dial. <strong>Black</strong> is what the work needs. <strong>Orange</strong> is overkill.</sub>
+</p>
+
+## Demo
+
+<p align="center">
+  <img src="docs/demo.gif" alt="The whole path on the live site: the landing page, describing a support bot and a tagging job in one sentence, checking what was understood, the finished bill, and the public link" width="100%">
+</p>
+
+<p align="center">
+  <sub>Recorded on the live site and sped up about 2×. Describe the work, check it, see the bill, share it. <a href="docs/demo.mp4">Full demo video</a>, about one minute.</sub>
+</p>
+
+---
+
+## How it works
+
+No login. Email is asked for only after you have seen the result.
+
+<table>
+<tr>
+  <td width="60%"><img src="docs/review.png" alt="A dial in three parts: the job, the AI and how often. Black was said, orange was guessed"></td>
+  <td valign="top">
+    <strong>1. Say it in your own words</strong><br><br>
+    An AI reads your description and fills in the form. Black is what you said. Orange is what it guessed.<br><br>
+    Tap any underlined word to change it. If the AI is off, a simpler reader takes over, and you can always type the numbers yourself.
+  </td>
+</tr>
+<tr>
+  <td width="60%"><img src="docs/bill.png" alt="The result: 92% of this bill is overkill, with one bar for each job"></td>
+  <td valign="top">
+    <strong>2. See what to change</strong><br><br>
+    Each job gets its own bar, a cheaper model that is good enough, and a reason.<br><br>
+    The sums are plain code, not AI. Savings are applied in order, so nothing is counted twice: a cheaper model, then routing, batch and caching.
+  </td>
+</tr>
+<tr>
+  <td width="60%" align="center"><img src="docs/phone.png" alt="The result on a phone" width="260"></td>
+  <td valign="top">
+    <strong>3. Share it</strong><br><br>
+    Every bill can have its own public link, with your email and company left out. The link preview shows the saving:<br><br>
+    <img src="docs/preview-image.png" alt="Link preview with the dial and what is enough">
+  </td>
+</tr>
+</table>
 
 | | |
 |---|---|
-| ![The result on a phone](docs/phone.png) | ![Link preview with the dial and what is enough](docs/preview-image.png) |
+| **Prices** | 32 models from seven providers, each traced to an [official page](PRICING_SOURCES.md) |
+| **Good enough** | Decided from [published benchmarks](MODEL_TIERS.md), one per kind of work |
+| **Checks** | [170 tests](TESTS.md), 21 cases for the AI reader, and CI on every push |
 
-**Demo video:** [docs/demo.mp4](docs/demo.mp4)
+---
 
 ## Quick start
 
@@ -72,18 +131,27 @@ Five trade-offs that shaped it. All of them, with who made each one, are in [dec
 4. **Nothing is stored until you share or save.** We lose data on everyone who leaves. In return, "is my data stored?" has a one-sentence answer, and the main path works with the database down.
 5. **The model must quote you.** A field counts as "you said this" only if the model copies words that are really in your text. It's stricter than asking for a confidence score, and it sometimes marks a correct value as a guess. That costs a glance. The opposite mistake costs a wrong bill.
 
+---
+
 ## Where things are
 
-| | |
+| Folder | What's in it |
 |---|---|
-| `lib/engine` | The sums. No network, no clock, no AI |
-| `lib/pricing` | Every price and benchmark score, with sources |
+| `app/`, `components/` | Pages and interface |
+| `lib/engine/` | The sums. No network, no clock, no AI |
+| `lib/pricing/` | Every price and benchmark score, with sources |
 | `lib/tiers.ts` | Which model is good enough for what |
-| `lib/intake` | The one LLM call: prompt, schema, checks |
-| `lib/server` | Database, limits, spend cap, email |
-| `app`, `components` | Pages and interface |
-| `evals`, `tests` | [TESTS.md](TESTS.md) |
+| `lib/intake/` | The one LLM call: prompt, schema, checks |
+| `lib/server/` | Database, limits, spend cap, email |
+| `evals/`, `tests/` | What is tested and how: [TESTS.md](TESTS.md) |
 
-More: [ARCHITECTURE](ARCHITECTURE.md), [RESEARCH](RESEARCH.md), [PRICING_SOURCES](PRICING_SOURCES.md), [MODEL_TIERS](MODEL_TIERS.md), [PROMPTS](PROMPTS.md), [GTM](GTM.md), [UNIT_ECONOMICS](UNIT_ECONOMICS.md), [METRICS](METRICS.md), [LANDING_COPY](LANDING_COPY.md), [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md), [BUILD_LOG](BUILD_LOG.md), [RETRO](RETRO.md)
+| To read about | Open |
+|---|---|
+| How it was built | [BUILD_LOG](BUILD_LOG.md), [DEVLOG](DEVLOG.md), [RETRO](RETRO.md), [decisions](decisions.md) |
+| How it works inside | [ARCHITECTURE](ARCHITECTURE.md), [PROMPTS](PROMPTS.md), [TESTS](TESTS.md) |
+| Where the numbers come from | [PRICING_SOURCES](PRICING_SOURCES.md), [MODEL_TIERS](MODEL_TIERS.md), [RESEARCH](RESEARCH.md) |
+| The business side | [GTM](GTM.md), [UNIT_ECONOMICS](UNIT_ECONOMICS.md), [METRICS](METRICS.md), [LANDING_COPY](LANDING_COPY.md), [CUSTOMER_CONVERSATIONS](CUSTOMER_CONVERSATIONS.md) |
 
-Meterline is a fictional company, made up for a hiring assignment.
+<div align="center">
+<sub>Meterline is a fictional company, made up for a hiring assignment.</sub>
+</div>
