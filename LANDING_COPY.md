@@ -8,7 +8,9 @@ Written for someone who has never compared AI models. The page says "AI", not "L
 
 **Subheadline** (12 words): Is your AI stronger than the job needs? Tell us what it does.
 
-Around it, a dial of one month, from the 1st to the 30th. The black part: **$288 is enough**. The orange part: **$3,287 is overkill**. Below it: "Shown: a $3,575 monthly bill."
+Around it, a dial of one month, from the 1st to the 30th. The black part: **$288 is enough**. The orange part: **$3,287 is overkill**. Below it: "Shown: a $3,575 monthly bill. Move the needle."
+
+When the page opens, the month runs from the 1st to the 30th and the wasted dollars count up. Then the needle goes back to the 3rd. Moving the needle shows any other day, such as "$1,738 is overkill" on the 17th, or "Nothing wasted yet" on the 2nd.
 
 ## Primary button
 

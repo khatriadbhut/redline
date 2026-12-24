@@ -2,6 +2,7 @@ import type { LineResult } from "@/lib/engine/types";
 import { money } from "@/lib/format";
 import { getModel } from "@/lib/pricing/models";
 import { comparison } from "@/lib/words";
+import { Count } from "./Count";
 
 /** Two models side by side. Everything is close except the price, and the price is drawn to scale. */
 export function Compare({ row, job, brief = false }: { row: LineResult; job: string; brief?: boolean }) {
@@ -29,7 +30,7 @@ export function Compare({ row, job, brief = false }: { row: LineResult; job: str
         <tr className="compare-price">
           <th scope="row">Price a month<small>drawn to scale</small></th>
           <td><span>{money(row.currentCost)}</span><i className="extra" style={{ height: height(row.currentCost) }} /></td>
-          <td><span>{money(row.optimisedCost)}</span><i style={{ height: height(row.optimisedCost) }} /></td>
+          <td><span><Count from={row.currentCost} to={row.optimisedCost} /></span><i style={{ height: height(row.optimisedCost) }} /></td>
         </tr>
       </tbody>
     </table>

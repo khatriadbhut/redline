@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { BillResult } from "@/lib/engine/types";
 import { dollars, yearlySaving } from "@/lib/format";
+import { Count } from "../Count";
 import { Dial } from "../Dial";
 
 /** The dial people screenshot, one sentence, and one thing to do. */
@@ -10,8 +11,8 @@ export function Verdict({ result, actions }: { result: BillResult; actions: Reac
   return (
     <div className="verdict">
       <div className="verdict-dial">
-        <Dial share={result.currentMonthly > 0 ? result.optimisedMonthly / result.currentMonthly : 1} />
-        <p><b>{fine ? now : dollars(result.optimisedMonthly)}</b> {fine ? "a month" : "a month is enough"}</p>
+        <Dial share={result.currentMonthly > 0 ? result.optimisedMonthly / result.currentMonthly : 1} className="returns" />
+        <p><b>{fine ? now : <Count from={result.currentMonthly} to={result.optimisedMonthly} whole />}</b> {fine ? "a month" : "a month is enough"}</p>
       </div>
       <p className="verdict-line">
         {!fine

@@ -27,6 +27,7 @@ One file: `npx vitest run tests/engine/optimise.test.ts`
 | `tests/number.test.ts` (12) | Reads 40,000, 1,00,000, 40k and 1.2M; refuses the rest |
 | `tests/server/database.test.ts` (7, needs Postgres) | Parallel calls can't pass the daily cap; unused budget is returned; no cap above $5; empty cap setting; null characters; rate limit per address with no address stored; email and company never in the public report, and one email per lead |
 | `tests/words.test.ts` (13) | The plain words: "a sixth of the price", the headline percent, scores shown out of 100, and a suggested model that always clears the bar shown |
+| `tests/month.test.ts` (3) | What the landing dial says on any day of the month, and that it ends on the figures in the example |
 | `tests/catalogue.test.ts` (3) | Six or more providers, sources, dates, sane prices |
 | `tests/alerts.test.ts` (3) | Price alerts stay quiet unless a real saving appears |
 | `tests/docs.test.ts` (3) | PRICING_SOURCES.md, MODEL_TIERS.md and PROMPTS.md match the code |

@@ -1,3 +1,7 @@
+/* Registered as numbers so the browser can animate them. */
+@property --run { syntax: "<number>"; inherits: true; initial-value: 180; }
+@property --point { syntax: "<number>"; inherits: true; initial-value: 0; }
+
 /*
  * Two colours with one meaning each. Black is what a job needs, orange is what it doesn't.
  * The dial, the bars and the comparison all use them the same way, and so does the needle in the logo.
@@ -60,33 +64,61 @@ a.quiet { text-decoration: underline; }
 
 /* ---- the dial ---- */
 .dial { display: block; width: 100%; height: auto; overflow: visible; }
-.dial-all, .dial-needed { fill: none; }
+.dial { --point: var(--needed); }
+.dial-all, .dial-needed, .dial-ahead, .dial-grip { fill: none; }
 .dial-all { stroke: var(--orange); }
 .dial-needed { stroke: var(--ink); stroke-dasharray: var(--needed) 400; }
-.dial-needle { fill: var(--ink); transform-origin: 500px 500px; transform: rotate(calc(var(--needed) * 1deg)); }
+.dial-ahead { stroke: #ebebe8; stroke-dasharray: 0 var(--run) 400 400; }
+.dial-needle { fill: var(--ink); transform-origin: 500px 500px; transform: rotate(calc(var(--point) * 1deg)); pointer-events: none; }
 .dial text { font-weight: 600; letter-spacing: -0.03em; fill: var(--on-orange); text-anchor: middle; }
 .dial-extra { font-size: 31px; }
 .dial .dial-end { font-size: 13px; font-weight: 400; letter-spacing: 0; fill: var(--soft); }
 .dial .dial-enough text { fill: #fff; font-size: 26px; }
 .dial .dial-enough text + text { font-size: 13.5px; font-weight: 500; letter-spacing: 0; }
+/* Only the band can be grabbed. The words and the box always sit above it. */
+.month { position: relative; pointer-events: none; }
+.dial-grip { stroke: transparent; pointer-events: stroke; cursor: grab; touch-action: pan-y; }
+.month text { pointer-events: none; user-select: none; }
+.month-now { display: none; }
+/* Moving the needle: the dial takes the numbers set on its wrapper. */
+.month[data-held] .dial { --run: inherit; --point: inherit; }
+.month[data-held] .dial-grip { cursor: grabbing; }
+.month-keys { position: absolute; left: 50%; bottom: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.month:has(.month-keys:focus-visible) { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 1rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .dial-needed { animation: fall 1.5s var(--swing) 0.25s backwards; }
-  .dial-needle { animation: swing 1.5s var(--swing) 0.25s backwards; }
-  .dial-extra, .dial-enough { animation: appear 0.4s 1.2s backwards; }
+  /* The month runs out, then the needle goes back to where it could have stopped. */
+  .opens { animation: month 3.1s 0.3s backwards; transition: --run 0.7s var(--swing), --point 0.7s var(--swing); }
+  .month[data-held] .opens { transition: none; }
+  .opens .dial-enough { animation: appear 0.3s 0.65s backwards; }
+  .opens .dial-extra { animation: appear 0.3s 0.3s backwards; }
+  .returns { animation: back 1.5s var(--swing) 0.15s backwards; }
+  .split i { animation: shrink 1.2s var(--swing) 0.25s backwards; }
+  .row:nth-child(2) .split i { animation-delay: 0.4s; }
+  .row:nth-child(n + 3) .split i { animation-delay: 0.55s; }
+  /* While the text is being read, the needle looks for the answer. */
+  .hero:has(.busy) .opens { animation: search 1.5s ease-in-out infinite alternate; }
+  .reveal[data-seen="no"] .compare-price i:not(.extra) { height: 100% !important; background: var(--orange); }
+  .reveal[data-seen="yes"] .compare-price i:not(.extra) { animation: settle 1.3s var(--swing) backwards; }
 }
-@keyframes fall { from { stroke-dasharray: 180 400; } }
-@keyframes swing { from { transform: rotate(180deg); } }
+@keyframes month {
+  0% { --run: 0; --point: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1); }
+  62% { --run: 180; --point: 180; animation-timing-function: linear; }
+  68% { --run: 180; --point: 180; animation-timing-function: var(--swing); }
+}
+@keyframes back { from { --point: 180; } }
+@keyframes search { from { --point: 12; } to { --point: 168; } }
+@keyframes shrink { from { width: 100%; } }
+@keyframes settle { from { height: 100%; background: var(--orange); } }
 @keyframes appear { from { opacity: 0; } }
 
 /* ---- landing: the dial is the page ---- */
 .hero { --r: min(47.5vw, 100svh - 9.75rem); position: relative; display: grid; justify-items: center; padding: 0 0 1.5rem; text-align: center; }
-.hero > .dial { grid-area: 1 / 1; width: calc(var(--r) * 2); }
-.hero-words { grid-area: 1 / 1; align-self: end; display: grid; justify-items: center; gap: calc(var(--r) * 0.03); width: calc(var(--r) * 0.98); }
+.hero > .month { grid-area: 1 / 1; width: calc(var(--r) * 2); }
+.hero-words { position: relative; z-index: 1; grid-area: 1 / 1; align-self: end; display: grid; justify-items: center; gap: calc(var(--r) * 0.03); width: calc(var(--r) * 0.98); }
 .hero h1 { font-size: calc(var(--r) * 0.108); max-width: 8.4em; }
 .hero-words > p { max-width: 30em; font-size: clamp(1.0625rem, calc(var(--r) * 0.028), 1.35rem); line-height: 1.42; color: var(--soft); }
 .hero .ask { width: 100%; }
 .hero-note { margin-top: 1.1rem; font-size: 0.9375rem; color: var(--soft); }
-.hero-sum { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* A small laptop: less header and a shorter box, so the headline stays clear of the band. */
 @media (max-height: 50rem) and (min-width: 70.01rem) {
@@ -98,15 +130,16 @@ a.quiet { text-decoration: underline; }
   .hero { gap: 1.75rem; padding: 0 var(--edge) 3rem; }
   .hero-words { display: contents; }
   .hero h1 { order: 1; font-size: clamp(2.75rem, 12.4vw, 4.75rem); }
-  .hero > .dial { order: 2; grid-area: auto; width: min(100%, 38rem); }
+  .hero > .month { order: 2; grid-area: auto; width: min(100%, 38rem); }
+  /* The dial is smaller here and its middle is free, so the words move from the band into it. */
+  .dial-extra, .dial-end, .dial-enough { display: none; }
+  .month-now { display: block; position: absolute; inset: auto 16% 0; font-size: 1.0625rem; color: var(--soft); pointer-events: none; }
+  .month-now b { display: block; font-size: clamp(3rem, 15vw, 5.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.055em; color: var(--ink); }
   .hero-note { order: 3; margin-top: -0.75rem; }
   .hero-words > p { order: 4; font-size: 1.125rem; }
   .hero .ask { order: 5; max-width: 38rem; }
 }
 @media (max-width: 40rem) {
-  /* The labels on the band would be too small to read here, so the same facts move into the line below. */
-  .dial-extra, .dial-end, .dial-enough { display: none; }
-  .hero-sum { position: static; width: auto; height: auto; clip-path: none; font-weight: 600; color: var(--ink); }
   .top { height: 4.5rem; }
 }
 
@@ -211,6 +244,12 @@ a.quiet { text-decoration: underline; }
 .copyline { display: flex; gap: 0.5rem; width: 100%; }
 .copyline input { flex: 1; min-width: 0; height: 3.25rem; padding: 0 1.2rem; border: 1px solid #8a8a8e; border-radius: 1.7rem; background: var(--paper); font-size: 1rem; }
 .rows { border-bottom: 1px solid var(--rule); }
+/* Opens smoothly where the browser can, and at once where it can't. */
+@supports (interpolate-size: allow-keywords) {
+  .row, .faq details { interpolate-size: allow-keywords; }
+  .row::details-content, .faq details::details-content { height: 0; overflow: clip; transition: height 0.3s ease, content-visibility 0.3s allow-discrete; }
+  .row[open]::details-content, .faq details[open]::details-content { height: auto; }
+}
 .row-more { display: grid; gap: 1.5rem; padding: 0.5rem 0 2.5rem; }
 .options { width: 100%; border-collapse: collapse; }
 .options caption { padding-bottom: 0.6rem; text-align: left; font-weight: 600; }
