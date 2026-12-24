@@ -2,6 +2,7 @@ import { blankLine, type Draft, type DraftLine, type GuessedField, guessSize } f
 import { readNumber } from "../number";
 import { getModel, MODELS } from "../pricing/models";
 import { MAX_LINES, type Task } from "../workload";
+import { tokens } from "./tokens";
 
 /**
  * A reader with no AI in it, for when the real one can't be reached. It finds a model name, a number with a period, and
@@ -17,6 +18,9 @@ const TASK_WORDS: [Task, RegExp, string][] = [
   ["agentic", /\b(agents?|automat\w*|apply|applies|applying|book(s|ing)?|browse\w*|research\w*|scrap\w*)\b/, "AI agent"],
   ["chat", /\b(chat\w*|support|customers?|bot|assistant|conversations?|messages?|questions?)\b/, "Chat bot"],
 ];
+
+/** Whether the text itself names this kind of work: "tags tickets" names tagging. */
+export const namesTask = (text: string, task: Task) => TASK_WORDS.some(([t, words]) => t === task && words.test(text.toLowerCase()));
 
 const A_MONTH: [RegExp, number][] = [
   [/^sec/, 2_592_000],
@@ -37,8 +41,6 @@ const inDigits = (text: string) =>
   text
     .replace(/\bhalf a million\b/gi, "500000")
     .replace(/(\d[\d,]*(?:\.\d+)?|\ban?|\bone)\s+(thousand|lakh|lac|million|mn|crore|billion)s?\b/gi, (_, n: string, unit: string) => String(Math.round((parseFloat(n.replace(/,/g, "")) || 1) * SCALE[unit.toLowerCase()])));
-
-const tokens = (text: string) => text.toLowerCase().match(/[a-z]+\d[\w.]*|\d+(?:\.\d+)?[a-z]*|[a-z]+/g) ?? [];
 
 /** What to assume when someone names only the company or the family. Always marked as a guess. */
 const FAMILIES: [RegExp, string][] = [

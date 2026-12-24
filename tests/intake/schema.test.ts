@@ -39,6 +39,23 @@ describe("checking what the model sends back", () => {
     expect(result.lines[0].inferred).toContain("inputTokens");
   });
 
+  it.each([
+    ["the words in another order", "gpt astra 6.3 bot able to apply jobs for me everyday 100 job", "gpt-6.3-astra", "agentic", []],
+    ["a family name only", "a claude bot that answers 100 chats a day", "claude-sonnet-5.6", "chat", ["modelId"]],
+    ["a vague class", "a bot on GPT-4-class models", "gpt-4o", "chat", ["modelId"]],
+    ["no word for the work", "gpt-4o, 5000 a month", "gpt-4o", "rag", ["task"]],
+  ])("knows what the visitor named, even when the reply forgets to say so: %s", (_, text, modelId, task, guessed) => {
+    const result = parseIntake(JSON.stringify({ lines: [reply({ modelId, task, stated: [] })] }), text);
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.lines[0].inferred.filter((f) => f === "modelId" || f === "task")).toEqual(guessed);
+  });
+
+  it("doesn't take the first job's model as said for the second", () => {
+    const result = parse(reply(), reply({ label: "Tags", stated: [] }));
+    if (!result.ok) throw new Error(result.reason);
+    expect(result.lines.map((l) => l.inferred.includes("modelId"))).toEqual([false, true]);
+  });
+
   it("doesn't accept words without a number as proof of a count", () => {
     const text = "A bot with a long system prompt";
     const result = parseIntake(JSON.stringify({ lines: [reply({ stated: [{ field: "inputTokens", quote: "long system prompt" }] })] }), text);

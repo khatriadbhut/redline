@@ -281,6 +281,9 @@ whole numbers, shares from 0 to 100. One bad line rejects the whole reply, so a 
 - **Trusting any quote.** The smaller production model gave "long system prompt" as proof of a token count, and "Claude" as proof
   of Claude Sonnet 5.6. Both quotes were really in the text. Code now also needs a digit in the quote for a count, and
   the model's own name in the quote for a model.
+- **Trusting it to quote everything.** On the live site it forgot to quote the words "support bot", so the kind of work was
+  marked as our guess. "gpt astra 6.3" was too, because the words weren't in the order of the model's name. Code now counts a
+  model or a kind of work as said when the text plainly names it, in any order.
 - **Splitting one job in two.** "30% live, 70% overnight" came back as two rows. The prompt now says it is one.
 
 ## Evals

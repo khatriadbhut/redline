@@ -2,6 +2,8 @@ import { z } from "zod";
 import { getModel, MODEL_IDS } from "../pricing/models";
 import { MAX_LINES, QUALITIES, TASKS, type WorkloadLine, workloadLineSchema } from "../workload";
 import { INTAKE_FIELDS, type IntakeField } from "./fields";
+import { namesTask } from "./simple";
+import { tokens } from "./tokens";
 
 
 const intakeLineSchema = z.object({
@@ -48,12 +50,16 @@ const squash = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();
 
 const lettersAndDigits = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-/** "Sonnet 4.6" names Claude Sonnet 4.6. "Claude" and "GPT-4-class" don't name anything exactly. */
-function namesModel(quote: string, modelId: string): boolean {
-  const { name } = getModel(modelId);
-  const withoutMaker = name.replace(/^(Claude|Gemini|DeepSeek|Mistral)\s+/, "").replace(/\s*\(.*\)$/, "");
-  return lettersAndDigits(quote).includes(lettersAndDigits(withoutMaker));
+const shortName = (modelId: string) => getModel(modelId).name.replace(/^(Claude|Gemini|DeepSeek|Mistral)\s+/, "").replace(/\s*\(.*\)$/, "");
+
+/** People write "gpt astra 6.3" for GPT-6.3 Astra. Every part has to be there, in any order. */
+function hasEveryPart(text: string, modelId: string): boolean {
+  const said = new Set(tokens(text));
+  return tokens(shortName(modelId)).every((part) => said.has(part));
 }
+
+/** "Sonnet 4.6" names Claude Sonnet 4.6. "Claude" and "GPT-4-class" don't name anything exactly. */
+const namesModel = (quote: string, modelId: string) => lettersAndDigits(quote).includes(lettersAndDigits(shortName(modelId))) || hasEveryPart(quote, modelId);
 
 function isProof({ field, quote }: { field: IntakeField; quote: string }, modelId: string, source: string): boolean {
   const words = squash(quote);
@@ -84,6 +90,10 @@ export function parseIntake(raw: string, visitorText: string): IntakeResult {
     const line = workloadLineSchema.safeParse({ ...fields, label: fields.label.trim().slice(0, 60), id: `line-${i + 1}` });
     if (!line.success) return { ok: false, reason: "invalid" };
     const proven = new Set(stated.filter((claim) => isProof(claim, fields.modelId, source)).map((s) => s.field));
+    // The reply sometimes forgets to quote a word that is plainly there.
+    if (namesTask(source, fields.task)) proven.add("task");
+    // With a single job, a model named anywhere in the text is that job's model.
+    if (parsed.data.lines.length === 1 && hasEveryPart(source, fields.modelId)) proven.add("modelId");
     lines.push({ line: line.data, inferred: INTAKE_FIELDS.filter((f) => !proven.has(f)) });
   }
   return { ok: true, lines };

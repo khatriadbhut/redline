@@ -8,7 +8,7 @@ Overkill, by Meterline, shows whether your AI is stronger than the job needs. Sa
 
 | Check what it understood | See what to change |
 |---|---|
-| ![Each job as a sentence with editable gaps](docs/review.png) | ![The result: 92% of this bill is overkill, with one bar for each job](docs/bill.png) |
+| ![A dial in three parts: the job, the AI and how often. Black was said, orange was guessed](docs/review.png) | ![The result: 92% of this bill is overkill, with one bar for each job](docs/bill.png) |
 
 On a phone, and the preview image each shared bill gets:
 
