@@ -283,14 +283,20 @@ a.quiet { text-decoration: underline; }
 /* The bottom margin removes the space under the baseline, so the letters rest on the edge of the page. */
 .giant { margin: 1.5rem 0 -0.021em; font-size: 32.6cqi; font-weight: 700; line-height: 0.74; letter-spacing: -0.05em; text-indent: -0.05em; white-space: nowrap; user-select: none; }
 @media (max-width: 48rem) { .giant { margin-top: 19cqi; } }
-.giant span { display: inline-block; text-indent: 0; transform-origin: 50% 97.2%; transform: scaleY(1.6); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .finale { view-timeline: --ending block; }
-    .giant span { animation: stretch linear both; animation-timeline: --ending; animation-range: entry 45% entry 100%; }
-  }
+.giant span { display: inline-block; text-indent: 0; }
+.giant span:last-child { transform-origin: 50% 97.2%; transform: scaleY(1.6); }
+@media (prefers-reduced-motion: no-preference) {
+  .giant[data-state="waiting"] span { transform: translateY(120%); }
+  .giant[data-state="in"] span { animation: rise 0.75s cubic-bezier(0.2, 0.85, 0.25, 1) calc(var(--i) * 0.07s) backwards; }
+  .giant[data-state="in"] span:last-child { animation: too-far 1.7s 0.49s backwards; }
 }
-@keyframes stretch { from { transform: scaleY(1); } }
+@keyframes rise { from { transform: translateY(120%); } }
+/* It reaches the right height, waits long enough to be noticed, then keeps going. */
+@keyframes too-far {
+  0% { transform: translateY(120%); animation-timing-function: cubic-bezier(0.2, 0.85, 0.25, 1); }
+  42%, 58% { transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  82% { transform: scaleY(1.7); animation-timing-function: ease-in-out; }
+}
 
 .faq details { border-bottom: 1px solid var(--rule); }
 .faq details:first-child { border-top: 1px solid var(--rule); }

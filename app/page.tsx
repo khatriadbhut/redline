@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer, Page } from "@/components/Chrome";
 import { Field } from "@/components/landing/Field";
+import { Giant } from "@/components/landing/Giant";
 import { Quiz } from "@/components/landing/Quiz";
 import { MonthDial } from "@/components/MonthDial";
 import { Describe } from "@/components/start/Describe";
@@ -48,8 +49,7 @@ export default function Home() {
       <section className="finale">
         <h2>What should yours be?</h2>
         <Link className="button" href="/start">Check my bill</Link>
-        {/* The name stands on the bottom edge of the page. Its last letter grows as you scroll, further than it needs to. */}
-        <p className="giant" aria-hidden="true">Overkil<span>l</span></p>
+        <Giant />
       </section>
     </Page>
   );
