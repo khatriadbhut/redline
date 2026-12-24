@@ -46,7 +46,7 @@ The bigger surprise came on the live site: the first real call failed outright. 
 
 ## 4. How AI coding tools were used
 
-**Claude Code** wrote nearly all of the code and the first draft of every document, in one long session. It was told to finish the assignment end to end, follow Adbhut's saved design rules, and log each decision. Adbhut chose the hosting, set the design rules, and decided how agy should be used. **agy** (Gemini) reviewed the plan, the code and the screens, wrote 20 eval cases, and designed 35 attacks on the API.
+**Claude Code** wrote nearly all of the code and the first draft of every document, in one long session. It was told to finish the assignment end to end, follow Adbhut's saved design rules, and log each decision. Adbhut chose the hosting, set the design rules, and decided how agy should be used. The speed came from a workflow he already had: a library of 925 design references, written design rules, saved research, and two agents set against each other. **agy** (Gemini) reviewed the plan, the code and the screens, wrote 20 eval cases, and designed 35 attacks on the API.
 
 agy earned its place as a reviewer. It found that a number box could show old text while the bill used a different number, that a double click sent two emails, and that a null character in a job name crashed the server. It also checked a sum by hand and found the yearly figure was $5 out.
 
