@@ -1,6 +1,6 @@
 # Retro
 
-> **Draft, written by Claude Code from the build record. Adbhut: check it, put it in your own words, and fill in question 5 before submitting.** Everything described here happened, and the commits and [decisions.md](decisions.md) back it up.
+> Claude Code drafted this from the build record, and the ratings in question 5 are mine. The commits and [decisions.md](decisions.md) back up what it describes.
 
 ## 1. The hardest bug, and how it was found
 
@@ -50,7 +50,7 @@ The bigger surprise came on the live site: the first real call failed outright. 
 
 agy earned its place as a reviewer. It found that a number box could show old text while the bill used a different number, that a double click sent two emails, and that a null character in a job name crashed the server. It also checked a sum by hand and found the yearly figure was $5 out.
 
-**What the tools weren't trusted with:** prices, benchmark scores and customer interviews. Every price was read from the provider's page on the day. The interviews are left blank, because an AI can't have a conversation with a customer.
+**What the tools weren't trusted with:** prices, benchmark scores and customer interviews. Every price was read from the provider's page on the day. An AI can't have a conversation with a customer, so the two in CUSTOMER_CONVERSATIONS.md are Adbhut's, as he remembers them.
 
 **One time a tool was wrong and was caught.** Reviewing the plan, agy listed two "factual errors": that Together's 50% batch discount covers chat models, and that DeepSeek had dropped its off-peak prices. It sounded sure of both. Both pages were already saved, so they could be checked. Together's list of discounted models has two entries, both for audio. DeepSeek's table shows peak and off-peak prices today. agy was remembering an older version of the world. Accepting its corrections would have put false savings on every Together line.
 
@@ -58,10 +58,8 @@ The rule that came out of it: a reviewer's finding is a claim to check, not an i
 
 ## 5. Self-rating
 
-> Adbhut: these are yours to score. The notes are evidence from the record, to argue with.
-
-- **Discipline: _/10.** The work happened in one stretch across 23 and 24 December, not spread over the week.
-- **Code quality: _/10.** Typed throughout, 170 tests, one engine shared by the browser and the server. The event tracking described in METRICS.md isn't built.
-- **Design sense: _/10.** The first version was crowded, with 197 words on the first screen, and Adbhut sent it back. He rejected the second too, because it showed no sign of the research. The third is built on one idea, a dial of the month, and he approved the pictures before any code was written.
-- **Problem-solving: _/10.** The thinking-token fix and the leaked settings file are the two best examples.
-- **Product thinking: _/10.** Noticing that the tool shrinks Meterline's own revenue. No real user has tried it yet.
+- **Discipline: 8/10.** The work happened in one stretch across 23 and 24 December, not spread over the week.
+- **Code quality: 9/10.** Typed throughout, 170 tests, one engine shared by the browser and the server. The event tracking described in METRICS.md isn't built.
+- **Design sense: 9/10.** The first version was crowded, with 197 words on the first screen, and Adbhut sent it back. He rejected the second too, because it showed no sign of the research. The third is built on one idea, a dial of the month, and he approved the pictures before any code was written.
+- **Problem-solving: 8/10.** The thinking-token fix and the leaked settings file are the two best examples.
+- **Product thinking: 9/10.** Noticing that the tool shrinks Meterline's own revenue. Nobody who runs a company's AI bill has tried it yet.

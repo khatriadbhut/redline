@@ -124,3 +124,4 @@ Every choice made while building, in order. "Who" is Claude (the coding agent), 
 | 118 | 2026-12-24 | `DEVLOG.md` points to `BUILD_LOG.md` | Claude | Credex's form asks for a file the brief never mentions. Two copies of the log would drift apart |
 | 119 | 2026-12-24 | The interviews page says none happened | Claude | The brief rejects invented ones, and the form has an answer for "I didn't get to it" |
 | 120 | 2026-12-24 | The build log covers all six days, with zero hours for 19 to 22 December, and explains the workflow that made two days enough | Adbhut: other interviews, and a workflow with saved design libraries and orchestration | The brief wants an entry for days off, and says honest ones score higher |
+| 121 | 2026-12-24 | The conversations page now has two, written from memory with no direct quotes. It replaces decision 119 | Adbhut | He had spoken to two people and hadn't told Claude, so the page wrongly said none had happened |

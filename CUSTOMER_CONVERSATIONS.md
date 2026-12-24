@@ -1,6 +1,39 @@
 # Customer conversations
 
-> **None of the three conversations happened before the deadline.** This page holds the plan and the questions, and no quotes, because there are none. The product has not been tried by a paying customer yet, and that is its biggest gap.
+> **Two conversations, not three.** I didn't take notes, so these are written from memory on 24 December. They are what each person told me, in my words, and not direct quotes. The third conversation didn't happen.
+
+## Conversation 1: Utsav Sharma
+
+- **Role:** fourth-year student at IIT Roorkee, Mathematics and Computing. Has worked at Trinity, Atheon and Enclave, and was a Protocol Fellow at the Ethereum Foundation (from his LinkedIn).
+- **Company stage:** a student and developer, not speaking for a company.
+- **AI spend:** probably about $300 a month. This is an estimate.
+
+**What he said, from memory**
+- It is good enough as it is, but the accuracy could be improved a bit.
+- It takes tool calls and the other intricacies into account.
+- He loved the product design.
+
+**Most surprising:** he went to the accuracy first, and he noticed that tool calls are counted. An agent makes many calls for one task, so pricing it as one call would make the bill far too low.
+
+**What it changes:** nothing in this version. It is the reason measuring tokens on the visitor's own prompts comes first on the list, in place of our flat guess.
+
+## Conversation 2: Rishik Pulhani
+
+- **Role:** third-year student at IIT Roorkee, Mathematics and Computing. Developer, open-source contributor and writer (from his LinkedIn).
+- **Company stage:** a student and developer, not speaking for a company.
+- **AI spend:** about $100 a month. This is an estimate.
+
+**What he said, from memory**
+- He really liked the interface, the typography and the logo.
+- It is interactive, and still nothing on it is unnecessary.
+
+**Most surprising:** he talked about the design and not about the saving.
+
+**What it changes:** nothing in this version. It supports keeping one idea on each screen. It also shows what I should have asked: whether he believed the number.
+
+## What these two don't tell us
+
+Both are students I know, so they were likely to be kind. Neither runs a company's AI bill, which is who the tool is for. The third call should be with someone who does, using the questions below.
 
 ## Who to ask
 
@@ -22,7 +55,7 @@ A message you can send:
 
 Write down exact words. The brief asks for at least three direct quotes from each person.
 
-## What the first three calls would test
+## What the next calls should test
 
 The bill rests on guesses nobody outside has checked. These are the three most worth being wrong about:
 
