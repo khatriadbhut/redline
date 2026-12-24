@@ -255,6 +255,7 @@ a.quiet { text-decoration: underline; }
 .bar b { position: absolute; left: 12%; bottom: calc(var(--height) + 0.5rem); font-size: 1.0625rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; white-space: nowrap; transition: bottom 0.8s var(--swing); }
 .bar.late b { left: auto; right: 12%; text-align: right; }
 .bar small { display: block; font-size: 0.9375rem; font-weight: 400; letter-spacing: -0.01em; color: var(--soft); }
+.prices-note { max-width: 44em; margin-top: 0.75rem; font-size: 0.9375rem; color: var(--soft); }
 .prices-says { min-height: 3.6em; max-width: 44em; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.4; letter-spacing: -0.02em; }
 @media (max-width: 48rem) {
   .quiz-replies { grid-template-columns: minmax(0, 1fr); }

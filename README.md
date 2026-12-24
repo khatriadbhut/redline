@@ -1,6 +1,6 @@
 # Overkill
 
-**[redline-llm.netlify.app](https://redline-llm.netlify.app)**
+**[overkill-llm.netlify.app](https://overkill-llm.netlify.app)**
 
 Overkill, by Meterline, shows whether your AI is stronger than the job needs. Say what you use it for, and it shows what the bill should be and which cheaper models would do the same work, with every sum and source. It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
 

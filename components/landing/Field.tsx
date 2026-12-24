@@ -55,6 +55,7 @@ export function Field({ jobs }: { jobs: Job[] }) {
           <>{job.job}: {passing} of {total} are good enough. <b className="key">{pick.name}</b> costs {money(pick.monthly)}, not {money(now.monthly)} on <b className="key extra">{now.name}</b>.</>
         )}
       </p>
+      <p className="prices-note">These jobs are examples. “Now” is the full price. Every other bar includes the discounts you could use there.</p>
     </section>
   );
 }
