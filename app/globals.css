@@ -82,14 +82,21 @@ a.quiet { text-decoration: underline; }
 /* ---- landing: the dial is the page ---- */
 .hero { --r: min(47.5vw, 100svh - 9.75rem); position: relative; display: grid; justify-items: center; padding: 0 0 1.5rem; text-align: center; }
 .hero > .dial { grid-area: 1 / 1; width: calc(var(--r) * 2); }
-.hero-words { grid-area: 1 / 1; align-self: end; display: grid; justify-items: center; gap: calc(var(--r) * 0.03); width: calc(var(--r) * 0.98); }
+.hero-words { grid-area: 1 / 1; align-self: end; display: grid; justify-items: center; gap: calc(var(--r) * 0.03); width: calc(var(--r) * 0.98); margin-bottom: -2.4rem; }
 .hero h1 { font-size: calc(var(--r) * 0.108); max-width: 8.4em; }
 .hero-words > p { max-width: 30em; font-size: clamp(1.0625rem, calc(var(--r) * 0.028), 1.35rem); line-height: 1.42; color: var(--soft); }
 .hero .ask { width: 100%; }
-.hero-note { margin-top: 1rem; font-size: 0.9375rem; color: var(--soft); }
+.hero-note { margin-top: 2.9rem; font-size: 0.9375rem; color: var(--soft); }
 .hero-sum { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-@media (max-width: 62rem), (max-height: 42rem) {
+/* A small laptop: less header and a shorter box, so the headline stays clear of the band. */
+@media (max-height: 50rem) and (min-width: 70.01rem) {
+  .top:has(+ main > .hero) { height: 4.25rem; }
+  .hero { --r: min(47.5vw, 100svh - 8.4rem); padding-bottom: 0.75rem; }
+  .hero .ask-box textarea { min-height: 2.6rem; }
+  .hero-note { margin-top: 2.5rem; }
+}
+@media (max-width: 70rem), (max-height: 39.99rem) {
   .hero { gap: 1.75rem; padding: 0 var(--edge) 3rem; }
   .hero-words { display: contents; }
   .hero h1 { order: 1; font-size: clamp(2.75rem, 12.4vw, 4.75rem); }
@@ -208,17 +215,14 @@ a.quiet { text-decoration: underline; }
 .row-more { display: grid; gap: 1.5rem; padding: 0.5rem 0 2.5rem; }
 .options { width: 100%; border-collapse: collapse; }
 .options caption { padding-bottom: 0.6rem; text-align: left; font-weight: 600; }
-.options th, .options td { padding: 0.8rem 1.25rem 0.8rem 0; border-top: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: 400; font-size: 0.9375rem; line-height: 1.45; }
+.options tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1.25rem; padding: 0.95rem 0; border-top: 1px solid var(--rule); }
+.options th, .options td { padding: 0; text-align: left; font-weight: 400; font-size: 0.9375rem; line-height: 1.45; }
+.options td:last-child { grid-column: 1 / -1; }
 .options th a { font-size: 1.0625rem; font-weight: 600; }
 .options small { display: block; color: var(--soft); }
 .option-price { font-weight: 600; white-space: nowrap; }
 .options .option-price { font-size: 1.0625rem; }
 .notes { display: grid; gap: 0.5rem; padding-left: 1.1rem; font-size: 0.9375rem; color: var(--soft); }
-@media (max-width: 80rem) {
-  .options tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
-  .options th, .options td { padding: 0; border: 0; }
-  .options td:last-child { grid-column: 1 / -1; padding-top: 0.4rem; }
-}
 
 .chart { width: 100%; border-collapse: collapse; }
 .chart th { width: 17rem; padding: 0.7rem 1rem 0.7rem 0; text-align: left; font-weight: 400; }
@@ -226,6 +230,8 @@ a.quiet { text-decoration: underline; }
 .chart .plot { position: relative; }
 .chart i { position: absolute; top: calc(50% - 0.6rem); height: 1.2rem; min-width: 3px; background: var(--orange); }
 .chart .total i { background: var(--ink); }
+/* What you pay now is both colours: the part you need, then the extra. */
+.chart .now i { background: linear-gradient(90deg, var(--ink) var(--needed), var(--orange) 0); }
 .chart i[data-zero] { display: none; }
 .chart .amount { width: 7rem; text-align: right; white-space: nowrap; }
 .chart .total th, .chart .total .amount { font-weight: 600; }

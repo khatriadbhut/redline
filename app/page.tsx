@@ -40,7 +40,7 @@ export default function Home() {
       </section>
 
       <section className="band">
-        <h2>Same work, {cheaperBy(bot.currentCost, bot.optimisedCost)}</h2>
+        <h2>Same work,<br />{cheaperBy(bot.currentCost, bot.optimisedCost)}</h2>
         <div>
           <p className="lede">A support bot answering {count(bot.line.requestsPerMonth)} chats a month.</p>
           <Compare row={bot} job="Support bot" />

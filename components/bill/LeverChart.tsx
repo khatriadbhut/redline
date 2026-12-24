@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { METERLINE_DISCOUNT } from "@/lib/engine/optimise";
 import { type BillResult, type Lever, LEVERS } from "@/lib/engine/types";
 import { exact } from "@/lib/format";
@@ -16,7 +17,7 @@ interface Bar {
   /** Percent of today's bill. */
   left: number;
   width: number;
-  kind: "total" | "cut" | "maybe";
+  kind: "total" | "now total" | "cut";
 }
 
 /** One orange bar per saving. Each starts where the last one stopped, so nothing can be counted twice. */
@@ -32,7 +33,7 @@ export function LeverChart({ result }: { result: BillResult }) {
     return { name: LEVER_NAMES[lever], amount: amount > 0 ? `\u2212${exact(amount)}` : exact(0), left: share(left), width: share(amount), kind: "cut" };
   });
   const bars: Bar[] = [
-    { name: "You pay now", amount: exact(whole), left: 0, width: 100, kind: "total" },
+    { name: "You pay now", amount: exact(whole), left: 0, width: 100, kind: "now total" },
     ...cuts,
     { name: "Enough", amount: exact(result.optimisedMonthly), left: 0, width: share(result.optimisedMonthly), kind: "total" },
   ];
@@ -47,7 +48,7 @@ export function LeverChart({ result }: { result: BillResult }) {
             {bars.map((b) => (
               <tr key={b.name} className={b.kind}>
                 <th scope="row">{b.name}</th>
-                <td className="plot" aria-hidden="true"><i style={{ left: `${b.left}%`, width: `${b.width}%` }} data-zero={b.width <= 0 || undefined} /></td>
+                <td className="plot" aria-hidden="true"><i style={{ left: `${b.left}%`, width: `${b.width}%`, "--needed": `${share(result.optimisedMonthly)}%` } as CSSProperties} data-zero={b.width <= 0 || undefined} /></td>
                 <td className="amount">{b.amount}</td>
               </tr>
             ))}

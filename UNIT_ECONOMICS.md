@@ -4,7 +4,7 @@ Every number marked * is my assumption. The rest is arithmetic.
 
 ## The catch
 
-Redline makes Meterline's market smaller. The example on the home page falls from $3,575 to $288 a month. Meterline's price for what's left is $230, and it would keep about $43 of that. That lead isn't worth a phone call, though it "saves" $3,287.
+Overkill makes Meterline's market smaller. The example on the home page falls from $3,575 to $288 a month. Meterline's price for what's left is $230, and it would keep about $43 of that. That lead isn't worth a phone call, though it "saves" $3,287.
 
 **So leads are ranked by the bill that remains, not by the saving.** A qualified lead has $10,000 or more a month left at list price after our changes. A code agent on a frontier model is like that: 1.5 million requests a month with 12,000 tokens in goes from $198,000 to $25,560 in Redline, and still needs a supplier.
 

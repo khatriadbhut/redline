@@ -1,20 +1,20 @@
-# Redline
+# Overkill
 
 **[redline-llm.netlify.app](https://redline-llm.netlify.app)**
 
-Redline shows what your LLM API bill should be. Describe the models you run and it finds the cheaper setup that still does the job, with every sum and source shown. It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
+Overkill, by Meterline, shows whether your AI is stronger than the job needs. Say what you use it for, and it shows what the bill should be and which cheaper models would do the same work, with every sum and source. It's for the engineer who owns the API keys at a small software company and has just been asked why the bill went up.
 
-![The landing page: $3,575 with a red line through it, $288 below, and the headline See what your LLM bill should be](docs/landing.png)
+![The landing page: a dial of one month. The black part says $288 is enough, the orange part says $3,287 of overkill, and the headline is Your AI bill should stop on the 3rd](docs/landing.png)
 
 | Check what it understood | See what to change |
 |---|---|
-| ![Each job as a sentence with editable gaps](docs/review.png) | ![The result, with the yearly saving](docs/bill.png) |
+| ![Each job as a sentence with editable gaps](docs/review.png) | ![The result: 92% of this bill is overkill, with one bar for each job](docs/bill.png) |
 
 On a phone, and the preview image each shared bill gets:
 
 | | |
 |---|---|
-| ![The result on a phone](docs/phone.png) | ![Link preview showing the old and new totals](docs/preview-image.png) |
+| ![The result on a phone](docs/phone.png) | ![Link preview with the dial and what is enough](docs/preview-image.png) |
 
 **Demo video:** [docs/demo.mp4](docs/demo.mp4)
 
@@ -24,9 +24,9 @@ You need Node 22 and Postgres.
 
 ```bash
 npm install
-createdb redline
+createdb overkill
 cp .env.example .env.development.local     # set DATABASE_URL
-DATABASE_URL=postgres://localhost:5432/redline npm run db:migrate
+DATABASE_URL=postgres://localhost:5432/overkill npm run db:migrate
 npm run dev                                # http://localhost:3000
 ```
 

@@ -35,7 +35,7 @@ Posting a calculator. Between 23 November and 22 December 2026, five LLM cost ca
 
 ## A channel only Meterline has
 
-The gateway sees which cheaper models hold up. When it sends a request to a small model and has to retry on a large one, that is a real quality measurement on real work, and no benchmark has it. Publish it monthly as **the Downgrade Index**: "In December, 91% of classification moved from Astra to Luna stayed there" (an invented figure, to show the format). Every row links to Redline. Nobody without a gateway can copy it.
+The gateway sees which cheaper models hold up. When it sends a request to a small model and has to retry on a large one, that is a real quality measurement on real work, and no benchmark has it. Publish it monthly as **the Downgrade Index**: "In December, 91% of classification moved from Astra to Luna stayed there" (an invented figure, to show the format). Every row links to Overkill. Nobody without a gateway can copy it.
 
 ## A good first week
 

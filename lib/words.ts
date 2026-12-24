@@ -15,9 +15,9 @@ export function cheaperBy(was: number, now: number): string {
   return `${Math.max(1, Math.floor((1 - now / was) * 100))}% cheaper`;
 }
 
-/** How much of the bill isn't needed, as a whole percent that never claims more than it saves. */
+/** How much of the bill isn't needed, to the nearest percent. Never 100 while there is still something to pay. */
 export function overkillPercent(was: number, now: number): number {
-  return was > 0 ? Math.max(0, Math.floor((1 - now / was) * 100)) : 0;
+  return was > 0 ? Math.min(now > 0 ? 99 : 100, Math.max(0, Math.round((1 - now / was) * 100))) : 0;
 }
 
 /** The change in a few words. The engine's own sentence, with the detail, sits behind a tap. */
