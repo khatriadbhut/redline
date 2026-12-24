@@ -103,7 +103,7 @@ The form, the bill and the sums work with no keys at all.
 | Name | Needed for | Without it |
 |---|---|---|
 | `DATABASE_URL` | Sharing, saving, limits | On Netlify the platform's database is used |
-| `GEMINI_API_KEY` | Reading descriptions | The text box says it's off and the form still works |
+| `GEMINI_API_KEY` | Reading descriptions | A simpler reader without AI takes over |
 | `LLM_DAILY_CAP_USD` | Daily limit on that key | $2. Anything above $5 counts as $5 |
 | `INTAKE_AI` | Set to `off` to switch the AI off | On, if there is a key |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Emailing the report link | Leads are saved and the page says no email went out |
